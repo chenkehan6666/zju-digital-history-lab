@@ -159,8 +159,19 @@
         <canvas class="portal-butterfly-canvas" id="portalButterflyCanvas" aria-hidden="true"></canvas>
         <aside class="portal-rail" aria-label="实验室导航">
           <div class="portal-brand">
-            <h1 class="portal-lab-name">${esc(DATA.lab.name)}</h1>
-            <div class="portal-lab-en">${esc(DATA.lab.englishName)}</div>
+            <a href="#/home" class="portal-school-logo" aria-label="浙江大学历史学院">
+              <img
+                src="assets/images/logo-school-of-history.png"
+                alt="浙江大学历史学院 School of History, Zhejiang University"
+              />
+            </a>
+            <div class="portal-brand-lockup">
+              <img class="portal-lab-logo" src="assets/images/logo-lab-scroll.png" alt="" aria-hidden="true" />
+              <div class="portal-brand-text">
+                <h1 class="portal-lab-name">${esc(DATA.lab.name)}</h1>
+                <div class="portal-lab-en">${esc(DATA.lab.englishName)}</div>
+              </div>
+            </div>
           </div>
 
           <nav class="portal-nav" aria-label="主导航">
@@ -966,15 +977,21 @@
   // 页面 3：沉浸展览 (Exhibitions) —— 左侧四分栏导轨 + 右侧互动作品卡片网格
   // --------------------------------------------------------------------------
   function renderExhibitionCard(item) {
-    const isVideo = item.mediaType === "video";
-    const coverHtml = item.cover
-      ? `<img src="${esc(item.cover)}" alt="${esc(item.title)}" />`
-      : `
+    const hasPlayableVideo = Boolean(item.videoUrl && /\.(mp4|webm|mov)(\?|$)/i.test(item.videoUrl));
+    const isVideo = item.mediaType === "video" || hasPlayableVideo;
+    let coverHtml = "";
+    if (hasPlayableVideo) {
+      coverHtml = `<video class="media-video" controls playsinline preload="metadata"${item.cover ? ` poster="${esc(item.cover)}"` : ""} src="${esc(item.videoUrl)}"></video>`;
+    } else if (item.cover) {
+      coverHtml = `<img src="${esc(item.cover)}" alt="${esc(item.title)}" />`;
+    } else {
+      coverHtml = `
         <div class="media-placeholder">
           <div class="media-placeholder-type">${isVideo ? "VIDEO PREVIEW" : esc(item.workType || "INTERACTIVE WORK")}</div>
           <div class="media-placeholder-hint">${esc(item.title)}</div>
         </div>
       `;
+    }
 
     return `
       <article class="card">
@@ -1012,7 +1029,7 @@
                   : ""
               }
               <button class="btn btn-outline btn-sm" data-open-exhibition="${esc(item.id)}" type="button">
-                ${isVideo ? "查看详情" : "查看详情"}
+                ${hasPlayableVideo ? "大图播放 / 详情" : "查看详情"}
               </button>
             </div>
           </div>
@@ -1803,9 +1820,18 @@
     modalTitle.textContent = item.title;
     let mediaBlock = "";
 
-    if (item.mediaType === "video") {
-      if (item.videoUrl && item.videoUrl.endsWith(".mp4")) {
-        mediaBlock = `<video controls style="width:100%;border-radius:6px;margin-bottom:16px;" src="${esc(item.videoUrl)}"></video>`;
+    const hasPlayableVideo = Boolean(item.videoUrl && /\.(mp4|webm|mov)(\?|$)/i.test(item.videoUrl));
+    if (item.mediaType === "video" || hasPlayableVideo) {
+      if (hasPlayableVideo) {
+        mediaBlock = `<video controls playsinline preload="metadata"${item.cover ? ` poster="${esc(item.cover)}"` : ""} style="width:100%;max-height:56vh;background:#000;border-radius:8px;margin-bottom:16px;display:block;" src="${esc(item.videoUrl)}"></video>`;
+        if (item.secondaryVideoUrl) {
+          mediaBlock += `
+            <div style="margin-bottom:16px;">
+              <div style="font-size:0.82rem;font-weight:600;color:var(--ink-secondary);margin-bottom:6px;">${esc(item.secondaryVideoLabel || "更多版本视频")}</div>
+              <video controls playsinline preload="metadata" style="width:100%;max-height:56vh;background:#000;border-radius:8px;display:block;" src="${esc(item.secondaryVideoUrl)}"></video>
+            </div>
+          `;
+        }
       } else if (item.videoUrl) {
         mediaBlock = `
           <div class="video-placeholder-box">

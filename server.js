@@ -240,23 +240,68 @@ const server = http.createServer((req, res) => {
   let filePath = path.join(ROOT, normalized === "\\" || normalized === "/" ? "index.html" : normalized);
 
   fs.stat(filePath, (err, stats) => {
-    if (!err && stats.isDirectory()) {
-      filePath = path.join(filePath, "index.html");
+    if (err) {
+      res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+      res.end("404 Not Found");
+      return;
     }
-    fs.readFile(filePath, (readErr, data) => {
-      if (readErr) {
-        res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
-        res.end("404 Not Found");
+    if (stats.isDirectory()) {
+      filePath = path.join(filePath, "index.html");
+      fs.stat(filePath, (dirErr, dirStats) => {
+        if (dirErr) {
+          res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+          res.end("404 Not Found");
+          return;
+        }
+        serveFile(filePath, dirStats);
+      });
+      return;
+    }
+    serveFile(filePath, stats);
+  });
+
+  function serveFile(targetPath, stats) {
+    const ext = path.extname(targetPath).toLowerCase();
+    const contentType = MIME_TYPES[ext] || "application/octet-stream";
+    const cacheControl = ext === ".js" ? "no-cache" : "no-store";
+    const rangeHeader = req.headers.range;
+
+    if (rangeHeader) {
+      const match = /^bytes=(\d*)-(\d*)$/.exec(rangeHeader);
+      if (match) {
+        const total = stats.size;
+        let start = match[1] ? parseInt(match[1], 10) : 0;
+        let end = match[2] ? parseInt(match[2], 10) : total - 1;
+        if (!match[1] && match[2]) {
+          start = Math.max(0, total - parseInt(match[2], 10));
+          end = total - 1;
+        }
+        if (start >= total || start > end) {
+          res.writeHead(416, { "Content-Range": `bytes */${total}` });
+          res.end();
+          return;
+        }
+        end = Math.min(end, total - 1);
+        res.writeHead(206, {
+          "Content-Range": `bytes ${start}-${end}/${total}`,
+          "Accept-Ranges": "bytes",
+          "Content-Length": end - start + 1,
+          "Content-Type": contentType,
+          "Cache-Control": cacheControl
+        });
+        fs.createReadStream(targetPath, { start, end }).pipe(res);
         return;
       }
-      const ext = path.extname(filePath).toLowerCase();
-      res.writeHead(200, {
-        "Content-Type": MIME_TYPES[ext] || "application/octet-stream",
-        "Cache-Control": ext === ".js" ? "no-cache" : "no-store"
-      });
-      res.end(data);
+    }
+
+    res.writeHead(200, {
+      "Accept-Ranges": "bytes",
+      "Content-Length": stats.size,
+      "Content-Type": contentType,
+      "Cache-Control": cacheControl
     });
-  });
+    fs.createReadStream(targetPath).pipe(res);
+  }
 });
 
 server.listen(PORT, "127.0.0.1", () => {

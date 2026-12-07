@@ -170,23 +170,52 @@ button {
   border-bottom: 1px solid var(--border-hairline);
 }
 
+.school-logo-img {
+  height: 32px;
+  width: auto;
+  flex-shrink: 0;
+  display: block;
+}
+
+.brand-divider {
+  width: 1px;
+  height: 24px;
+  background: rgba(0, 0, 0, 0.14);
+  flex-shrink: 0;
+}
+
 .header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   min-height: 60px;
-  padding: 6px 0;
+  padding: 6px 24px;
   gap: 16px;
+  max-width: 1280px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   color: var(--ink-primary);
   text-decoration: none;
   flex: 0 1 auto;
   min-width: 0;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.brand-logo {
+  display: block;
+  height: 30px;
+  width: auto;
+  flex-shrink: 0;
 }
 
 .brand-mark {
@@ -220,11 +249,12 @@ button {
   display: flex;
   flex-direction: column;
   line-height: 1.15;
+  min-width: 0;
 }
 
 .brand-name {
   font-family: "FZXiaoBiaoSong-B05S", "STSong", "SimSun", "Noto Serif SC", "Source Han Serif SC", serif;
-  font-size: 1rem;
+  font-size: 0.98rem;
   font-weight: 700;
   letter-spacing: 0.03em;
   color: #000000;
@@ -233,30 +263,30 @@ button {
 
 .brand-en {
   font-family: "Times New Roman", "Times", Georgia, serif;
-  font-size: 0.62rem;
+  font-size: 0.56rem;
   font-weight: 700;
   letter-spacing: 0.01em;
-  line-height: 1.25;
+  line-height: 1.2;
   color: #000000;
   margin-top: 2px;
-  white-space: normal;
+  white-space: nowrap;
 }
 
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   flex-shrink: 0;
 }
 
 .nav-link {
   height: 30px;
-  padding: 0 12px;
+  padding: 0 10px;
   display: inline-flex;
   align-items: center;
   white-space: nowrap;
   flex-shrink: 0;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   font-weight: 500;
   color: var(--ink-secondary);
   border-radius: var(--radius-md);
@@ -876,6 +906,14 @@ button {
   transition: transform 0.35s ease;
 }
 
+.media-cover .media-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #111418;
+  display: block;
+}
+
 .card:hover .media-cover img {
   transform: scale(1.03);
 }
@@ -906,6 +944,8 @@ button {
   display: flex;
   align-items: center;
   gap: 6px;
+  pointer-events: none;
+  z-index: 2;
 }
 
 .stage-pill {
@@ -2139,7 +2179,7 @@ button {
   }
 }
 
-@media (max-width: 820px) {
+@media (max-width: 1020px) {
   .header-actions {
     display: none;
   }
@@ -2148,12 +2188,51 @@ button {
     display: inline-flex;
   }
 
+  .header-inner {
+    padding: 6px 18px;
+    gap: 10px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .school-logo-img {
+    height: 25px;
+  }
+
+  .brand-divider {
+    height: 20px;
+  }
+
+  .brand-lockup {
+    gap: 6px;
+  }
+
+  .brand-logo {
+    height: 24px;
+  }
+
+  .brand-name {
+    white-space: nowrap;
+    font-size: 0.88rem;
+    line-height: 1.2;
+  }
+
+  .brand-en {
+    font-size: 0.5rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 46vw;
+  }
+
   .site-nav {
     display: none;
     position: absolute;
     left: 0;
     right: 0;
-    top: 56px;
+    top: 100%;
     background: var(--bg-surface);
     border-bottom: 1px solid var(--border-hairline);
     flex-direction: column;
@@ -2165,7 +2244,9 @@ button {
   .site-nav.open {
     display: flex;
   }
+}
 
+@media (max-width: 820px) {
   .card-grid-2,
   .platform-showcase-list {
     grid-template-columns: 1fr;
@@ -2220,38 +2301,81 @@ body.is-home-portal .page-view {
   pointer-events: none;
 }
 
+/* 首页标题正上方学院徽标 */
+.portal-school-logo {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 14px;
+  transition: opacity var(--transition);
+}
+
+.portal-school-logo:hover {
+  opacity: 0.85;
+}
+
+.portal-school-logo img {
+  height: 38px;
+  width: auto;
+  display: block;
+}
+
 /* 左侧固定极简锚点栏 */
 .portal-rail {
   position: fixed;
-  left: clamp(32px, 8vw, 136px);
+  left: clamp(28px, 5vw, 96px);
   top: 50%;
   transform: translateY(-50%);
   z-index: 220;
   display: flex;
   flex-direction: column;
-  gap: 36px;
-  max-width: 280px;
+  gap: 34px;
+  max-width: 440px;
+}
+
+.portal-brand {
+  display: block;
+}
+
+.portal-brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.portal-lab-logo {
+  display: block;
+  height: clamp(32px, 2.8vw, 42px);
+  width: auto;
+  flex-shrink: 0;
+}
+
+.portal-brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
 .portal-lab-name {
   margin: 0;
   font-family: "FZXiaoBiaoSong-B05S", "STSong", "SimSun", "Noto Serif SC", "Source Han Serif SC", serif;
-  font-size: 1.45rem;
+  font-size: clamp(0.98rem, 1.38vw, 1.3rem);
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   color: #000000;
-  line-height: 1.3;
+  line-height: 1.25;
+  white-space: nowrap;
 }
 
 .portal-lab-en {
-  margin-top: 6px;
+  margin-top: 4px;
   font-family: "Times New Roman", "Times", Georgia, serif;
-  font-size: 0.84rem;
+  font-size: clamp(0.6rem, 0.78vw, 0.74rem);
   font-weight: 700;
   letter-spacing: 0.01em;
-  line-height: 1.35;
+  line-height: 1.25;
   color: #000000;
   text-transform: none;
+  white-space: nowrap;
 }
 
 .portal-nav {
@@ -2521,6 +2645,10 @@ body.is-home-portal .page-view {
   --card-bg-img: url("../assets/images/home-cards/research-bg.png");
 }
 
+.wheel-card.is-ink[data-route="funding"] .wheel-card-frame {
+  --card-bg-img: url("../assets/images/home-cards/funding-bg.png");
+}
+
 .wheel-card.is-ink[data-route="training"] .wheel-card-frame {
   --card-bg-img: url("../assets/images/home-cards/training-bg.png");
 }
@@ -2580,6 +2708,14 @@ body.is-home-portal .page-view {
 
 /* 移动端 / 窄屏门户首页适配 */
 @media (max-width: 860px) {
+  .portal-school-logo {
+    margin-bottom: 8px;
+  }
+
+  .portal-school-logo img {
+    height: 28px;
+  }
+
   .portal-rail {
     left: 20px;
     right: 20px;
@@ -2592,6 +2728,24 @@ body.is-home-portal .page-view {
     padding: 12px 14px;
     border: 1px solid var(--border-hairline);
     border-radius: 10px;
+  }
+
+  .portal-brand-lockup {
+    gap: 8px;
+  }
+
+  .portal-lab-logo {
+    height: 34px;
+  }
+
+  .portal-lab-name {
+    font-size: clamp(0.92rem, 3.6vw, 1.22rem);
+    white-space: nowrap;
+  }
+
+  .portal-lab-en {
+    font-size: clamp(0.56rem, 2.15vw, 0.74rem);
+    white-space: nowrap;
   }
 
   .portal-nav {
