@@ -221,8 +221,26 @@ async function handleApi(req, res, urlPath) {
   return sendJson(res, 404, { ok: false, error: "API 路由不存在" });
 }
 
+// 仅允许本机访问管理后台与写入类接口；局域网内其他人只能浏览官网
+function isLocalRequest(req) {
+  const addr = (req.socket && req.socket.remoteAddress) || "";
+  return addr === "127.0.0.1" || addr === "::1" || addr === "::ffff:127.0.0.1";
+}
+
 const server = http.createServer((req, res) => {
   const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
+
+  const lowerPath = urlPath.toLowerCase();
+  const isAdminRoute =
+    lowerPath.startsWith("/api/") && lowerPath !== "/api/health" ||
+    lowerPath === "/admin.html" ||
+    lowerPath === "/js/admin.js" ||
+    lowerPath === "/styles/admin.css";
+  if (isAdminRoute && !isLocalRequest(req)) {
+    res.writeHead(403, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end("403 Forbidden：管理后台仅限本机访问");
+    return;
+  }
 
   if (urlPath.startsWith("/api/")) {
     handleApi(req, res, urlPath);
@@ -304,7 +322,20 @@ const server = http.createServer((req, res) => {
   }
 });
 
-server.listen(PORT, "127.0.0.1", () => {
+// 默认仅本机可访问；设置 HOST=0.0.0.0 后同一局域网内的人也能浏览
+// （管理后台始终仅限本机）
+const HOST = process.env.HOST || "127.0.0.1";
+server.listen(PORT, HOST, () => {
   console.log(`历史实验室官网已启动：http://127.0.0.1:${PORT}`);
-  console.log(`管理员内容后台地址：http://127.0.0.1:${PORT}/admin.html`);
+  console.log(`管理员内容后台地址（仅本机）：http://127.0.0.1:${PORT}/admin.html`);
+  if (HOST === "0.0.0.0") {
+    const nets = require("os").networkInterfaces();
+    Object.keys(nets).forEach((name) => {
+      (nets[name] || []).forEach((n) => {
+        if (n.family === "IPv4" && !n.internal) {
+          console.log(`局域网访问地址（发给同一 Wi-Fi 的人）：http://${n.address}:${PORT}`);
+        }
+      });
+    });
+  }
 });
