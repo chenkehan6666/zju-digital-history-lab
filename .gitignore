@@ -1,0 +1,14 @@
+# 部署产物（大体积 tar 包与嵌套 git 仓库，不进源码仓库）
+.sites-deploy/
+
+# 本地管理员账号配置（含密码，勿上传）
+data/admin-config.json
+
+# 服务器自动生成的备份文件
+data/site-content.backup.js
+
+# 依赖与系统文件
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

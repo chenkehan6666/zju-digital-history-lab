@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>内容管理后台 · 数字历史实验室</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/admin.css" />
+</head>
+<body class="admin-body">
+  <!-- 登录界面 -->
+  <section class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-mark">史</div>
+        <div>
+          <div class="login-title">实验室官网 · 内容管理后台</div>
+          <div class="login-sub">DIGITAL HISTORY LAB ADMIN</div>
+        </div>
+      </div>
+
+      <form id="loginForm" class="admin-form" autocomplete="on">
+        <div class="form-group">
+          <label for="loginUsername">管理员账号</label>
+          <input
+            id="loginUsername"
+            name="username"
+            type="text"
+            placeholder="请输入管理员账号"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">密码</label>
+          <input
+            id="loginPassword"
+            name="password"
+            type="password"
+            placeholder="请输入管理员密码"
+            required
+          />
+        </div>
+        <div class="login-error" id="loginError" role="alert"></div>
+        <button class="btn btn-primary login-submit" type="submit" id="loginSubmitBtn">
+          登录管理后台
+        </button>
+      </form>
+
+      <div class="login-hint">
+        <div><strong>默认本地测试账号：</strong><code>admin</code> &nbsp;/&nbsp; 密码：<code>historylab2026</code></div>
+        <div>账号密码配置文件位于 <code>data/admin-config.json</code>，正式部署前请务必修改。</div>
+        <div id="modeHint" class="mode-hint">正在检测本地服务连接...</div>
+      </div>
+
+      <div class="login-back">
+        <a href="index.html">← 返回实验室官网首页</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 管理主界面 -->
+  <div class="admin-shell" id="adminShell" hidden>
+    <!-- 顶部工具栏 -->
+    <header class="admin-topbar">
+      <div class="admin-topbar-left">
+        <div class="brand-mark" style="width:32px;height:32px;font-size:0.9rem;">史</div>
+        <div>
+          <div class="admin-topbar-title">数字历史实验室 · 内容管理后台</div>
+          <div class="admin-topbar-meta">
+            当前管理员：<strong id="currentUserLabel">admin</strong>
+            <span class="dot-sep">·</span>
+            <span id="saveStatusBadge" class="status-pill status-saved">已同步</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-topbar-actions">
+        <a class="btn btn-outline btn-sm" href="index.html" target="_blank" rel="noopener">预览官网 ↗</a>
+        <button class="btn btn-outline btn-sm" id="exportJsBtn" type="button">导出备份</button>
+        <button class="btn btn-primary btn-sm" id="saveAllBtn" type="button">保存更改到官网</button>
+        <button class="btn btn-outline btn-sm" id="logoutBtn" type="button">退出登录</button>
+      </div>
+    </header>
+
+    <div class="admin-layout">
+      <!-- 左侧栏目导航 -->
+      <aside class="admin-sidebar" aria-label="后台栏目导航">
+        <div class="sidebar-group-title">基础与主页</div>
+        <button class="sidebar-item active" data-section="lab" type="button">
+          <span>实验室基础与主页</span>
+        </button>
+
+        <div class="sidebar-group-title">团队介绍</div>
+        <button class="sidebar-item" data-section="team_research" type="button">
+          <span>研究团队</span>
+          <span class="sidebar-count" id="count-team_research">0</span>
+        </button>
+        <button class="sidebar-item" data-section="team_partners" type="button">
+          <span>产业伙伴</span>
+          <span class="sidebar-count" id="count-team_partners">0</span>
+        </button>
+        <button class="sidebar-item" data-section="team_students" type="button">
+          <span>学生团队</span>
+          <span class="sidebar-count" id="count-team_students">0</span>
+        </button>
+
+        <div class="sidebar-group-title">业务与学术栏目</div>
+        <button class="sidebar-item" data-section="exhibitions" type="button">
+          <span>沉浸展览</span>
+          <span class="sidebar-count" id="count-exhibitions">0</span>
+        </button>
+        <button class="sidebar-item" data-section="training" type="button">
+          <span>培训（会议/讲座/工作坊）</span>
+          <span class="sidebar-count" id="count-training">0</span>
+        </button>
+        <button class="sidebar-item" data-section="platforms" type="button">
+          <span>数字平台 / 工具</span>
+          <span class="sidebar-count" id="count-platforms">0</span>
+        </button>
+        <button class="sidebar-item" data-section="research" type="button">
+          <span>研究成果</span>
+          <span class="sidebar-count" id="count-research">0</span>
+        </button>
+        <button class="sidebar-item" data-section="guide" type="button">
+          <span>使用说明</span>
+          <span class="sidebar-count" id="count-guide">0</span>
+        </button>
+      </aside>
+
+      <!-- 右侧内容工作区 -->
+      <main class="admin-main" id="adminMain"></main>
+    </div>
+  </div>
+
+  <!-- 条目编辑 / 新增弹窗 -->
+  <div class="modal-backdrop" id="editorModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-panel editor-modal-panel">
+      <div class="modal-header">
+        <h3 class="modal-title" id="editorModalTitle">编辑条目</h3>
+        <button class="modal-close" id="editorModalClose" type="button" aria-label="关闭弹窗">×</button>
+      </div>
+      <div class="modal-body" id="editorModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 轻提示 Toast -->
+  <div class="toast" id="adminToast" role="status" aria-live="polite"></div>
+
+  <script src="data/site-content.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
