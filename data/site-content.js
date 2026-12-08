@@ -27,7 +27,7 @@ window.SITE_CONTENT = {
   "home": {
     "metrics": [
       {
-        "value": "3",
+        "value": "5",
         "label": "平台+工具",
         "note": ""
       },
@@ -90,7 +90,7 @@ window.SITE_CONTENT = {
         "meta": "02 · 数字平台/工具",
         "title": "数字平台/工具",
         "en": "DIGITAL PLATFORMS",
-        "subtitle": "数智科举平台、史迹（Historia）与 AIstorian",
+        "subtitle": "数智科举平台、史迹（Historia）、AIstorian 与 Oin",
         "route": "platforms",
         "image": "assets/images/home-cards/platforms-bg.png",
         "video": "",
@@ -767,6 +767,27 @@ window.SITE_CONTENT = {
         ],
         "demoUrl": "",
         "docsUrl": "#/guide",
+        "repoUrl": ""
+      },
+      {
+        "id": "tool-oin",
+        "name": "Oin",
+        "enName": "Oin Studio",
+        "category": "AIGC 影视创作工作台",
+        "status": "内测中",
+        "version": "",
+        "cover": "",
+        "slides": [],
+        "tags": ["AI 无限画布", "导演分镜", "3D 预演", "多轨剪辑"],
+        "summary": "面向历史影像与数字叙事创作的多模型 AI 工作台：在无限画布上完成导演分镜、3D 白模预演与多轨非线性剪辑，支持从策划到成片的一体化流程。",
+        "features": [
+          "多模型 AI 无限画布：在同一画布上组织镜头、素材与生成结果。",
+          "导演分镜与 3D 白模预演：先搭叙事与空间，再进入成片。",
+          "多轨非线性剪辑：把分镜、生成片段与音画在同一时间线上收束。"
+        ],
+        "demoUrl": "https://oin.industry7view.com",
+        "demoLabel": "在线体验",
+        "docsUrl": "",
         "repoUrl": ""
       }
     ]
