@@ -1584,6 +1584,55 @@ button {
   flex-wrap: wrap;
 }
 
+.platform-embed-section {
+  margin-top: 16px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.platform-embed-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-hairline);
+  background: rgba(250, 248, 243, 0.75);
+}
+
+.platform-embed-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.platform-embed-meta strong {
+  font-size: 0.98rem;
+  color: var(--ink-primary);
+}
+
+.platform-embed-meta span {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.platform-embed-shell {
+  width: 100%;
+  background: #ffffff;
+}
+
+.platform-embed-frame {
+  display: block;
+  width: 100%;
+  height: 76vh;
+  min-height: 520px;
+  border: 0;
+}
+
 .platform-detail-grid {
   display: grid;
   grid-template-columns: 1.55fr 0.95fr;
@@ -2334,7 +2383,7 @@ body.is-home-portal .page-view {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url("../assets/images/home-bg.jpg");
+  background-image: url("../assets/images/home-bg.jpg?v=20261208-gongbi");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -2687,31 +2736,31 @@ body.is-home-portal .page-view {
 }
 
 .wheel-card.is-ink[data-route="team"] .wheel-card-frame {
-  --card-bg-img: url("../assets/images/home-cards/team-bg.png");
+  --card-bg-img: url("../assets/images/home-cards/team-bg.png?v=20261208-gongbi");
 }
 
 .wheel-card.is-ink[data-route="exhibitions"] .wheel-card-frame {
-  --card-bg-img: url("../assets/images/home-cards/exhibitions-bg.png");
+  --card-bg-img: url("../assets/images/home-cards/exhibitions-bg.png?v=20261208-gongbi");
 }
 
 .wheel-card.is-ink[data-route="platforms"] .wheel-card-frame {
-  --card-bg-img: url("../assets/images/home-cards/platforms-bg.png");
+  --card-bg-img: url("../assets/images/home-cards/platforms-bg.png?v=20261208-gongbi");
 }
 
 .wheel-card.is-ink[data-route="research"] .wheel-card-frame {
-  --card-bg-img: url("../assets/images/home-cards/research-bg.png");
+  --card-bg-img: url("../assets/images/home-cards/research-bg.png?v=20261208-gongbi");
 }
 
 .wheel-card.is-ink[data-route="funding"] .wheel-card-frame {
-  --card-bg-img: url("../assets/images/home-cards/funding-bg.png");
+  --card-bg-img: url("../assets/images/home-cards/funding-bg.png?v=20261208-gongbi");
 }
 
 .wheel-card.is-ink[data-route="training"] .wheel-card-frame {
-  --card-bg-img: url("../assets/images/home-cards/training-bg.png");
+  --card-bg-img: url("../assets/images/home-cards/training-bg.png?v=20261208-gongbi");
 }
 
 .wheel-card.is-ink[data-route="guide"] .wheel-card-frame {
-  --card-bg-img: url("../assets/images/home-cards/guide-bg.png");
+  --card-bg-img: url("../assets/images/home-cards/guide-bg.png?v=20261208-gongbi");
 }
 
 .wheel-card.is-ink .wheel-ink-static {

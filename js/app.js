@@ -1325,6 +1325,34 @@
             : ""
         }
 
+        ${
+          tool.embedUrl
+            ? `
+          <section class="platform-embed-section" aria-label="${esc(tool.embedTitle || tool.name)} 内嵌工作台">
+            <div class="platform-embed-header">
+              <div class="platform-embed-meta">
+                <strong>${esc(tool.embedTitle || tool.name)} · 在线工作台</strong>
+                <span>若浏览器拦截第三方 Cookie 导致内嵌登录受限，请点击右侧按钮在新窗口打开</span>
+              </div>
+              <a class="btn btn-primary btn-sm" href="${esc(tool.demoUrl || tool.embedUrl)}" target="_blank" rel="noopener">
+                在新窗口打开 ↗
+              </a>
+            </div>
+            <div class="platform-embed-shell">
+              <iframe
+                class="platform-embed-frame"
+                src="${esc(tool.embedUrl)}"
+                title="${esc(tool.embedTitle || tool.enName || tool.name)}"
+                allow="fullscreen; clipboard-read; clipboard-write"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            </div>
+          </section>
+        `
+            : ""
+        }
+
         <div class="platform-detail-grid">
           <section class="platform-detail-card">
             <h2>平台简介与核心功能</h2>
