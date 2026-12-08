@@ -122,7 +122,7 @@ window.SITE_CONTENT = {
         "meta": "04 · 沉浸展览",
         "title": "沉浸展览",
         "en": "IMMERSIVE EXHIBITIONS",
-        "subtitle": "课程作品、工作坊、影视/互动影游、文创IP与数字展览",
+        "subtitle": "课程作品、影视/互动影游、文创IP与数字展览",
         "route": "exhibitions",
         "image": "assets/images/home-cards/exhibitions-bg.png?v=20261208-gongbi",
         "video": "",
@@ -316,6 +316,26 @@ window.SITE_CONTENT = {
         "email": "",
         "link": "",
         "image": "assets/images/team/chen-kehan.jpg"
+      },
+      {
+        "name": "王侃良",
+        "role": "副研究员",
+        "affiliation": "浙江工商大学东西文明互鉴研究院",
+        "focus": "东亚知识社会史、数字人文研究",
+        "bio": "复旦大学硕士，日本名古屋大学文学博士，现任浙江工商大学东西文明互鉴研究院副研究员，院长助理，数字人文实验室执行主任。研究领域为东亚知识社会史与数字人文研究。在《日本学研究》《浙江工商大学学报》《语言战略研究》《域外汉籍研究集刊》《日语学习与研究》等海内外重要期刊发表多篇学术论文，译有《日本人的姓与名》。",
+        "email": "",
+        "link": "",
+        "image": ""
+      },
+      {
+        "name": "张夏菁",
+        "role": "副教授、硕导",
+        "affiliation": "浙江理工大学",
+        "focus": "清代满汉文档案研究",
+        "bio": "浙江理工大学副教授、硕导，浙江省高层次人才支持计划青年拔尖层次人才。主要从事清代满汉文档案研究，主持国家社科基金项目、浙江省社科项目、故宫博物馆开放课题等十余项，一作发表SSCI、A&HCI、CSSCI等论文二十余篇。",
+        "email": "",
+        "link": "",
+        "image": "assets/images/team/zhang-xiajing.jpg"
       }
     ],
     "partners": [
@@ -334,14 +354,22 @@ window.SITE_CONTENT = {
         "description": "",
         "website": "",
         "logo": "assets/images/partners/netease-zhurong-logo.svg"
+      },
+      {
+        "name": "Delta Space",
+        "category": "创新共创空间",
+        "cooperation": "AI科举IP设计 Hack-House 系列工作坊与数字叙事共创",
+        "description": "Delta Space 迭代空间与实验室联合举办多期“金榜 Hack-House”AI科举IP设计工作坊，支持跨学科创意共创与线下展演交流。",
+        "website": "",
+        "logo": "assets/images/partners/delta-space-logo.svg"
       }
     ],
     "studentsIntro": "本科生、硕士生和博士生围绕史料校核、数据标注、工具开发和数字叙事开展项目实践。学生从一个可核验的历史问题入手，最终交付带有出处说明的数据、研究报告或可演示的原型。",
     "students": []
   },
   "exhibitions": {
-    "intro": "由浙江大学历史学院数智史学交叉实验室团队、课程、工作坊参与者与合作伙伴共创的多元作品展示，涵盖互动游戏、AIGC影视短片、历史文创IP与沉浸式数字展陈，探索历史文脉与数字智能的深度融合。",
-    "categories": ["全部", "学生课程作品", "研学工作坊", "影视/互动影游", "文创IP", "数字展览"],
+    "intro": "由浙江大学历史学院数智史学交叉实验室团队、课程学生与合作伙伴共创的多元作品展示，涵盖学生课程作品、AIGC影视与互动影游、历史文创IP及沉浸式数字展陈，探索历史文脉与数字智能的深度融合。",
+    "categories": ["全部", "学生课程作品", "影视/互动影游", "文创IP", "数字展览"],
     "items": [
       {
         "id": "exh-course-xiruguanke",
@@ -416,36 +444,6 @@ window.SITE_CONTENT = {
         "details": "廪生沈墨清因追查科举舞弊惨遭毒杀，弟弟沈砚知毅然抹去自身身份，顶替亡兄苟活于世。白日，他模仿兄长的言行神态，直面凶徒的重重试探，竭力掩盖身份破绽；入夜，凭借兄长尚未散尽的魂灵羁绊，意识离体潜入隐秘之地，偷听罪案密谋，搜集舞弊证据。随着调查深入，行贿考官、暗通考试关节的黑幕逐渐浮出，投毒凶手赵德海及其团伙的接头踪迹也被他掌握。秋闱将近，步步杀机如影随形，沈砚知以身涉险，誓要揭开这场藏在科举光鲜外壳下的窃命阴谋。",
         "mediaType": "image",
         "cover": "",
-        "videoUrl": "",
-        "externalLink": ""
-      },
-      {
-        "id": "exh-workshop-hackhouse",
-        "category": "研学工作坊",
-        "title": "金榜 HACKHOUSE · AI科举IP设计第一期《一个举子的一生》",
-        "date": "2026年10月24日",
-        "location": "DELTA SPACE 迭代空间 · 杭州西湖区开物创新大厦A座13F",
-        "authors": "授课导师：陈珂涵 · 特邀嘉宾：Gunnar Schritter",
-        "tags": ["科举人物", "AI科举IP设计", "数字叙事"],
-        "summary": "工作坊以科举人物为题，学生从史料里提取可讲述的情节，制作人物视觉方案、短片或互动叙事原型。",
-        "details": "“启真问创·稽古问新”项目系列活动之 Hack-House 系列工作坊第一期。围绕人物与场景设定、脚本、分镜和样片开展实践，要求作品附主要史料出处，标明有文献依据的内容与艺术加工。",
-        "mediaType": "image",
-        "cover": "assets/images/exhibitions/hackhouse-1.jpeg",
-        "videoUrl": "",
-        "externalLink": ""
-      },
-      {
-        "id": "exh-workshop-hackhouse-2",
-        "category": "研学工作坊",
-        "title": "金榜·剧启新声 · Hack-House AI科举IP设计第2期",
-        "date": "2026年11月29日",
-        "location": "DELTA SPACE 迭代空间 · 杭州市开物创新大厦A座13楼",
-        "authors": "主讲嘉宾：于秋石、陈珂涵 · 特邀嘉宾：顾虹艳",
-        "tags": ["金榜IP", "Hack-House", "数字叙事共创"],
-        "summary": "Hack-House 共创招募第 2 期，邀请导演编剧与产业顾问共同指导，探索科举历史题材的影视化与互动叙事共创。",
-        "details": "由浙江大学历史学院数智史学交叉实验室主办，获浙江大学历史学院基础学科拔尖学生培养计划 2.0 基地经费支持。围绕科举人物与叙事剧本展开跨学科共创。",
-        "mediaType": "image",
-        "cover": "assets/images/exhibitions/hackhouse-2.png",
         "videoUrl": "",
         "externalLink": ""
       },
@@ -633,6 +631,18 @@ window.SITE_CONTENT = {
         "linkLabel": "查看活动介绍"
       },
       {
+        "category": "学术工作坊",
+        "status": "已结束",
+        "date": "2026.11.29",
+        "title": "金榜·剧启新声 · Hack-House AI科举IP设计第2期",
+        "speakerOrHost": "主讲嘉宾：于秋石、陈珂涵 · 特邀嘉宾：顾虹艳（主办：浙江大学历史学院数智史学交叉实验室）",
+        "location": "DELTA SPACE 迭代空间 · 杭州市开物创新大厦A座13楼",
+        "summary": "Hack-House 共创招募第 2 期，邀请导演编剧与产业顾问共同指导，探索科举历史题材的影视化与互动叙事共创；获浙江大学历史学院基础学科拔尖学生培养计划 2.0 基地经费支持。",
+        "poster": "assets/images/exhibitions/hackhouse-2.png",
+        "link": "",
+        "linkLabel": "活动回顾整理中"
+      },
+      {
         "category": "会议",
         "status": "已结束",
         "date": "2026.11.08 13:30–18:30",
@@ -655,6 +665,18 @@ window.SITE_CONTENT = {
         "poster": "assets/images/training/event-3-campbell.png",
         "link": "https://mp.weixin.qq.com/s/dIZuLzXco6rVXXOKLZMQuw",
         "linkLabel": "查看活动推文"
+      },
+      {
+        "category": "学术工作坊",
+        "status": "已结束",
+        "date": "2026.10.24",
+        "title": "金榜 HACKHOUSE · AI科举IP设计第一期《一个举子的一生》",
+        "speakerOrHost": "授课导师：陈珂涵 · 特邀嘉宾：Gunnar Schritter（“启真问创·稽古问新”项目系列活动）",
+        "location": "DELTA SPACE 迭代空间 · 杭州西湖区开物创新大厦A座13F",
+        "summary": "工作坊以科举人物为题，围绕人物与场景设定、脚本、分镜和样片开展实践，学生从史料里提取可讲述的情节，制作人物视觉方案、短片或互动叙事原型。",
+        "poster": "assets/images/exhibitions/hackhouse-1.jpeg",
+        "link": "",
+        "linkLabel": "活动回顾整理中"
       },
       {
         "category": "学术工作坊",
