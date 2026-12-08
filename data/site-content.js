@@ -22,6 +22,12 @@ window.SITE_CONTENT = {
       "qrImage": "assets/images/wechat-qr.png",
       "enableFeed": false,
       "feedApiUrl": ""
+    },
+    "siteQr": {
+      "title": "实验室官方网站",
+      "url": "https://chenkehan6666.github.io/zju-digital-history-lab/",
+      "description": "扫码直接访问官网，便于讲座 PPT、宣传海报展示与转发分享。",
+      "qrImage": "assets/images/site-qr.png"
     }
   },
   "home": {
@@ -139,10 +145,10 @@ window.SITE_CONTENT = {
       },
       {
         "id": "funding",
-        "meta": "06 · 基金支持",
-        "title": "基金支持",
-        "en": "FUNDING & SUPPORT",
-        "subtitle": "获批科研教改项目与企业资助伙伴",
+        "meta": "06 · 合作与基金支持",
+        "title": "合作与基金支持",
+        "en": "COOPERATION & FUNDING",
+        "subtitle": "学术合作机构、获批科研教改项目与资助伙伴",
         "route": "funding",
         "image": "assets/images/home-cards/funding-bg.png",
         "video": "",
@@ -166,11 +172,11 @@ window.SITE_CONTENT = {
     ]
   },
   "team": {
-    "intro": "实验室由 2024 年组建的数智科举平台青年文科交叉团队发展而来，于 2025 年 9 月揭牌成立。目前，实验室以历史学研究为主，涵盖计算机、教育学、社会学、设计等跨学科交叉领域 14 名学者与 1 名产业合作专家。",
+    "intro": "实验室由 2024 年组建的浙江大学数智科举平台青年文科交叉团队发展而来，于 2025 年 9 月揭牌成立。目前，实验室以历史学研究为主，涵盖计算机、教育学、社会学、设计等跨学科交叉领域 14 名学者与 1 名产业合作专家。",
     "research": [
       {
         "name": "张燕飞",
-        "role": "实验室主任 / 「百人计划」研究员",
+        "role": "实验室主任 / 百人计划研究员",
         "affiliation": "浙江大学历史学院",
         "focus": "中国古代思想史、科举史、数字史学",
         "bio": "负责实验室发展规划与学术建设、项目统筹、校企合作及课程规划，主持建设数智科举平台，开展数智史学教学和学生项目指导。",
@@ -189,19 +195,10 @@ window.SITE_CONTENT = {
         "image": "assets/images/team/zhou-jia.png"
       },
       {
-        "name": "孙英刚",
-        "role": "求是特聘教授",
-        "affiliation": "浙江大学",
-        "focus": "",
-        "bio": "",
-        "email": "",
-        "link": "",
-        "image": "assets/images/team/sun-yinggang.png"
-      },
-      {
         "name": "祖慧",
-        "role": "教授",
-        "affiliation": "浙江大学",
+        "role": "首席专家 / 教授",
+        "affiliation": "浙江大学历史学院",
+        "tag": "首席专家",
         "focus": "",
         "bio": "",
         "email": "",
@@ -209,9 +206,30 @@ window.SITE_CONTENT = {
         "image": "assets/images/team/zu-hui.png"
       },
       {
+        "name": "陈璐",
+        "role": "首席专家 / 百人计划研究员",
+        "affiliation": "浙江大学计算机科学与技术学院",
+        "tag": "首席专家",
+        "focus": "",
+        "bio": "",
+        "email": "",
+        "link": "",
+        "image": "assets/images/team/chen-lu.png"
+      },
+      {
+        "name": "孙英刚",
+        "role": "长江学者、求是特聘教授",
+        "affiliation": "浙江大学历史学院",
+        "focus": "",
+        "bio": "",
+        "email": "",
+        "link": "",
+        "image": "assets/images/team/sun-yinggang.png"
+      },
+      {
         "name": "杜正贞",
         "role": "教授",
-        "affiliation": "浙江大学",
+        "affiliation": "浙江大学历史学院",
         "focus": "",
         "bio": "",
         "email": "",
@@ -221,7 +239,7 @@ window.SITE_CONTENT = {
       {
         "name": "尤淑君",
         "role": "教授",
-        "affiliation": "浙江大学",
+        "affiliation": "浙江大学历史学院",
         "focus": "",
         "bio": "",
         "email": "",
@@ -231,7 +249,7 @@ window.SITE_CONTENT = {
       {
         "name": "陈志坚",
         "role": "副教授",
-        "affiliation": "浙江大学",
+        "affiliation": "浙江大学历史学院",
         "focus": "",
         "bio": "",
         "email": "",
@@ -251,7 +269,7 @@ window.SITE_CONTENT = {
       {
         "name": "赵俊博",
         "role": "百人计划研究员",
-        "affiliation": "浙江大学",
+        "affiliation": "浙江大学计算机科学与技术学院",
         "focus": "",
         "bio": "",
         "email": "",
@@ -259,19 +277,9 @@ window.SITE_CONTENT = {
         "image": "assets/images/team/zhao-junbo.png"
       },
       {
-        "name": "陈璐",
-        "role": "百人计划研究员",
-        "affiliation": "浙江大学",
-        "focus": "",
-        "bio": "",
-        "email": "",
-        "link": "",
-        "image": "assets/images/team/chen-lu.png"
-      },
-      {
         "name": "李木洲",
-        "role": "百人计划研究员",
-        "affiliation": "浙江大学",
+        "role": "长聘副教授",
+        "affiliation": "浙江大学教育学院",
         "focus": "",
         "bio": "",
         "email": "",
@@ -281,7 +289,7 @@ window.SITE_CONTENT = {
       {
         "name": "张晓鸣",
         "role": "百人计划研究员",
-        "affiliation": "浙江大学",
+        "affiliation": "浙江大学社会学系",
         "focus": "",
         "bio": "",
         "email": "",
@@ -301,7 +309,7 @@ window.SITE_CONTENT = {
       {
         "name": "陈珂涵",
         "role": "实验室产业合作专家",
-        "affiliation": "浙江大学历史学院",
+        "affiliation": "浙江大学传媒与国际文化学院研究生",
         "focusLabel": "产业方向",
         "focus": "AIGC影视",
         "bio": "浙江大学历史学院数智史学交叉实验室产业顾问、杭州佳川宇慧科技有限公司创始人、boxart 联合创始人、亚洲电影协会研究会员、浙江大学戏剧与影视研究生。",
@@ -317,7 +325,7 @@ window.SITE_CONTENT = {
         "cooperation": "数智科举平台的用户体验、交互与数据可视化",
         "description": "在实验室提供的史料和研究框架基础上，双方围绕题名录检索、人物关系图谱与数据工作台开展信息架构与交互设计合作。",
         "website": "",
-        "logo": ""
+        "logo": "assets/images/partners/hando-logo.svg"
       },
       {
         "name": "网易祝融工作室",
@@ -325,7 +333,7 @@ window.SITE_CONTENT = {
         "cooperation": "AIGC游戏课程共建、游戏孵化",
         "description": "",
         "website": "",
-        "logo": ""
+        "logo": "assets/images/partners/netease-zhurong-logo.svg"
       }
     ],
     "studentsIntro": "本科生、硕士生和博士生围绕史料校核、数据标注、工具开发和数字叙事开展项目实践。学生从一个可核验的历史问题入手，最终交付带有出处说明的数据、研究报告或可演示的原型。",
@@ -333,11 +341,11 @@ window.SITE_CONTENT = {
   },
   "exhibitions": {
     "intro": "由浙江大学历史学院数智史学交叉实验室团队、课程、工作坊参与者与合作伙伴共创的多元作品展示，涵盖互动游戏、AIGC影视短片、历史文创IP与沉浸式数字展陈，探索历史文脉与数字智能的深度融合。",
-    "categories": ["全部", "课程", "工作坊", "影视/互动影游", "文创IP", "数字展览"],
+    "categories": ["全部", "学生课程作品", "研学工作坊", "影视/互动影游", "文创IP", "数字展览"],
     "items": [
       {
         "id": "exh-course-xiruguanke",
-        "category": "课程",
+        "category": "学生课程作品",
         "title": "《西儒观科》",
         "date": "2025年春季",
         "location": "《科举制度与传统中国》课程",
@@ -356,7 +364,7 @@ window.SITE_CONTENT = {
       },
       {
         "id": "exh-course-shiyilu",
-        "category": "课程",
+        "category": "学生课程作品",
         "title": "《拾遗录》",
         "date": "2025年春季",
         "location": "《科举制度与传统中国》课程",
@@ -375,7 +383,7 @@ window.SITE_CONTENT = {
       },
       {
         "id": "exh-course-jiwei",
-        "category": "课程",
+        "category": "学生课程作品",
         "title": "《棘闱》",
         "date": "2025年春季",
         "location": "《科举制度与传统中国》课程",
@@ -394,7 +402,7 @@ window.SITE_CONTENT = {
       },
       {
         "id": "exh-course-tihun",
-        "category": "课程",
+        "category": "学生课程作品",
         "title": "《替魂》",
         "date": "2025年春季",
         "location": "《科举制度与传统中国》课程",
@@ -413,7 +421,7 @@ window.SITE_CONTENT = {
       },
       {
         "id": "exh-workshop-hackhouse",
-        "category": "工作坊",
+        "category": "研学工作坊",
         "title": "金榜 HACKHOUSE · AI科举IP设计第一期《一个举子的一生》",
         "date": "2026年10月24日",
         "location": "DELTA SPACE 迭代空间 · 杭州西湖区开物创新大厦A座13F",
@@ -428,7 +436,7 @@ window.SITE_CONTENT = {
       },
       {
         "id": "exh-workshop-hackhouse-2",
-        "category": "工作坊",
+        "category": "研学工作坊",
         "title": "金榜·剧启新声 · Hack-House AI科举IP设计第2期",
         "date": "2026年11月29日",
         "location": "DELTA SPACE 迭代空间 · 杭州市开物创新大厦A座13楼",
@@ -627,7 +635,7 @@ window.SITE_CONTENT = {
       {
         "category": "会议",
         "status": "已结束",
-        "date": "11.08 13:30–18:30",
+        "date": "2026.11.08 13:30–18:30",
         "title": "技术与人文：AI史学圆桌会议",
         "speakerOrHost": "报告人：张燕飞、吴铮强、尚平、姜勇、余靖静、王瑞雪 · 与谈人：胡海荣、胡越阳、王贝、周佳 · 主持：晁芊桦（主办：浙江大学历史学院 · 协办：数智史学交叉实验室）",
         "location": "浙江大学紫金港校区成均苑 4 幢 310 室",
@@ -649,7 +657,7 @@ window.SITE_CONTENT = {
         "linkLabel": "查看活动推文"
       },
       {
-        "category": "工作坊",
+        "category": "学术工作坊",
         "status": "已结束",
         "date": "2026.10.16 14:00",
         "title": "与古为新：创新创业分享会",
@@ -661,7 +669,7 @@ window.SITE_CONTENT = {
         "linkLabel": "查看活动推文"
       },
       {
-        "category": "工作坊",
+        "category": "学术工作坊",
         "status": "已结束",
         "date": "2025.09.26",
         "title": "第一期数智史学工作坊暨数智史学交叉实验室揭牌仪式",
@@ -869,7 +877,15 @@ window.SITE_CONTENT = {
     ]
   },
   "funding": {
-    "intro": "浙江大学历史学院数智史学交叉实验室的史料数字化整理、平台研发、课程创新与人才培养，获得国家与省部级科研基金、高校拔尖基地专项及社会企业资助支持，谨致谢忱。",
+    "intro": "浙江大学历史学院数智史学交叉实验室与国内外高校科研机构保持密切学术合作，在史料数字化整理、平台研发、课程创新与人才培养方面获得国家与省部级科研基金、高校拔尖基地专项及社会企业资助支持，谨致谢忱。",
+    "cooperations": [
+      {
+        "name": "湖南大学岳麓书院",
+        "category": "学术合作机构",
+        "lead": "战蓓蓓老师",
+        "description": "围绕中国古代书院史、科举文献与数智史学交叉研究开展校际学术交流与联合合作。"
+      }
+    ],
     "projects": [
       {
         "year": "2026",
@@ -880,6 +896,36 @@ window.SITE_CONTENT = {
         "pi": "张燕飞、周佳",
         "code": "",
         "summary": "支持 Hack-House 系列 AI 科举 IP 设计工作坊、本科生数字叙事与史料数据实践项目。"
+      },
+      {
+        "year": "2025",
+        "level": "省级重大课题",
+        "status": "在研",
+        "title": "《数字时代的科举研究》",
+        "source": "浙江省文化工程重大高质量哲学社会科学重点研究基地重大课题“数字时代的科举研究”",
+        "pi": "",
+        "code": "",
+        "summary": ""
+      },
+      {
+        "year": "2025",
+        "level": "省级教改项目",
+        "status": "在研",
+        "title": "《人工智能与历史学研究生课程教学改革》",
+        "source": "浙江省研究生省级教学改革项目",
+        "pi": "",
+        "code": "",
+        "summary": ""
+      },
+      {
+        "year": "2024",
+        "level": "校级青年交叉团队",
+        "status": "在研",
+        "title": "《基于AI与数字技术的科举数据深度开发与应用》",
+        "source": "浙江大学交叉文科青年交叉创新团队立项资助“数智科举平台研究团队”",
+        "pi": "",
+        "code": "",
+        "summary": ""
       },
       {
         "year": "2025",

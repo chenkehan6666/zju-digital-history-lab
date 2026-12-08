@@ -67,6 +67,14 @@
     const qrHtml = DATA.lab.wechat.qrImage
       ? `<img src="${esc(DATA.lab.wechat.qrImage)}" alt="微信公众号二维码" />`
       : `<span>公众号二维码<br/>占位</span>`;
+    const siteQr = DATA.lab.siteQr || {
+      title: "实验室官方网站",
+      description: "扫码访问官网，便于讲座展示与转发分享。",
+      qrImage: "assets/images/site-qr.png"
+    };
+    const siteQrHtml = siteQr.qrImage
+      ? `<img src="${esc(siteQr.qrImage)}" alt="实验室官方网站二维码" />`
+      : `<span>官网二维码<br/>占位</span>`;
 
     siteFooter.innerHTML = `
       <div class="container">
@@ -81,24 +89,35 @@
           <div>
             <h3 class="footer-title">站点导航</h3>
             <ul class="footer-links">
-              <li><a href="#/home">主页</a></li>
-              <li><a href="#/team">团队介绍</a></li>
-              <li><a href="#/platforms">数字平台/工具</a></li>
-              <li><a href="#/training">学术活动/课程</a></li>
-              <li><a href="#/exhibitions">沉浸展览</a></li>
-              <li><a href="#/research">研究成果</a></li>
-              <li><a href="#/funding">基金支持</a></li>
-              <li><a href="#/guide">使用说明</a></li>
+              <li><a href="#/home" data-nav-reset="home">主页</a></li>
+              <li><a href="#/team" data-nav-reset="team">团队介绍</a></li>
+              <li><a href="#/platforms" data-nav-reset="platforms">数字平台/工具</a></li>
+              <li><a href="#/training" data-nav-reset="training">学术活动/课程</a></li>
+              <li><a href="#/exhibitions" data-nav-reset="exhibitions">沉浸展览</a></li>
+              <li><a href="#/research" data-nav-reset="research">研究成果</a></li>
+              <li><a href="#/funding" data-nav-reset="funding">合作与基金支持</a></li>
+              <li><a href="#/guide" data-nav-reset="guide">使用说明</a></li>
             </ul>
           </div>
           <div>
-            <h3 class="footer-title">最新动态 · 微信公众号</h3>
-            <div class="wechat-card">
-              <div class="wechat-qr">${qrHtml}</div>
-              <div>
-                <div class="wechat-name">${esc(DATA.lab.wechat.accountName)}</div>
-                <div class="wechat-desc">
-                  ${esc(DATA.lab.wechat.description)}
+            <h3 class="footer-title">扫码关注与分享</h3>
+            <div class="footer-qr-pair">
+              <div class="wechat-card">
+                <div class="wechat-qr">${qrHtml}</div>
+                <div>
+                  <div class="wechat-name">${esc(DATA.lab.wechat.accountName)}</div>
+                  <div class="wechat-desc">
+                    ${esc(DATA.lab.wechat.description)}
+                  </div>
+                </div>
+              </div>
+              <div class="wechat-card">
+                <div class="wechat-qr">${siteQrHtml}</div>
+                <div>
+                  <div class="wechat-name">${esc(siteQr.title)}</div>
+                  <div class="wechat-desc">
+                    ${esc(siteQr.description)}
+                  </div>
                 </div>
               </div>
             </div>
@@ -188,7 +207,7 @@
           </nav>
 
           <div class="portal-meta-links">
-            <button type="button" class="portal-meta-btn" data-open-wechat="true">微信公众号</button>
+            <button type="button" class="portal-meta-btn" data-open-wechat="true">公众号 / 官网二维码</button>
             <a class="portal-meta-btn" href="mailto:${esc(DATA.lab.email)}">邮箱联系</a>
             <a class="portal-meta-btn" href="admin.html">内容维护</a>
           </div>
@@ -806,19 +825,30 @@
 
   function openWechatModal() {
     const qrHtml = DATA.lab.wechat.qrImage
-      ? `<img src="${esc(DATA.lab.wechat.qrImage)}" alt="微信公众号二维码" style="width:160px;height:160px;object-fit:cover;border-radius:6px;margin:0 auto 14px;" />`
-      : `<div style="width:160px;height:160px;margin:0 auto 14px;border:1px dashed var(--border-strong);border-radius:6px;display:grid;place-items:center;color:var(--ink-muted);font-size:0.84rem;background:var(--bg-paper);">公众号二维码占位</div>`;
+      ? `<img src="${esc(DATA.lab.wechat.qrImage)}" alt="微信公众号二维码" style="width:156px;height:156px;object-fit:cover;border-radius:6px;margin:0 auto 12px;border:1px solid var(--border-hairline);" />`
+      : `<div style="width:156px;height:156px;margin:0 auto 12px;border:1px dashed var(--border-strong);border-radius:6px;display:grid;place-items:center;color:var(--ink-muted);font-size:0.84rem;background:var(--bg-paper);">公众号二维码占位</div>`;
+    const siteQr = DATA.lab.siteQr || {
+      title: "实验室官方网站",
+      description: "扫码直接访问官网，便于讲座 PPT 与宣传海报展示。",
+      qrImage: "assets/images/site-qr.png"
+    };
+    const siteQrHtml = siteQr.qrImage
+      ? `<img src="${esc(siteQr.qrImage)}" alt="实验室官方网站二维码" style="width:156px;height:156px;object-fit:cover;border-radius:6px;margin:0 auto 12px;border:1px solid var(--border-hairline);" />`
+      : `<div style="width:156px;height:156px;margin:0 auto 12px;border:1px dashed var(--border-strong);border-radius:6px;display:grid;place-items:center;color:var(--ink-muted);font-size:0.84rem;background:var(--bg-paper);">官网二维码占位</div>`;
 
-    modalTitle.textContent = "关注实验室微信公众号";
+    modalTitle.textContent = "微信公众号与官网二维码";
     modalBody.innerHTML = `
-      <div style="text-align:center;padding:8px 0 4px;">
-        ${qrHtml}
-        <div style="font-family:var(--font-serif);font-size:1.1rem;font-weight:700;color:var(--ink-primary);margin-bottom:6px;">
-          ${esc(DATA.lab.wechat.accountName)}
+      <div class="modal-qr-grid">
+        <div class="modal-qr-item">
+          ${qrHtml}
+          <div class="modal-qr-title">${esc(DATA.lab.wechat.accountName)}</div>
+          <p class="modal-qr-desc">${esc(DATA.lab.wechat.description)}</p>
         </div>
-        <p style="margin:0 auto;max-width:360px;font-size:0.9rem;color:var(--ink-secondary);">
-          ${esc(DATA.lab.wechat.description)}
-        </p>
+        <div class="modal-qr-item">
+          ${siteQrHtml}
+          <div class="modal-qr-title">${esc(siteQr.title)}</div>
+          <p class="modal-qr-desc">${esc(siteQr.description)}</p>
+        </div>
       </div>
     `;
     detailModal.classList.add("open");
@@ -857,7 +887,7 @@
                 ${
                   m.link
                     ? `<a class="btn btn-outline btn-sm" href="${esc(m.link)}" target="_blank" rel="noopener">个人主页 ↗</a>`
-                    : `<span class="tag">核心成员</span>`
+                    : `<span class="tag">${esc(m.tag || "核心成员")}</span>`
                 }
               </div>
             </article>
@@ -1087,7 +1117,7 @@
   // 页面 4：培训 (Training) —— AffectUI 分组极细线日程容器 + 行内提示条
   // --------------------------------------------------------------------------
   function renderTraining() {
-    const cats = ["全部", "会议", "讲座", "工作坊"];
+    const cats = ["全部", "会议", "讲座", "学术工作坊"];
     const items =
       state.trainingCat === "全部"
         ? DATA.training.items
@@ -1613,18 +1643,54 @@
   }
 
   // --------------------------------------------------------------------------
-  // 页面 7：基金支持 (Funding & Support) —— 获批项目 + 企业资助与赞助伙伴
+  // 页面 7：合作与基金支持 (Cooperation & Funding) —— 学术合作机构 + 获批项目 + 企业资助伙伴
   // --------------------------------------------------------------------------
   function renderFunding() {
-    const funding = DATA.funding || { intro: "", projects: [], sponsors: [] };
+    const funding = DATA.funding || { intro: "", cooperations: [], projects: [], sponsors: [] };
+    const cooperations = funding.cooperations || [];
     const projects = funding.projects || [];
     const sponsors = funding.sponsors || [];
-    const totalCount = projects.length + sponsors.length;
+    const totalCount = cooperations.length + projects.length + sponsors.length;
 
     return `
-      ${renderPageHeader("Funding & Support", "基金支持", funding.intro, `${totalCount} 项资助与支持`)}
+      ${renderPageHeader("Cooperation & Funding", "合作与基金支持", funding.intro, `${totalCount} 项合作与资助`)}
 
       <div class="container">
+        <section class="funding-block">
+          <div class="funding-block-head">
+            <div>
+              <h2 class="funding-block-title">学术合作机构</h2>
+              <p class="funding-block-sub">与兄弟高校院所开展数智史学、书院文献与科举史跨校合作研究</p>
+            </div>
+            <span class="page-count-badge">${cooperations.length} 家</span>
+          </div>
+
+          ${
+            cooperations.length === 0
+              ? `<div class="empty-state">学术合作机构整理中。</div>`
+              : `
+            <div class="card-grid-2">
+              ${cooperations
+                .map(
+                  (c) => `
+                <article class="card">
+                  <div class="card-body">
+                    <div class="card-meta" style="margin-bottom:8px;">
+                      <span class="tag">${esc(c.category || "学术合作")}</span>
+                      ${c.lead ? `<span>负责老师：<strong>${esc(c.lead)}</strong></span>` : ""}
+                    </div>
+                    <h3 class="card-title">${esc(c.name)}</h3>
+                    ${c.description ? `<p class="card-desc">${esc(c.description)}</p>` : ""}
+                  </div>
+                </article>
+              `
+                )
+                .join("")}
+            </div>
+          `
+          }
+        </section>
+
         <section class="funding-block">
           <div class="funding-block-head">
             <div>
@@ -2120,6 +2186,37 @@
   if (headerWechatBtn) {
     headerWechatBtn.addEventListener("click", openWechatModal);
   }
+
+  function resetRouteState(route) {
+    if (route === "team") {
+      state.teamTab = "research";
+    } else if (route === "platforms") {
+      state.platformDetailId = null;
+      state.platformSlideIndex = 0;
+      state.platformDetailSlideIndex = 0;
+    } else if (route === "exhibitions") {
+      state.exhibitionCat = "全部";
+    } else if (route === "training") {
+      state.trainingCat = "全部";
+    } else if (route === "research") {
+      state.researchType = "全部";
+      state.researchQuery = "";
+    }
+  }
+
+  // 点击顶部导航栏或页脚一级导航时，始终重置并回到对应一级主页面
+  document.addEventListener("click", (e) => {
+    const navTarget = e.target.closest(".site-nav .nav-link, .footer-links a[data-nav-reset], .portal-nav-link");
+    if (!navTarget) return;
+    const targetRoute = navTarget.dataset.route || navTarget.dataset.navReset;
+    if (!targetRoute || !ROUTES[targetRoute]) return;
+    resetRouteState(targetRoute);
+    const currentRoute = getCurrentRoute();
+    if (currentRoute === targetRoute) {
+      e.preventDefault();
+      renderCurrentPage(true);
+    }
+  });
 
   window.addEventListener("hashchange", () => renderCurrentPage(true));
 

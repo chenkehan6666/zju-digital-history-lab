@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 110" width="380" height="110" role="img" aria-label="网易祝融工作室">
+  <rect width="380" height="110" fill="none" />
+  <g transform="translate(22, 20)">
+    <rect x="0" y="6" width="58" height="58" rx="12" fill="#B8211E" />
+    <path d="M29 15c5.8 7.2 12 12.6 12 21.8 0 7.2-5.4 13.2-12 13.2s-12-6-12-13.2c0-4.2 1.8-8.2 4.6-11.8.4 3.4 2 5.4 4.2 5.6-.8-4.8.4-10.6 3.2-15.6z" fill="#FAF8F4" />
+    <path d="M29 29c2.5 3.1 5 5.8 5 9.6 0 3.1-2.2 5.4-5 5.4s-5-2.3-5-5.4c0-3.8 2.5-6.5 5-9.6z" fill="#B8211E" />
+    <text x="74" y="38" font-family="'FZXiaoBiaoSong-B05S', 'STSong', 'Noto Serif SC', serif" font-size="24" font-weight="700" letter-spacing="2" fill="#181818">网易 · 祝融工作室</text>
+    <text x="75" y="59" font-family="'Times New Roman', Georgia, serif" font-size="12" font-weight="700" letter-spacing="1.6" fill="#5A5A5A">NETEASE GAMES · ZHURONG STUDIO</text>
+  </g>
+</svg>
