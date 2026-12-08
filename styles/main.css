@@ -2301,12 +2301,14 @@ button {
 body.is-home-portal {
   height: 100vh;
   overflow: hidden;
-  background-color: #faf8f3;
+  background-color: #f5f0e4;
   background-image: none;
 }
 
 body.is-home-portal::before {
-  display: none;
+  display: block;
+  opacity: 0.28;
+  filter: sepia(10%) brightness(1.04) contrast(1.02);
 }
 
 body.is-home-portal .template-notice,
@@ -2325,7 +2327,7 @@ body.is-home-portal .page-view {
   width: 100%;
   height: 100vh;
   overflow: hidden;
-  background-color: #faf8f3;
+  background-color: transparent;
 }
 
 .home-portal::before {
@@ -2336,8 +2338,9 @@ body.is-home-portal .page-view {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  filter: brightness(1.06) saturate(0.92);
-  opacity: 0.78;
+  mix-blend-mode: multiply;
+  filter: brightness(1.03) saturate(0.96);
+  opacity: 0.88;
   pointer-events: none;
   z-index: 0;
 }
