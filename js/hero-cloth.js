@@ -1,10 +1,9 @@
 /**
  * ============================================================================
- * 轻盈窗帘薄纱持续慢飘效果 (HeroCloth3D · Pure Weightless Curtain Drift)
+ * 轻盈窗帘薄纱：持续慢飘 + 丝滑拖拽展开变形 (HeroCloth3D)
  * ----------------------------------------------------------------------------
- * - 无弹簧 Q 弹抖动、无点击/鼠标拉扯反弹
- * - 纯解析慢动作窗帘风场：顶部轻柔垂挂，中下摆随微风持续、平滑、无重量地舒缓飘动
- * - 精准剔除纯白底色，保留薄纱透光层次与边缘柔光
+ * - 常态：纯慢速无重量窗纱飘动，悬停不抖动、绝不 Q 弹
+ * - 拖拽（按下鼠标或手指拖动）：顺滑抓取、拉展、变形薄纱，松手后如轻纱落水般无回弹缓慢复位
  * ============================================================================
  */
 (function () {
@@ -14,30 +13,45 @@
     attribute vec2 a_uv;
 
     uniform float u_time;
+    uniform vec2 u_grabUV;
+    uniform vec2 u_dragDelta;
+    uniform float u_dragLift;
+    uniform float u_aspect;
 
     varying vec2 v_uv;
     varying vec3 v_normal;
     varying float v_z;
 
-    // 纯平滑解析窗帘飘动场（零弹性抖动，像微风里缓缓吹动的真丝窗纱）
     vec3 curtainDisplace(vec2 uv) {
       float t = u_time;
-      // 顶部 (uv.y = 0) 像窗帘杆轻柔固定，越往下摆 (uv.y -> 1) 飘动幅度越舒展
+      // 1) 常态慢速无重量窗纱飘动
       float hang = pow(clamp(uv.y, 0.0, 1.0), 1.15);
-      // 左侧衔接平稳，右侧纱摆自由舒展
       float side = smoothstep(0.16, 0.62, uv.x);
       float mask = (0.18 + 0.82 * hang) * (0.25 + 0.75 * side);
 
-      // 多层极缓慢的大尺度 S 形穿堂微风（慢节奏、无重量、无反弹）
       float breeze = 0.72 + 0.28 * sin(t * 0.28);
       float w1 = sin(uv.x * 2.6 + uv.y * 1.9 - t * 0.58) * 0.068;
       float w2 = cos(uv.x * 1.5 - uv.y * 2.4 + t * 0.41) * 0.038;
       float w3 = sin(uv.x * 4.2 + uv.y * 3.1 - t * 0.82) * 0.014;
 
       float dz = (w1 + w2 + w3) * mask * breeze;
-      // 随鼓风产生的轻柔横向飘摆与微幅托举
       float dx = sin(uv.y * 2.1 - t * 0.46 + uv.x * 1.1) * 0.028 * mask * breeze;
       float dy = cos(uv.x * 1.8 - t * 0.39) * 0.012 * mask * breeze;
+
+      // 2) 拖拽展开与变形（平滑高斯权重，顺手拉开、绝无 Q 弹振荡）
+      vec2 p = vec2(uv.x * u_aspect, uv.y);
+      vec2 g = vec2(u_grabUV.x * u_aspect, u_grabUV.y);
+      vec2 diff = p - g;
+      float d2 = dot(diff, diff);
+
+      // 大范围柔性拉展权重 + 局部细致提拉褶皱
+      float broad = exp(-d2 * 2.6);
+      float foldCrease = sin(dot(diff, normalize(u_dragDelta + vec2(0.0001, 0.0))) * 11.0) * exp(-d2 * 5.0);
+      float dragMag = length(u_dragDelta);
+
+      dx += u_dragDelta.x * broad * 1.35;
+      dy += u_dragDelta.y * broad * 1.35;
+      dz += (u_dragLift * 0.14 * broad + foldCrease * min(dragMag, 0.45) * 0.09);
 
       return vec3(dx, dy, dz);
     }
@@ -53,14 +67,14 @@
       float dzdx = (dX.z - dC.z) / eps;
       float dzdy = (dY.z - dC.z) / eps;
 
-      v_normal = normalize(vec3(-dzdx * 0.8, dzdy * 0.8, 1.0));
+      v_normal = normalize(vec3(-dzdx * 0.85, dzdy * 0.85, 1.0));
       v_z = dC.z;
 
       vec2 ndc = vec2(a_uv.x * 2.0 - 1.0, 1.0 - a_uv.y * 2.0);
       ndc.x += dC.x;
       ndc.y += dC.y;
 
-      float persp = 1.0 / (1.0 - dC.z * 0.44);
+      float persp = 1.0 / (1.0 - clamp(dC.z, -0.45, 0.45) * 0.44);
       gl_Position = vec4(ndc * persp, -dC.z * 0.2, 1.0);
     }
   `;
@@ -96,7 +110,6 @@
 
       vec4 texCol = texture2D(u_tex, suv);
 
-      // 精准剔除纯白背景，仅保留轻盈薄纱本体
       float minCh = min(texCol.r, min(texCol.g, texCol.b));
       float maxCh = max(texCol.r, max(texCol.g, texCol.b));
       float chroma = maxCh - minCh;
@@ -106,7 +119,6 @@
         discard;
       }
 
-      // 柔和自然窗前薄纱透光：平滑明暗过渡 + 纱面微透光边缘
       vec3 N = normalize(v_normal);
       vec3 L = normalize(vec3(-0.32, 0.46, 0.82));
       vec3 V = vec3(0.0, 0.0, 1.0);
@@ -212,6 +224,10 @@
     const uRes = gl.getUniformLocation(prog, "u_res");
     const uImgRes = gl.getUniformLocation(prog, "u_imgRes");
     const uTime = gl.getUniformLocation(prog, "u_time");
+    const uGrabUV = gl.getUniformLocation(prog, "u_grabUV");
+    const uDragDelta = gl.getUniformLocation(prog, "u_dragDelta");
+    const uDragLift = gl.getUniformLocation(prog, "u_dragLift");
+    const uAspect = gl.getUniformLocation(prog, "u_aspect");
 
     const tex = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -230,6 +246,18 @@
     let w = 0;
     let h = 0;
     let dpr = 1;
+
+    // 拖拽展开/变形状态（过阻尼丝滑跟随与缓缓复位，零回弹）
+    let isDragging = false;
+    let grabU = 0.7;
+    let grabV = 0.5;
+    let startX = 0;
+    let startY = 0;
+    let targetDX = 0;
+    let targetDY = 0;
+    let curDX = 0;
+    let curDY = 0;
+    let curLift = 0;
 
     function resize() {
       const cw = stage.clientWidth;
@@ -253,6 +281,20 @@
 
       if (!document.hidden) {
         elapsed += dt;
+
+        if (!isDragging) {
+          // 松手后缓慢无回弹归位（过阻尼飘落）
+          const decay = Math.exp(-dt * 1.45);
+          targetDX *= decay;
+          targetDY *= decay;
+        }
+        const follow = isDragging ? Math.min(1, dt * 11.0) : Math.min(1, dt * 3.5);
+        curDX += (targetDX - curDX) * follow;
+        curDY += (targetDY - curDY) * follow;
+
+        const targetLift = isDragging ? Math.min(1.2, 0.35 + Math.hypot(curDX, curDY) * 1.4) : 0.0;
+        curLift += (targetLift - curLift) * Math.min(1, dt * (isDragging ? 7.0 : 2.2));
+
         resize();
         if (w > 2 && h > 2) {
           gl.viewport(0, 0, canvas.width, canvas.height);
@@ -273,12 +315,46 @@
           gl.uniform2f(uRes, w, h);
           gl.uniform2f(uImgRes, imgW, imgH);
           gl.uniform1f(uTime, elapsed);
+          gl.uniform2f(uGrabUV, grabU, grabV);
+          gl.uniform2f(uDragDelta, curDX, curDY);
+          gl.uniform1f(uDragLift, curLift);
+          gl.uniform1f(uAspect, w / Math.max(1, h));
 
           gl.drawElements(gl.TRIANGLES, grid.indices.length, gl.UNSIGNED_SHORT, 0);
         }
       }
 
       rafId = window.requestAnimationFrame(tick);
+    }
+
+    function onPointerDown(e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      const rect = stage.getBoundingClientRect();
+      if (rect.width < 2 || rect.height < 2) return;
+      isDragging = true;
+      grabU = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      grabV = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+      startX = e.clientX;
+      startY = e.clientY;
+      targetDX = 0;
+      targetDY = 0;
+      stage.classList.add("is-grabbing");
+    }
+
+    function onPointerMove(e) {
+      if (!isDragging) return;
+      const rect = stage.getBoundingClientRect();
+      if (rect.width < 2 || rect.height < 2) return;
+      const rawDX = ((e.clientX - startX) / rect.width) * 1.65;
+      const rawDY = -((e.clientY - startY) / rect.height) * 1.65;
+      targetDX = Math.max(-0.75, Math.min(0.75, rawDX));
+      targetDY = Math.max(-0.65, Math.min(0.65, rawDY));
+    }
+
+    function onPointerUp() {
+      if (!isDragging) return;
+      isDragging = false;
+      stage.classList.remove("is-grabbing");
     }
 
     function uploadTexture() {
@@ -303,6 +379,10 @@
       destroyed = true;
       if (rafId !== null) window.cancelAnimationFrame(rafId);
       rafId = null;
+      stage.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerUp);
       img.removeEventListener("load", uploadTexture);
       try {
         gl.deleteTexture(tex);
@@ -312,6 +392,11 @@
       } catch (_) {}
       canvas.remove();
     }
+
+    stage.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", onPointerUp);
+    window.addEventListener("pointercancel", onPointerUp);
 
     if (img.complete && img.naturalWidth > 0) {
       uploadTexture();

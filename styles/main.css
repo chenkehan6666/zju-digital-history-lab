@@ -4856,30 +4856,22 @@ body.is-exhibitions-wheel .page-view::before {
   opacity: 0.52;
 }
 
-/* 保留每页唯一一块“最大的高透无色毛玻璃整板”，透过它柔和折射底层丝绸与古城线条 */
+/* 保留每页唯一一块“最大的高透无色毛玻璃整板”（顶部与内容无缝衔接，彻底消除中间横线） */
 body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view > .page-header,
 body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view > .container {
   max-width: min(1380px, 92vw);
   padding-left: 36px;
   padding-right: 36px;
-  background: linear-gradient(
-    158deg,
-    rgba(255, 255, 255, 0.46) 0%,
-    rgba(255, 255, 255, 0.24) 55%,
-    rgba(255, 255, 255, 0.38) 100%
-  ) !important;
+  background: rgba(255, 255, 255, 0.36) !important;
   backdrop-filter: blur(24px) saturate(1.08) !important;
   -webkit-backdrop-filter: blur(24px) saturate(1.08) !important;
   border: 1px solid rgba(255, 255, 255, 0.88) !important;
-  box-shadow:
-    0 20px 54px rgba(15, 18, 24, 0.08),
-    0 0 0 1px rgba(15, 18, 24, 0.06),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.96) !important;
 }
 
 body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view > .page-header {
   padding-top: 32px;
-  padding-bottom: 18px;
+  padding-bottom: 14px;
+  margin-bottom: 0 !important;
   border-radius: 36px 36px 0 0 !important;
   border-bottom: none !important;
   box-shadow:
@@ -4889,11 +4881,21 @@ body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view > .page-header {
     inset 0 1.5px 1px rgba(255, 255, 255, 0.96) !important;
 }
 
+body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view > .page-header .container {
+  border-bottom: none !important;
+  padding-bottom: 4px !important;
+}
+
 body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view > .container {
-  padding-top: 14px;
+  padding-top: 10px;
   padding-bottom: 40px;
   border-radius: 0 0 36px 36px !important;
   border-top: none !important;
+  box-shadow:
+    0 20px 54px rgba(15, 18, 24, 0.08),
+    1px 0 0 rgba(15, 18, 24, 0.06),
+    -1px 0 0 rgba(15, 18, 24, 0.06),
+    0 1px 0 rgba(15, 18, 24, 0.06) !important;
 }
 
 .site-footer {
@@ -4915,4 +4917,15 @@ body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view > .container {
   body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view > .container {
     border-radius: 0 0 26px 26px !important;
   }
+}
+
+
+/* 首页薄纱拖拽手势指针与触控防滚动 */
+.hero-ribbon-stage {
+  cursor: grab;
+  touch-action: none;
+}
+
+.hero-ribbon-stage.is-grabbing {
+  cursor: grabbing;
 }
