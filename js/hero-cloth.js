@@ -1,82 +1,32 @@
 /**
  * ============================================================================
- * 3D WebGL 真实丝绸布料网格模拟 (HeroCloth3D)
+ * 真实布料 Verlet 质点-弹簧物理模拟 (HeroCloth3D)
  * ----------------------------------------------------------------------------
- * 灵感源自 Woven ATLAS 3D 布料交互：
- * - 构建 64×40 细分 3D 顶点网格，实时计算布料在三维空间中的起伏高度 z(u,v,t)
- * - 剔除纯白背景像素（绝不在白底上产生灰斑），仅对真实丝绸织带进行 3D 变形与法线光照
- * - 具备柔和持续微风垂坠 + 鼠标悬停/拂动时的物理按压凹陷与丝绸波纹 + 缎面高光与菲涅尔光泽
+ * - 拒绝水波纹与塑料高光，采用真正的 32×20 质点-弹簧布料网格（Verlet 积分 + 弹簧约束）
+ * - 鼠标拂过或拖拽布面时，真实推动并拉扯相邻布料质点，形成有张力、有惯性的物理布褶，
+ *   松开后自然回弹舒展
+ * - 哑光织物柔和光照（根据真实变形网格实时计算法线），并剔除纯白背景绝无灰斑
  * ============================================================================
  */
 (function () {
   "use strict";
 
   const VERT_SRC = `
+    attribute vec3 a_pos;
+    attribute vec3 a_normal;
     attribute vec2 a_uv;
-
-    uniform float u_time;
-    uniform vec2 u_mouse;
-    uniform vec2 u_vel;
-    uniform float u_hover;
-    uniform float u_aspect;
 
     varying vec2 v_uv;
     varying vec3 v_normal;
-    varying float v_height;
-
-    float clothZ(vec2 uv) {
-      float t = u_time;
-      // 1) 轻柔真实的微风悬垂 3D 大褶皱（让布料轮廓本身产生立体飘动）
-      float w1 = sin(uv.x * 4.4 + uv.y * 2.5 - t * 1.15) * 0.055;
-      float w2 = cos(uv.x * 2.6 - uv.y * 4.1 + t * 0.82) * 0.036;
-      float w3 = sin((uv.x * 7.2 + uv.y * 5.2) - t * 1.65) * 0.014;
-      float ambient = w1 + w2 + w3;
-
-      // 2) 鼠标触碰/拂动时的局部 3D 按压与推拉波浪
-      vec2 p = vec2(uv.x * u_aspect, uv.y);
-      vec2 m = vec2(u_mouse.x * u_aspect, u_mouse.y);
-      vec2 diff = p - m;
-      float dist = length(diff);
-
-      float dimple = -exp(-dist * dist * 11.0) * 0.11 * u_hover;
-      float ripple = sin(dist * 18.0 - t * 4.6) * exp(-dist * dist * 5.2) * 0.045 * u_hover;
-
-      float vLen = length(u_vel);
-      float wake = 0.0;
-      if (vLen > 0.0005) {
-        vec2 vDir = u_vel / vLen;
-        float along = dot(diff, vDir);
-        wake = sin(along * 22.0 - t * 5.0) * exp(-dist * dist * 6.0) * min(vLen * 18.0, 1.2) * 0.055 * u_hover;
-      }
-
-      // 左侧固定衔接更平滑，右侧布摆自由起伏幅度更大
-      float drapeMask = smoothstep(0.18, 0.55, uv.x);
-      return (ambient + dimple + ripple + wake) * (0.45 + 0.55 * drapeMask);
-    }
+    varying float v_z;
 
     void main() {
       v_uv = a_uv;
+      v_normal = a_normal;
+      v_z = a_pos.z;
 
-      float eps = 0.012;
-      float zC = clothZ(a_uv);
-      float zX = clothZ(a_uv + vec2(eps, 0.0));
-      float zY = clothZ(a_uv + vec2(0.0, eps));
-
-      float dzdx = (zX - zC) / eps;
-      float dzdy = (zY - zC) / eps;
-
-      // 真实 3D 顶点法线
-      v_normal = normalize(vec3(-dzdx * 0.72, dzdy * 0.72, 1.0));
-      v_height = zC;
-
-      // 转换到 NDC 并做轻量 3D 透视投影，让布料边缘真正随高度伸缩起伏
-      vec2 ndc = vec2(a_uv.x * 2.0 - 1.0, 1.0 - a_uv.y * 2.0);
-      // 伴随 z 高度的轻微 XY 物理收拢（真实布料起皱时会略微收缩）
-      ndc.x += dzdx * 0.012;
-      ndc.y -= dzdy * 0.012;
-
-      float persp = 1.0 / (1.0 - zC * 0.52);
-      gl_Position = vec4(ndc * persp, -zC * 0.2, 1.0);
+      float persp = 1.0 / (1.0 - a_pos.z * 0.45);
+      gl_Position = vec4(a_pos.xy * persp, -a_pos.z * 0.2, 1.0);
     }
   `;
 
@@ -89,7 +39,7 @@
 
     varying vec2 v_uv;
     varying vec3 v_normal;
-    varying float v_height;
+    varying float v_z;
 
     vec2 coverUV(vec2 uv) {
       float canvasRatio = u_res.x / max(1.0, u_res.y);
@@ -100,9 +50,7 @@
       } else {
         scale.y = imgRatio / canvasRatio;
       }
-      // 靠右对齐，完整呈现右侧丝绸织带
-      vec2 centered = (uv - vec2(1.0, 0.5)) * scale + vec2(1.0, 0.5);
-      return centered;
+      return (uv - vec2(1.0, 0.5)) * scale + vec2(1.0, 0.5);
     }
 
     void main() {
@@ -113,7 +61,7 @@
 
       vec4 texCol = texture2D(u_tex, suv);
 
-      // 精准剔除纯白底色，彻底杜绝白底产生灰斑
+      // 精准剔除纯白底色，仅保留真实布料织带
       float minCh = min(texCol.r, min(texCol.g, texCol.b));
       float maxCh = max(texCol.r, max(texCol.g, texCol.b));
       float chroma = maxCh - minCh;
@@ -123,23 +71,20 @@
         discard;
       }
 
-      // 工作室级丝绸 3D 光照：柔和包裹漫反射 + 丝缎高光 + 菲涅尔边缘光泽
+      // 哑光真实布料光照（柔和漫反射褶皱明暗 + 极轻微织物纤维漫散射，无湿亮水波高光）
       vec3 N = normalize(v_normal);
-      vec3 L1 = normalize(vec3(-0.38, 0.52, 0.76));
-      vec3 L2 = normalize(vec3(0.55, -0.30, 0.78));
+      vec3 L = normalize(vec3(-0.36, 0.48, 0.80));
       vec3 V = vec3(0.0, 0.0, 1.0);
-      vec3 H1 = normalize(L1 + V);
-      vec3 H2 = normalize(L2 + V);
 
-      float diff1 = max(dot(N, L1), 0.0);
-      float diff2 = max(dot(N, L2), 0.0);
-      float shade = 0.80 + 0.16 * diff1 + 0.09 * diff2 + v_height * 0.45;
+      // Wrap diffuse 模拟织物纤维对光线的柔和散射，褶皱谷底自然变暗、褶皱脊部柔和提亮
+      float ndl = dot(N, L);
+      float wrapDiff = clamp((ndl + 0.45) / 1.45, 0.0, 1.0);
+      float shade = 0.78 + 0.25 * wrapDiff + v_z * 0.32;
 
-      float spec1 = pow(max(dot(N, H1), 0.0), 26.0) * 0.24;
-      float spec2 = pow(max(dot(N, H2), 0.0), 18.0) * 0.10;
-      float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.4) * 0.14;
+      // 极柔和的哑光布料边缘绒感（Oren-Nayar / 织物边缘提亮感，非塑料高光）
+      float clothVelvet = pow(1.0 - max(dot(N, V), 0.0), 3.0) * 0.09;
 
-      vec3 lit = texCol.rgb * shade + vec3(spec1 + spec2 + fresnel);
+      vec3 lit = texCol.rgb * shade + vec3(clothVelvet);
       gl_FragColor = vec4(clamp(lit, 0.0, 1.0), alpha);
     }
   `;
@@ -172,32 +117,6 @@
     return prog;
   }
 
-  function buildGrid(cols, rows) {
-    const verts = [];
-    const indices = [];
-    for (let y = 0; y <= rows; y++) {
-      const v = y / rows;
-      for (let x = 0; x <= cols; x++) {
-        const u = x / cols;
-        verts.push(u, v);
-      }
-    }
-    const stride = cols + 1;
-    for (let y = 0; y < rows; y++) {
-      for (let x = 0; x < cols; x++) {
-        const i0 = y * stride + x;
-        const i1 = i0 + 1;
-        const i2 = i0 + stride;
-        const i3 = i2 + 1;
-        indices.push(i0, i2, i1, i1, i2, i3);
-      }
-    }
-    return {
-      verts: new Float32Array(verts),
-      indices: new Uint16Array(indices)
-    };
-  }
-
   function attach(stage, img, listenEl) {
     if (!stage || !img) return { destroy() {} };
     const targetEl = listenEl || stage;
@@ -223,24 +142,86 @@
       return { destroy() {} };
     }
 
-    const grid = buildGrid(64, 40);
-    const vbo = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
-    gl.bufferData(gl.ARRAY_BUFFER, grid.verts, gl.STATIC_DRAW);
+    // 32 × 20 物理布料质点网格
+    const COLS = 32;
+    const ROWS = 20;
+    const stride = COLS + 1;
+    const numVerts = stride * (ROWS + 1);
+
+    const homeX = new Float32Array(numVerts);
+    const homeY = new Float32Array(numVerts);
+    const pos = new Float32Array(numVerts * 3);
+    const prev = new Float32Array(numVerts * 3);
+    const normals = new Float32Array(numVerts * 3);
+    const uvs = new Float32Array(numVerts * 2);
+
+    for (let y = 0; y <= ROWS; y++) {
+      const v = y / ROWS;
+      const ny = 1.0 - v * 2.0;
+      for (let x = 0; x <= COLS; x++) {
+        const u = x / COLS;
+        const nx = u * 2.0 - 1.0;
+        const idx = y * stride + x;
+        homeX[idx] = nx;
+        homeY[idx] = ny;
+        pos[idx * 3] = nx;
+        pos[idx * 3 + 1] = ny;
+        pos[idx * 3 + 2] = 0;
+        prev[idx * 3] = nx;
+        prev[idx * 3 + 1] = ny;
+        prev[idx * 3 + 2] = 0;
+        normals[idx * 3] = 0;
+        normals[idx * 3 + 1] = 0;
+        normals[idx * 3 + 2] = 1;
+        uvs[idx * 2] = u;
+        uvs[idx * 2 + 1] = v;
+      }
+    }
+
+    // 弹簧结构约束（水平 + 垂直 + 剪切）
+    const restX = 2.0 / COLS;
+    const restY = 2.0 / ROWS;
+    const restDiag = Math.hypot(restX, restY);
+    const constraints = [];
+    for (let y = 0; y <= ROWS; y++) {
+      for (let x = 0; x <= COLS; x++) {
+        const i = y * stride + x;
+        if (x < COLS) constraints.push([i, i + 1, restX]);
+        if (y < ROWS) constraints.push([i, i + stride, restY]);
+        if (x < COLS && y < ROWS) {
+          constraints.push([i, i + stride + 1, restDiag]);
+          constraints.push([i + 1, i + stride, restDiag]);
+        }
+      }
+    }
+
+    const indices = [];
+    for (let y = 0; y < ROWS; y++) {
+      for (let x = 0; x < COLS; x++) {
+        const i0 = y * stride + x;
+        const i1 = i0 + 1;
+        const i2 = i0 + stride;
+        const i3 = i2 + 1;
+        indices.push(i0, i2, i1, i1, i2, i3);
+      }
+    }
+
+    const posBuf = gl.createBuffer();
+    const normBuf = gl.createBuffer();
+    const uvBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, uvBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, uvs, gl.STATIC_DRAW);
 
     const ibo = gl.createBuffer();
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, grid.indices, gl.STATIC_DRAW);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
 
+    const locPos = gl.getAttribLocation(prog, "a_pos");
+    const locNorm = gl.getAttribLocation(prog, "a_normal");
     const locUV = gl.getAttribLocation(prog, "a_uv");
     const uTex = gl.getUniformLocation(prog, "u_tex");
     const uRes = gl.getUniformLocation(prog, "u_res");
     const uImgRes = gl.getUniformLocation(prog, "u_imgRes");
-    const uTime = gl.getUniformLocation(prog, "u_time");
-    const uMouse = gl.getUniformLocation(prog, "u_mouse");
-    const uVel = gl.getUniformLocation(prog, "u_vel");
-    const uHover = gl.getUniformLocation(prog, "u_hover");
-    const uAspect = gl.getUniformLocation(prog, "u_aspect");
 
     const tex = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -260,14 +241,13 @@
     let h = 0;
     let dpr = 1;
 
-    let isHover = false;
-    let hoverAmt = 0;
-    let mx = 0.72;
-    let my = 0.5;
-    let tmx = 0.72;
-    let tmy = 0.5;
-    let vx = 0;
-    let vy = 0;
+    let pointerInside = false;
+    let pxNdc = 0.4;
+    let pyNdc = 0.0;
+    let prevPxNdc = 0.4;
+    let prevPyNdc = 0.0;
+    let pvx = 0;
+    let pvy = 0;
 
     function resize() {
       const cw = stage.clientWidth;
@@ -279,6 +259,173 @@
       dpr = cdpr;
       canvas.width = Math.max(1, Math.round(w * dpr));
       canvas.height = Math.max(1, Math.round(h * dpr));
+    }
+
+    function stepCloth(dt) {
+      elapsed += dt;
+      const damping = 0.91;
+      const homePull = 0.065;
+
+      // 1. Verlet 质点更新（极缓慢自然的微风轻拂 + 鼠标物理推拉布面）
+      for (let i = 0; i < numVerts; i++) {
+        const i3 = i * 3;
+        const x = pos[i3];
+        const y = pos[i3 + 1];
+        const z = pos[i3 + 2];
+
+        const vx = (x - prev[i3]) * damping;
+        const vy = (y - prev[i3 + 1]) * damping;
+        const vz = (z - prev[i3 + 2]) * damping;
+
+        prev[i3] = x;
+        prev[i3 + 1] = y;
+        prev[i3 + 2] = z;
+
+        // 缓慢大尺度布料空气轻拂（非水波，仅轻微整体呼吸起伏）
+        const hx = homeX[i];
+        const hy = homeY[i];
+        const clothWeight = hx > -0.25 ? Math.min(1, (hx + 0.25) / 0.85) : 0.08;
+        const breezeZ =
+          Math.sin(hx * 1.6 + hy * 0.9 - elapsed * 0.72) * 0.0014 * clothWeight;
+
+        let nx = x + vx + (hx - x) * homePull;
+        let ny = y + vy + (hy - y) * homePull;
+        let nz = z + vz + (0 - z) * (homePull * 1.15) + breezeZ;
+
+        // 鼠标物理触碰与拉扯布面：在触点附近真实推压并拖拽布料产生褶皱
+        if (pointerInside) {
+          const dx = x - pxNdc;
+          const dy = y - pyNdc;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < 0.24) {
+            const influence = Math.exp(-d2 * 14.0);
+            // 顺着鼠标移动方向拉扯布料，形成真实布面聚拢与折痕
+            nx += pvx * influence * 0.42;
+            ny += pvy * influence * 0.42;
+            // 按压凹陷 + 边缘微拱起
+            nz += (-0.026 * influence + Math.hypot(pvx, pvy) * 0.14 * influence);
+          }
+        }
+
+        pos[i3] = nx;
+        pos[i3 + 1] = ny;
+        pos[i3 + 2] = Math.max(-0.26, Math.min(0.26, nz));
+      }
+
+      // 2. 弹簧张力松弛（4 次迭代，使相邻布料产生真实的物理拉扯与折叠感）
+      for (let iter = 0; iter < 4; iter++) {
+        for (let c = 0; c < constraints.length; c++) {
+          const [a, b, rest] = constraints[c];
+          const a3 = a * 3;
+          const b3 = b * 3;
+          const dx = pos[b3] - pos[a3];
+          const dy = pos[b3 + 1] - pos[a3 + 1];
+          const dz = pos[b3 + 2] - pos[a3 + 2];
+          const dist = Math.sqrt(dx * dx + dy * dy + dz * dz) || 0.0001;
+          const diff = ((dist - rest) / dist) * 0.36;
+          const ox = dx * diff;
+          const oy = dy * diff;
+          const oz = dz * diff;
+          pos[a3] += ox;
+          pos[a3 + 1] += oy;
+          pos[a3 + 2] += oz;
+          pos[b3] -= ox;
+          pos[b3 + 1] -= oy;
+          pos[b3 + 2] -= oz;
+        }
+      }
+
+      // 3. 根据变形后的真实 3D 网格计算每个顶点的布料法线
+      for (let y = 0; y <= ROWS; y++) {
+        const ym = Math.max(0, y - 1);
+        const yp = Math.min(ROWS, y + 1);
+        for (let x = 0; x <= COLS; x++) {
+          const xm = Math.max(0, x - 1);
+          const xp = Math.min(COLS, x + 1);
+          const i = y * stride + x;
+          const l3 = (y * stride + xm) * 3;
+          const r3 = (y * stride + xp) * 3;
+          const u3 = (ym * stride + x) * 3;
+          const d3 = (yp * stride + x) * 3;
+
+          const tx = pos[r3] - pos[l3];
+          const ty = pos[r3 + 1] - pos[l3 + 1];
+          const tz = (pos[r3 + 2] - pos[l3 + 2]) * 2.2;
+
+          const bx = pos[d3] - pos[u3];
+          const by = pos[d3 + 1] - pos[u3 + 1];
+          const bz = (pos[d3 + 2] - pos[u3 + 2]) * 2.2;
+
+          // 叉乘得到真实布面法线
+          let nx = ty * bz - tz * by;
+          let ny = tz * bx - tx * bz;
+          let nz = tx * by - ty * bx;
+          if (nz < 0) {
+            nx = -nx;
+            ny = -ny;
+            nz = -nz;
+          }
+          const len = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
+          normals[i * 3] = nx / len;
+          normals[i * 3 + 1] = ny / len;
+          normals[i * 3 + 2] = nz / len;
+        }
+      }
+
+      // 指针速度自然衰减
+      pvx *= 0.72;
+      pvy *= 0.72;
+    }
+
+    function draw() {
+      resize();
+      if (w < 2 || h < 2) return;
+
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+      gl.useProgram(prog);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, pos, gl.DYNAMIC_DRAW);
+      gl.enableVertexAttribArray(locPos);
+      gl.vertexAttribPointer(locPos, 3, gl.FLOAT, false, 0, 0);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, normBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, normals, gl.DYNAMIC_DRAW);
+      gl.enableVertexAttribArray(locNorm);
+      gl.vertexAttribPointer(locNorm, 3, gl.FLOAT, false, 0, 0);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, uvBuf);
+      gl.enableVertexAttribArray(locUV);
+      gl.vertexAttribPointer(locUV, 2, gl.FLOAT, false, 0, 0);
+
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
+
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.uniform1i(uTex, 0);
+      gl.uniform2f(uRes, w, h);
+      gl.uniform2f(uImgRes, imgW, imgH);
+
+      gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
+    }
+
+    function tick(now) {
+      if (destroyed || !ready) {
+        rafId = null;
+        return;
+      }
+      const dt = Math.min(0.033, Math.max(0.004, (now - lastTime) / 1000));
+      lastTime = now;
+      if (!document.hidden) {
+        stepCloth(dt);
+        draw();
+      }
+      rafId = window.requestAnimationFrame(tick);
     }
 
     function uploadTexture() {
@@ -299,82 +446,37 @@
       }
     }
 
-    function tick(now) {
-      if (destroyed || !ready) {
-        rafId = null;
-        return;
-      }
-      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
-      lastTime = now;
-
-      if (!document.hidden) {
-        elapsed += dt;
-        const targetHover = isHover ? 1.0 : 0.0;
-        hoverAmt += (targetHover - hoverAmt) * Math.min(1, dt * 3.5);
-
-        const prevMx = mx;
-        const prevMy = my;
-        mx += (tmx - mx) * Math.min(1, dt * 7.5);
-        my += (tmy - my) * Math.min(1, dt * 7.5);
-
-        const curVx = (mx - prevMx) / Math.max(dt, 0.008);
-        const curVy = (my - prevMy) / Math.max(dt, 0.008);
-        vx += (curVx * 0.06 - vx) * Math.min(1, dt * 6.0);
-        vy += (curVy * 0.06 - vy) * Math.min(1, dt * 6.0);
-        vx *= Math.max(0, 1 - dt * 2.8);
-        vy *= Math.max(0, 1 - dt * 2.8);
-
-        resize();
-        if (w > 2 && h > 2) {
-          gl.viewport(0, 0, canvas.width, canvas.height);
-          gl.clearColor(0, 0, 0, 0);
-          gl.clear(gl.COLOR_BUFFER_BIT);
-          gl.enable(gl.BLEND);
-          gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-
-          gl.useProgram(prog);
-          gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
-          gl.enableVertexAttribArray(locUV);
-          gl.vertexAttribPointer(locUV, 2, gl.FLOAT, false, 0, 0);
-          gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
-
-          gl.activeTexture(gl.TEXTURE0);
-          gl.bindTexture(gl.TEXTURE_2D, tex);
-          gl.uniform1i(uTex, 0);
-          gl.uniform2f(uRes, w, h);
-          gl.uniform2f(uImgRes, imgW, imgH);
-          gl.uniform1f(uTime, elapsed);
-          gl.uniform2f(uMouse, mx, my);
-          gl.uniform2f(uVel, vx, vy);
-          gl.uniform1f(uHover, hoverAmt);
-          gl.uniform1f(uAspect, w / Math.max(1, h));
-
-          gl.drawElements(gl.TRIANGLES, grid.indices.length, gl.UNSIGNED_SHORT, 0);
-        }
-      }
-
-      rafId = window.requestAnimationFrame(tick);
-    }
-
     function updatePointer(e) {
       const rect = stage.getBoundingClientRect();
       if (rect.width < 2 || rect.height < 2) return;
-      tmx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-      tmy = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+      const nx = ((e.clientX - rect.left) / rect.width) * 2.0 - 1.0;
+      const ny = 1.0 - ((e.clientY - rect.top) / rect.height) * 2.0;
+      pvx = Math.max(-0.18, Math.min(0.18, nx - prevPxNdc));
+      pvy = Math.max(-0.18, Math.min(0.18, ny - prevPyNdc));
+      prevPxNdc = nx;
+      prevPyNdc = ny;
+      pxNdc = nx;
+      pyNdc = ny;
     }
 
     function onEnter(e) {
-      isHover = true;
-      updatePointer(e);
+      pointerInside = true;
+      const rect = stage.getBoundingClientRect();
+      if (rect.width > 1 && rect.height > 1) {
+        prevPxNdc = ((e.clientX - rect.left) / rect.width) * 2.0 - 1.0;
+        prevPyNdc = 1.0 - ((e.clientY - rect.top) / rect.height) * 2.0;
+        pxNdc = prevPxNdc;
+        pyNdc = prevPyNdc;
+      }
     }
 
     function onMove(e) {
-      isHover = true;
+      pointerInside = true;
       updatePointer(e);
     }
 
     function onLeave() {
-      isHover = false;
+      pointerInside = false;
     }
 
     function destroy() {
@@ -387,7 +489,9 @@
       img.removeEventListener("load", uploadTexture);
       try {
         gl.deleteTexture(tex);
-        gl.deleteBuffer(vbo);
+        gl.deleteBuffer(posBuf);
+        gl.deleteBuffer(normBuf);
+        gl.deleteBuffer(uvBuf);
         gl.deleteBuffer(ibo);
         gl.deleteProgram(prog);
       } catch (_) {}
