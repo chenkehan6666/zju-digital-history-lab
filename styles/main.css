@@ -4608,3 +4608,71 @@ body.is-exhibitions-wheel .page-view::before {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* 顶部左上角品牌区恢复图二纯净无框排布（含中英文两行，去掉胶囊外框） */
+.site-header .brand.cleo-glass-capsule {
+  height: auto;
+  padding: 2px 4px;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  gap: 10px;
+}
+
+.site-header .school-logo-img {
+  height: 30px;
+  width: auto;
+}
+
+.site-header .brand-divider {
+  height: 24px;
+  background: rgba(20, 20, 20, 0.22);
+}
+
+.site-header .brand-logo {
+  height: 30px;
+  width: auto;
+}
+
+.site-header .brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.site-header .brand-name {
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #141414;
+}
+
+.site-header .brand-en {
+  display: block !important;
+  font-size: 0.64rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #222222;
+  letter-spacing: 0.01em;
+}
+
+@media (max-width: 1280px) {
+  .site-header .brand-en {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .site-header .brand.cleo-glass-capsule {
+    height: auto;
+    padding: 0;
+  }
+
+  .site-header .school-logo-img {
+    height: 22px;
+  }
+}
