@@ -4,11 +4,11 @@
    ========================================================================== */
 
 :root {
-  /* 色彩系统（清透护眼米白色 + 深墨高对比文字 + 克制朱砂点缀） */
-  --bg-paper: #faf8f3;
+  /* 色彩系统（纯白现代底色 + 高对比深墨文字 + 克制朱砂点缀） */
+  --bg-paper: #ffffff;
   --bg-surface: #ffffff;
-  --bg-subtle: rgba(34, 28, 20, 0.036);
-  --bg-subtle-hover: rgba(34, 28, 20, 0.072);
+  --bg-subtle: rgba(20, 20, 20, 0.04);
+  --bg-subtle-hover: rgba(20, 20, 20, 0.08);
   --ink-primary: #141414;
   --ink-secondary: #2c2c2c;
   --ink-muted: #4a4a4a;
@@ -65,19 +65,9 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* 轻透米白宣纸纹理层：保留柔和纸张质感，清透不暗沉 */
+/* 纯白画布：移除宣纸纹理层 */
 body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image: url("../assets/images/xuan-paper-bg.jpg");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
-  filter: sepia(6%) brightness(1.08) contrast(1.01);
-  opacity: 0.16;
+  display: none;
 }
 
 a {
@@ -2884,5 +2874,860 @@ body.is-home-portal .page-view {
     right: 0;
     text-align: center;
     bottom: 14px;
+  }
+}
+
+
+/* ==========================================================================
+   MeetCleo 风格纯白液态玻璃与居中卡片系统 (Pure White + Floating Glass + Centered Sheet)
+   ========================================================================== */
+html,
+body {
+  background-color: #ffffff;
+}
+
+/* 1. 顶部悬浮三段式液态玻璃导航栏 + 滚动联动收起 */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 600;
+  padding: 18px 28px;
+  background: transparent;
+  border-bottom: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  pointer-events: none;
+}
+
+.site-header .header-inner {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  height: auto;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.cleo-glass-capsule,
+.cleo-glass-cta {
+  pointer-events: auto;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid rgba(20, 20, 20, 0.08);
+  border-radius: 999px;
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.site-header .brand.cleo-glass-capsule {
+  height: 50px;
+  padding: 0 16px 0 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.site-header .school-logo-img {
+  height: 24px;
+  width: auto;
+}
+
+.site-header .brand-divider {
+  height: 18px;
+}
+
+.site-header .brand-logo {
+  height: 24px;
+  width: auto;
+}
+
+.site-header .brand-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #141414;
+}
+
+.site-header .brand-en {
+  display: none;
+}
+
+.site-header .site-nav.cleo-glass-capsule {
+  height: 50px;
+  padding: 5px 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  transition:
+    transform 0.58s cubic-bezier(0.75, 0, 0.25, 1),
+    opacity 0.42s ease,
+    box-shadow 0.2s ease;
+}
+
+body.nav-hidden .site-header .site-nav.cleo-glass-capsule {
+  transform: translateY(-96px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.site-header .nav-link {
+  height: 38px;
+  padding: 0 13px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #3a3a3a;
+  background: transparent;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.site-header .nav-link:hover {
+  background: rgba(20, 20, 20, 0.055);
+  color: #141414;
+}
+
+.site-header .nav-link.active {
+  background: rgba(20, 20, 20, 0.09);
+  color: #141414;
+  font-weight: 600;
+}
+
+.site-header .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.cleo-glass-cta {
+  height: 46px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #141414;
+  white-space: nowrap;
+}
+
+.cleo-glass-cta:hover {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(20, 20, 20, 0.16);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.09);
+  transform: translateY(-1px);
+}
+
+.site-header .menu-toggle {
+  display: none;
+}
+
+/* 2. 主页与所有内页统一采用纯白背景 + 居中 40px 圆角内容纸层 (.cleo-sheet) */
+.page-view {
+  min-height: calc(100vh - 220px);
+  padding: 102px 24px 64px;
+  background-color: #ffffff;
+}
+
+.cleo-page-stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.cleo-sheet {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 32px 32px 40px;
+  background: #f8f8f8;
+  border: 1px solid rgba(20, 20, 20, 0.06);
+  border-radius: 40px;
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.03);
+}
+
+.cleo-home-masthead {
+  text-align: center;
+  padding: 6px 12px 22px;
+}
+
+.cleo-home-school {
+  height: 36px;
+  width: auto;
+  margin: 0 auto 14px;
+}
+
+.cleo-home-title {
+  margin: 0 0 6px;
+  font-size: clamp(1.55rem, 2.5vw, 2.1rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #141414;
+  line-height: 1.25;
+}
+
+.cleo-home-en {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #5a5a5a;
+  letter-spacing: 0.02em;
+}
+
+/* Cleo 吸顶胶囊子导航（随顶栏下滑自动上移贴顶） */
+.cleo-tabs-sticky {
+  position: sticky;
+  top: 82px;
+  z-index: 300;
+  display: flex;
+  justify-content: center;
+  margin: 0 0 22px;
+  transition: top 0.58s cubic-bezier(0.75, 0, 0.25, 1);
+}
+
+body.nav-hidden .cleo-tabs-sticky {
+  top: 18px;
+}
+
+.cleo-tabs-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(20, 20, 20, 0.08);
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+.cleo-tab-btn {
+  height: 40px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #4a4a4a;
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.cleo-tab-btn:hover {
+  background: rgba(20, 20, 20, 0.05);
+  color: #141414;
+}
+
+.cleo-tab-btn.is-active {
+  background: rgba(20, 20, 20, 0.095);
+  color: #141414;
+  font-weight: 600;
+}
+
+/* Cleo 胶囊筛选标签行 */
+.cleo-pill-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 24px;
+}
+
+.cleo-pill {
+  height: 32px;
+  padding: 0 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(20, 20, 20, 0.09);
+  background: rgba(255, 255, 255, 0.85);
+  color: #3a3a3a;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.cleo-pill:hover {
+  background: #ffffff;
+  border-color: rgba(20, 20, 20, 0.22);
+  color: #141414;
+  transform: translateY(-1px);
+}
+
+.cleo-pill.is-active {
+  background: #141414;
+  border-color: #141414;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+}
+
+.cleo-pill-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  opacity: 0.72;
+}
+
+/* Cleo 2 列 32px 圆角视觉卡片网格 + 右下角点阵 LED 圆形按钮 */
+.cleo-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.cleo-card {
+  display: block;
+  position: relative;
+  border-radius: 32px;
+  overflow: hidden;
+  background: #eaeaea;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s ease;
+}
+
+.cleo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.11);
+}
+
+.cleo-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3.2;
+  overflow: hidden;
+  background: #e9e9e9;
+}
+
+.cleo-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.cleo-card:hover .cleo-card-media img {
+  transform: scale(1.04);
+}
+
+.cleo-card-fallback {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #2d2a28 0%, #4a4542 100%);
+}
+
+.cleo-card-fallback-typo {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+}
+
+.cleo-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.04) 0%,
+    rgba(0, 0, 0, 0.02) 38%,
+    rgba(0, 0, 0, 0.48) 76%,
+    rgba(0, 0, 0, 0.74) 100%
+  );
+  pointer-events: none;
+}
+
+.cleo-card-tag {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 2;
+  height: 28px;
+  padding: 0 13px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  color: #1c1917;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.cleo-card-overlay {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.cleo-card-text {
+  min-width: 0;
+}
+
+.cleo-card-title {
+  margin: 0 0 4px;
+  font-size: 1.18rem;
+  font-weight: 500;
+  line-height: 1.28;
+  color: #ffffff;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.25);
+}
+
+.cleo-card-sub {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.86);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cleo-card-arrow {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.cleo-led-arrow circle {
+  fill: #ffffff;
+  transition: fill 0.15s ease;
+}
+
+.cleo-card:hover .cleo-card-arrow {
+  background: rgba(255, 255, 255, 0.38);
+  transform: translateX(2px) scale(1.05);
+}
+
+.cleo-sheet-foot-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+/* 3. 所有内页统一转化为纯白背景 + MeetCleo 居中圆角纸层 + 吸顶胶囊分类栏 */
+body:not(.is-exhibitions-wheel) .page-view > .page-header {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 34px 36px 20px;
+  background: #f8f8f8;
+  border: 1px solid rgba(20, 20, 20, 0.06);
+  border-bottom: none;
+  border-radius: 40px 40px 0 0;
+}
+
+body:not(.is-exhibitions-wheel) .page-view > .page-header .container {
+  max-width: none;
+  padding: 0 0 18px;
+  border-bottom: 1px solid rgba(20, 20, 20, 0.07);
+}
+
+body:not(.is-exhibitions-wheel) .page-view > .container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px 36px 40px;
+  background: #f8f8f8;
+  border: 1px solid rgba(20, 20, 20, 0.06);
+  border-top: none;
+  border-radius: 0 0 40px 40px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.03);
+}
+
+body:not(.is-exhibitions-wheel) .aui-split-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+body:not(.is-exhibitions-wheel) .aui-rail {
+  position: sticky;
+  top: 82px;
+  z-index: 260;
+  align-self: center;
+  width: fit-content;
+  max-width: 100%;
+  display: inline-flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(20, 20, 20, 0.08);
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  transition: top 0.58s cubic-bezier(0.75, 0, 0.25, 1);
+}
+
+body.nav-hidden:not(.is-exhibitions-wheel) .aui-rail {
+  top: 18px;
+}
+
+body:not(.is-exhibitions-wheel) .aui-rail-label {
+  display: none;
+}
+
+body:not(.is-exhibitions-wheel) .aui-rail-item {
+  width: auto;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  gap: 6px;
+  font-size: 0.84rem;
+  color: #4a4a4a;
+  background: transparent;
+}
+
+body:not(.is-exhibitions-wheel) .aui-rail-item:hover {
+  background: rgba(20, 20, 20, 0.05);
+  color: #141414;
+}
+
+body:not(.is-exhibitions-wheel) .aui-rail-item.active {
+  background: rgba(20, 20, 20, 0.1);
+  color: #141414;
+  font-weight: 600;
+}
+
+/* 内页卡片全部统一为 Cleo 柔和 28px 圆角 + 纯白卡片表面 */
+body:not(.is-exhibitions-wheel) .card,
+body:not(.is-exhibitions-wheel) .member-card,
+body:not(.is-exhibitions-wheel) .partner-card,
+body:not(.is-exhibitions-wheel) .platform-showcase-item,
+body:not(.is-exhibitions-wheel) .platform-detail-card,
+body:not(.is-exhibitions-wheel) .platform-embed-section,
+body:not(.is-exhibitions-wheel) .aui-group-box,
+body:not(.is-exhibitions-wheel) .guide-card,
+body:not(.is-exhibitions-wheel) .funding-card {
+  background: #ffffff;
+  border-radius: 28px;
+  border: 1px solid rgba(20, 20, 20, 0.07);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+}
+
+body:not(.is-exhibitions-wheel) .card:hover,
+body:not(.is-exhibitions-wheel) .member-card:hover,
+body:not(.is-exhibitions-wheel) .partner-card:hover,
+body:not(.is-exhibitions-wheel) .platform-showcase-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.07);
+}
+
+.cleo-inline-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
+
+/* 4. 沉浸展览 3D 纵向旋转卡片轮（从主页迁移至此，纯白底 + 顶部导航常驻） */
+body.is-exhibitions-wheel {
+  height: 100vh;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+body.is-exhibitions-wheel .site-footer {
+  display: none;
+}
+
+body.is-exhibitions-wheel .page-view {
+  height: 100vh;
+  min-height: 100vh;
+  padding: 0;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.exh-wheel-portal {
+  background-color: #ffffff;
+}
+
+.exh-wheel-portal::before {
+  display: none;
+}
+
+.exh-wheel-rail {
+  top: 104px;
+  bottom: 34px;
+  left: clamp(24px, 3.6vw, 48px);
+  width: clamp(220px, 22vw, 270px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 300;
+}
+
+.exh-wheel-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: #6b6b6b;
+  margin-bottom: 6px;
+}
+
+.exh-wheel-title {
+  margin: 0 0 8px;
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: #141414;
+  line-height: 1.2;
+}
+
+.exh-wheel-counter {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  color: #4a4a4a;
+}
+
+.exh-wheel-cats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.exh-wheel-mode-switch {
+  margin-top: 8px;
+}
+
+.exh-wheel-frame {
+  border-radius: 32px !important;
+  overflow: hidden;
+  border: 1px solid rgba(20, 20, 20, 0.08);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.1);
+  background: #f5f5f5;
+}
+
+.exh-wheel-typo-cover {
+  width: 100%;
+  height: 100%;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  background: linear-gradient(145deg, #252220 0%, #3d3834 100%);
+  color: #ffffff;
+}
+
+.exh-wheel-typo-cat {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  opacity: 0.72;
+}
+
+.exh-wheel-typo-title {
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.exh-wheel-typo-sub {
+  font-size: 0.8rem;
+  opacity: 0.76;
+}
+
+/* 5. MeetCleo 标志性深色不对称圆角页脚 (56px 56px 56px 0) */
+.site-footer {
+  margin-top: 0;
+  padding: 16px 24px 32px;
+  background: #ffffff;
+  border-top: none;
+}
+
+.footer-cleo-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.footer-cleo-card {
+  background: #1c1917;
+  color: #f8f6f2;
+  border-radius: 56px 56px 56px 0;
+  padding: 52px 48px;
+}
+
+.footer-cleo-top {
+  display: grid;
+  grid-template-columns: 1.2fr 0.7fr 1.35fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.footer-cleo-logos {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+
+.footer-scroll-logo {
+  height: 28px;
+  width: auto;
+}
+
+.footer-cleo-tagline {
+  margin: 0 0 18px;
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.footer-cleo-card .footer-title {
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
+}
+
+.footer-cleo-card .footer-meta {
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 0.84rem;
+}
+
+.footer-cleo-card .footer-links a {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.footer-cleo-card .footer-links a:hover {
+  color: #ffffff;
+}
+
+.footer-cleo-card .wechat-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  color: #ffffff;
+}
+
+.footer-cleo-card .wechat-name {
+  color: #ffffff;
+}
+
+.footer-cleo-card .wechat-desc {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.footer-cleo-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 20px 8px 0;
+  font-size: 0.8rem;
+  color: #666666;
+}
+
+.footer-cleo-bottom a {
+  color: #4a4a4a;
+}
+
+/* 6. 响应式适配 */
+@media (max-width: 1100px) {
+  .site-header {
+    padding: 12px 16px;
+  }
+
+  .site-header .site-nav.cleo-glass-capsule {
+    display: none;
+    position: fixed;
+    top: 74px;
+    left: 16px;
+    right: 16px;
+    height: auto;
+    padding: 12px;
+    border-radius: 28px;
+    flex-direction: column;
+    align-items: stretch;
+    background: rgba(255, 255, 255, 0.96);
+  }
+
+  .site-header .site-nav.cleo-glass-capsule.open {
+    display: flex;
+  }
+
+  .site-header .menu-toggle {
+    display: inline-flex;
+  }
+
+  .footer-cleo-top {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .cleo-sheet,
+  body:not(.is-exhibitions-wheel) .page-view > .page-header,
+  body:not(.is-exhibitions-wheel) .page-view > .container {
+    padding-left: 18px;
+    padding-right: 18px;
+    border-radius: 28px;
+  }
+
+  .cleo-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-cleo-card {
+    padding: 32px 24px;
+    border-radius: 36px 36px 36px 0;
+  }
+
+  .exh-wheel-rail {
+    position: static;
+    width: 100%;
+    padding: 84px 18px 8px;
+  }
+
+  .exh-wheel-cats {
+    flex-direction: row;
+    flex-wrap: wrap;
   }
 }

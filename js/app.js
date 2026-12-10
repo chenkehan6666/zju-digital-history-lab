@@ -17,9 +17,12 @@
 
   // 页面筛选状态
   const state = {
+    homeTab: "overview", // overview | news | works
+    homeFilter: "全部",
     teamTab: "research", // research | partners | students
-    exhibitionCat: "全部", // 全部 | 课程 | 工作坊 | 影游宣传片
-    trainingCat: "全部", // 全部 | 会议 | 讲座 | 工作坊
+    exhibitionCat: "全部",
+    exhibitionView: "wheel", // wheel | grid
+    trainingCat: "全部",
     platformCat: "全部",
     platformSlideIndex: 0,
     platformDetailId: null,
@@ -58,6 +61,22 @@
     return "badge-ended";
   }
 
+  // Cleo 风格点阵 LED 箭头图标
+  function ledArrowSvg(dir = "right") {
+    const dotsRight = [
+      [5, 2], [7, 4], [9, 6], [11, 8], [9, 10], [7, 12], [5, 14]
+    ];
+    const dotsLeft = [
+      [11, 2], [9, 4], [7, 6], [5, 8], [7, 10], [9, 12], [11, 14]
+    ];
+    const dots = dir === "left" ? dotsLeft : dotsRight;
+    return `
+      <svg class="cleo-led-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        ${dots.map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="1.15" />`).join("")}
+      </svg>
+    `;
+  }
+
   // 渲染头部与页脚静态信息
   function initChrome() {
     document.getElementById("headerLabName").textContent = DATA.lab.shortName || DATA.lab.name;
@@ -77,53 +96,55 @@
       : `<span>官网二维码<br/>占位</span>`;
 
     siteFooter.innerHTML = `
-      <div class="container">
-        <div class="footer-grid">
-          <div>
-            <h3 class="footer-title">${esc(DATA.lab.name)}</h3>
-            <p class="footer-meta">${esc(DATA.lab.affiliation)}</p>
-            ${DATA.lab.address ? `<p class="footer-meta">地址：${esc(DATA.lab.address)}</p>` : ""}
-            ${DATA.lab.email ? `<p class="footer-meta">邮箱：${esc(DATA.lab.email)}</p>` : ""}
-            ${DATA.lab.phone ? `<p class="footer-meta">电话：${esc(DATA.lab.phone)}</p>` : ""}
-          </div>
-          <div>
-            <h3 class="footer-title">站点导航</h3>
-            <ul class="footer-links">
-              <li><a href="#/home" data-nav-reset="home">主页</a></li>
-              <li><a href="#/team" data-nav-reset="team">团队介绍</a></li>
-              <li><a href="#/platforms" data-nav-reset="platforms">数字平台/工具</a></li>
-              <li><a href="#/training" data-nav-reset="training">学术活动/课程</a></li>
-              <li><a href="#/exhibitions" data-nav-reset="exhibitions">沉浸展览</a></li>
-              <li><a href="#/research" data-nav-reset="research">研究成果</a></li>
-              <li><a href="#/funding" data-nav-reset="funding">合作与基金支持</a></li>
-              <li><a href="#/guide" data-nav-reset="guide">使用说明</a></li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="footer-title">扫码关注与分享</h3>
-            <div class="footer-qr-pair">
-              <div class="wechat-card">
-                <div class="wechat-qr">${qrHtml}</div>
-                <div>
-                  <div class="wechat-name">${esc(DATA.lab.wechat.accountName)}</div>
-                  <div class="wechat-desc">
-                    ${esc(DATA.lab.wechat.description)}
+      <div class="footer-cleo-wrap">
+        <div class="footer-cleo-card">
+          <div class="footer-cleo-top">
+            <div class="footer-cleo-brand">
+              <div class="footer-cleo-logos">
+                <img class="footer-scroll-logo" src="assets/images/logo-lab-scroll.png" alt="" aria-hidden="true" />
+                <span>${esc(DATA.lab.name)}</span>
+              </div>
+              <p class="footer-cleo-tagline">让历史文脉与数字智能深度互见。</p>
+              <p class="footer-meta">${esc(DATA.lab.affiliation)}</p>
+              ${DATA.lab.address ? `<p class="footer-meta">地址：${esc(DATA.lab.address)}</p>` : ""}
+              ${DATA.lab.email ? `<p class="footer-meta">邮箱：${esc(DATA.lab.email)}</p>` : ""}
+              ${DATA.lab.phone ? `<p class="footer-meta">电话：${esc(DATA.lab.phone)}</p>` : ""}
+            </div>
+            <div class="footer-cleo-nav">
+              <h3 class="footer-title">站点导航</h3>
+              <ul class="footer-links">
+                <li><a href="#/home" data-nav-reset="home">主页</a></li>
+                <li><a href="#/team" data-nav-reset="team">团队介绍</a></li>
+                <li><a href="#/platforms" data-nav-reset="platforms">数字平台/工具</a></li>
+                <li><a href="#/training" data-nav-reset="training">学术活动/课程</a></li>
+                <li><a href="#/exhibitions" data-nav-reset="exhibitions">沉浸展览</a></li>
+                <li><a href="#/research" data-nav-reset="research">研究成果</a></li>
+                <li><a href="#/funding" data-nav-reset="funding">合作与基金支持</a></li>
+                <li><a href="#/guide" data-nav-reset="guide">使用说明</a></li>
+              </ul>
+            </div>
+            <div class="footer-cleo-qrs">
+              <h3 class="footer-title">扫码关注与分享</h3>
+              <div class="footer-qr-pair">
+                <div class="wechat-card">
+                  <div class="wechat-qr">${qrHtml}</div>
+                  <div>
+                    <div class="wechat-name">${esc(DATA.lab.wechat.accountName)}</div>
+                    <div class="wechat-desc">${esc(DATA.lab.wechat.description)}</div>
                   </div>
                 </div>
-              </div>
-              <div class="wechat-card">
-                <div class="wechat-qr">${siteQrHtml}</div>
-                <div>
-                  <div class="wechat-name">${esc(siteQr.title)}</div>
-                  <div class="wechat-desc">
-                    ${esc(siteQr.description)}
+                <div class="wechat-card">
+                  <div class="wechat-qr">${siteQrHtml}</div>
+                  <div>
+                    <div class="wechat-name">${esc(siteQr.title)}</div>
+                    <div class="wechat-desc">${esc(siteQr.description)}</div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-        <div class="footer-bottom">
+        <div class="footer-cleo-bottom">
           <span>${esc(DATA.lab.copyright)}</span>
           <span><a href="admin.html">管理员登录 / 内容维护</a></span>
         </div>
@@ -171,88 +192,155 @@
   }
 
   function renderHome() {
-    const items = getHomeShowcaseItems();
+    const showcase = getHomeShowcaseItems();
+    const tab = state.homeTab || "overview";
+    const filter = state.homeFilter || "全部";
+
+    const groupMap = {
+      team: "研究与团队",
+      research: "研究与团队",
+      platforms: "平台与展览",
+      exhibitions: "平台与展览",
+      training: "活动与合作",
+      funding: "活动与合作",
+      guide: "活动与合作"
+    };
+    const overviewFilters = ["研究与团队", "平台与展览", "活动与合作"];
+
+    let bodyHtml = "";
+    if (tab === "overview") {
+      const filteredShowcase =
+        filter === "全部"
+          ? showcase
+          : showcase.filter((item) => groupMap[item.route] === filter);
+
+      bodyHtml = `
+        <div class="cleo-pill-bar" role="group" aria-label="板块筛选">
+          ${overviewFilters
+            .map(
+              (f) => `
+            <button
+              class="cleo-pill ${filter === f ? "is-active" : ""}"
+              type="button"
+              data-home-filter="${esc(f)}"
+              aria-pressed="${filter === f ? "true" : "false"}"
+            >${esc(f)}</button>
+          `
+            )
+            .join("")}
+        </div>
+        <div class="cleo-card-grid">
+          ${filteredShowcase
+            .map(
+              (item) => `
+            <a class="cleo-card" href="#/${esc(item.route)}" data-route="${esc(item.route)}">
+              <div class="cleo-card-media">
+                ${
+                  item.image
+                    ? `<img src="${esc(item.image)}" alt="${esc(item.title)}" loading="lazy" />`
+                    : `<div class="cleo-card-fallback"></div>`
+                }
+                <div class="cleo-card-scrim" aria-hidden="true"></div>
+                <span class="cleo-card-tag">${esc(item.en || item.meta || item.title)}</span>
+                <div class="cleo-card-overlay">
+                  <div class="cleo-card-text">
+                    <h2 class="cleo-card-title">${esc(item.title)}</h2>
+                    <p class="cleo-card-sub">${esc(item.subtitle)}</p>
+                  </div>
+                  <span class="cleo-card-arrow" aria-hidden="true">${ledArrowSvg("right")}</span>
+                </div>
+              </div>
+            </a>
+          `
+            )
+            .join("")}
+        </div>
+      `;
+    } else if (tab === "news") {
+      const events = (DATA.training && DATA.training.items) || [];
+      bodyHtml = `
+        <div class="cleo-card-grid">
+          ${events
+            .map(
+              (ev) => `
+            <article class="cleo-card cleo-card-clickable" ${ev.poster ? `data-open-poster="${esc(ev.poster)}" data-poster-title="${esc(ev.title)}"` : `data-go-route="training"`} role="button" tabindex="0">
+              <div class="cleo-card-media">
+                ${
+                  ev.poster
+                    ? `<img src="${esc(ev.poster)}" alt="${esc(ev.title)}" loading="lazy" />`
+                    : `<div class="cleo-card-fallback"></div>`
+                }
+                <div class="cleo-card-scrim" aria-hidden="true"></div>
+                <span class="cleo-card-tag">${esc(ev.category)} · ${esc(ev.date.split(" ")[0])}</span>
+                <div class="cleo-card-overlay">
+                  <div class="cleo-card-text">
+                    <h2 class="cleo-card-title">${esc(ev.title)}</h2>
+                    <p class="cleo-card-sub">${esc(ev.location)}</p>
+                  </div>
+                  <span class="cleo-card-arrow" aria-hidden="true">${ledArrowSvg("right")}</span>
+                </div>
+              </div>
+            </article>
+          `
+            )
+            .join("")}
+        </div>
+      `;
+    } else {
+      const works = ((DATA.exhibitions && DATA.exhibitions.items) || []).filter((w) => w.featured || w.cover);
+      bodyHtml = `
+        <div class="cleo-card-grid">
+          ${works
+            .map(
+              (w) => `
+            <article class="cleo-card cleo-card-clickable" data-open-exhibition="${esc(w.id)}" role="button" tabindex="0">
+              <div class="cleo-card-media">
+                ${
+                  w.cover
+                    ? `<img src="${esc(w.cover)}" alt="${esc(w.title)}" loading="lazy" />`
+                    : `<div class="cleo-card-fallback cleo-card-fallback-typo"><span>${esc(w.workType || w.category)}</span></div>`
+                }
+                <div class="cleo-card-scrim" aria-hidden="true"></div>
+                <span class="cleo-card-tag">${esc(w.category)}</span>
+                <div class="cleo-card-overlay">
+                  <div class="cleo-card-text">
+                    <h2 class="cleo-card-title">${esc(w.title)}</h2>
+                    <p class="cleo-card-sub">${esc(w.workType || w.experienceStatus || w.date)}</p>
+                  </div>
+                  <span class="cleo-card-arrow" aria-hidden="true">${ledArrowSvg("right")}</span>
+                </div>
+              </div>
+            </article>
+          `
+            )
+            .join("")}
+        </div>
+        <div class="cleo-sheet-foot-cta">
+          <a class="cleo-glass-cta" href="#/exhibitions">进入 3D 沉浸展览 ↗</a>
+        </div>
+      `;
+    }
 
     return `
-      <section class="home-portal" id="homePortal">
-        <canvas class="portal-butterfly-canvas" id="portalButterflyCanvas" aria-hidden="true"></canvas>
-        <aside class="portal-rail" aria-label="实验室导航">
-          <div class="portal-brand">
-            <a href="#/home" class="portal-school-logo" aria-label="浙江大学历史学院">
-              <img
-                src="assets/images/logo-school-of-history.png"
-                alt="浙江大学历史学院 School of History, Zhejiang University"
-              />
-            </a>
-            <div class="portal-brand-lockup">
-              <img class="portal-lab-logo" src="assets/images/logo-lab-scroll.png" alt="" aria-hidden="true" />
-              <div class="portal-brand-text">
-                <h1 class="portal-lab-name">${esc(DATA.lab.name)}</h1>
-                <div class="portal-lab-en">${esc(DATA.lab.englishName)}</div>
-              </div>
+      <div class="cleo-page-stage">
+        <section class="cleo-sheet cleo-home-sheet">
+          <div class="cleo-home-masthead">
+            <img class="cleo-home-school" src="assets/images/logo-school-of-history.png" alt="浙江大学历史学院" />
+            <h1 class="cleo-home-title">${esc(DATA.lab.name)}</h1>
+            <p class="cleo-home-en">${esc(DATA.lab.englishName)}</p>
+          </div>
+
+          <div class="cleo-tabs-sticky">
+            <div class="cleo-tabs-capsule" role="tablist" aria-label="首页视图切换">
+              <button class="cleo-tab-btn ${tab === "overview" ? "is-active" : ""}" type="button" data-home-tab="overview">板块总览</button>
+              <button class="cleo-tab-btn ${tab === "news" ? "is-active" : ""}" type="button" data-home-tab="news">最新动态</button>
+              <button class="cleo-tab-btn ${tab === "works" ? "is-active" : ""}" type="button" data-home-tab="works">精选作品</button>
             </div>
           </div>
 
-          <nav class="portal-nav" aria-label="主导航">
-            ${items
-              .map(
-                (item, idx) => `
-              <a class="portal-nav-link" data-wheel-index="${idx}" data-route="${esc(item.route)}" href="#/${esc(item.route)}">
-                <span class="portal-nav-dot"></span>
-                <span>${esc(item.title)}</span>
-              </a>
-            `
-              )
-              .join("")}
-          </nav>
-
-          <div class="portal-meta-links">
-            <button type="button" class="portal-meta-btn" data-open-wechat="true">公众号 / 官网二维码</button>
-            <a class="portal-meta-btn" href="mailto:${esc(DATA.lab.email)}">邮箱联系</a>
-            <a class="portal-meta-btn" href="admin.html">内容维护</a>
-          </div>
-        </aside>
-
-        <div class="portal-stage" id="portalStage" aria-label="实验室核心板块3D卡片浏览区">
-          <div class="portal-wheel" id="portalWheel">
-            ${items
-              .map((item, idx) => {
-                let mediaInner = "";
-                const useInk = item.image && item.effect === "ink-particles";
-                if (useInk) {
-                  // 彩墨流动粒子卡片：先显示静态图兜底，粒子就绪后由 canvas 覆盖
-                  mediaInner = `<img class="wheel-media wheel-ink-static" src="${esc(item.image)}" alt="${esc(item.title)}" draggable="false" />`;
-                } else if (item.video) {
-                  mediaInner = `<video class="wheel-media" src="${esc(item.video)}" autoplay loop muted playsinline></video>`;
-                } else if (item.image) {
-                  mediaInner = `<img class="wheel-media" src="${esc(item.image)}" alt="${esc(item.title)}" />`;
-                } else {
-                  mediaInner = `<div class="wheel-placeholder" aria-hidden="true"></div>`;
-                }
-
-                return `
-                  <article
-                    class="wheel-card${useInk ? " is-ink" : ""}"
-                    data-wheel-card="${idx}"
-                    ${useInk ? `data-ink-src="${esc(item.image)}"` : ""}
-                    ${useInk && item.icon ? `data-ink-icon="${esc(item.icon)}"` : ""}
-                    data-route="${esc(item.route)}"
-                    data-accent="${esc(item.accent || "ink")}"
-                    tabindex="0"
-                    role="link"
-                    aria-label="进入${esc(item.title)}"
-                  >
-                    <div class="wheel-card-meta">${esc(item.meta || item.title)}</div>
-                    <div class="wheel-card-frame">${mediaInner}</div>
-                  </article>
-                `;
-              })
-              .join("")}
-          </div>
-        </div>
-
-        <div class="portal-hint" aria-hidden="true">滚轮或拖拽旋转 · 点击空白处放飞蝴蝶 · 点击卡片进入板块</div>
-      </section>
+          ${bodyHtml}
+        </section>
+      </div>
     `;
   }
 
@@ -585,14 +673,14 @@
       const vh = window.innerHeight || 800;
       const vw = window.innerWidth || 1200;
       const isCompact = vw <= 860;
-      // 增大 3D 环半径，并按卡片数量对应的弦长自适应计算卡片尺寸，保证 7 张卡片间距舒展不重叠
       const radius = isCompact
         ? Math.min(Math.max(vh * 0.28, 195), 245)
-        : Math.min(Math.max(vh * 0.37, 255), 340);
-      const chord = 2 * radius * Math.sin(Math.PI / Math.max(count, 3));
+        : Math.min(Math.max(vh * 0.42, 300), 390);
+      const effectiveSlots = Math.min(Math.max(count, 5), 7);
+      const chord = 2 * radius * Math.sin(Math.PI / effectiveSlots);
       const rawH = Math.round(chord * 0.72);
-      const maxCardW = isCompact ? Math.round(vw * 0.78) : Math.round(vw * 0.38);
-      const cardW = Math.min(Math.round(rawH * (16 / 9)), maxCardW);
+      const maxCardW = isCompact ? Math.round(vw * 0.82) : Math.round(vw * 0.42);
+      const cardW = Math.max(Math.min(Math.round(rawH * (16 / 9)), maxCardW), isCompact ? 280 : 420);
       const frameH = Math.round(cardW * (9 / 16));
 
       let nearestIdx = 0;
@@ -606,11 +694,13 @@
           nearestIdx = i;
         }
 
-        // 完整 360° 纵向 3D 环状圆柱分布（前后成环皆可见）
-        const theta = (d / count) * Math.PI * 2;
-        const deg = -(theta * 180) / Math.PI;
-        const depth = Math.cos(theta); // +1 正前方, 0 上下边缘, -1 环背面
-        const isFront = depth >= 0;
+        // 按固定角度步进排布 3D 纵向卡片柱（仅展示前后可见弧段，避免多卡片背面穿插重叠）
+        const stepDeg = count <= 7 ? 360 / Math.max(count, 4) : 34;
+        const deg = -(d * stepDeg);
+        const theta = (d * stepDeg * Math.PI) / 180;
+        const depth = Math.cos(theta);
+        const isVisibleArc = absD <= 2.75 && depth > -0.15;
+        const isFront = depth >= 0.25 && absD <= 2.2;
 
         const card = cards[i];
         const frame = card.querySelector(".wheel-card-frame");
@@ -623,18 +713,16 @@
         card.dataset.depth = depth.toFixed(2);
 
         card.style.transform = `translate3d(-50%, -50%, 0) rotateX(${deg.toFixed(2)}deg) translateZ(${radius.toFixed(1)}px)`;
-        // 前后完整成环：背面卡片保留清晰层次（最低 0.32 透明度），不再隐藏消失
-        const t = (depth + 1) / 2; // 0(背面最远) -> 1(正前方)
-        const cardOpacity = 0.32 + 0.68 * Math.pow(t, 1.15);
+        const cardOpacity = isVisibleArc ? Math.max(0, Math.min(1, Math.pow(Math.max(0, depth), 1.05))) : 0;
         card.style.opacity = cardOpacity.toFixed(3);
-        card.style.visibility = "visible";
+        card.style.visibility = isVisibleArc ? "visible" : "hidden";
         card.style.zIndex = String(Math.round(500 + depth * 200));
         card.style.pointerEvents = isFront ? "auto" : "none";
         card.classList.toggle("is-active", absD < 0.42);
         card.classList.toggle("is-back", depth < 0);
 
         if (meta) {
-          meta.style.opacity = (0.24 + 0.76 * Math.pow(t, 1.3)).toFixed(3);
+          meta.style.opacity = (isVisibleArc ? 0.25 + 0.75 * Math.max(0, depth) : 0).toFixed(3);
         }
       }
 
@@ -643,6 +731,10 @@
         navLinks.forEach((link, idx) => {
           link.classList.toggle("is-current", idx === activeIdx);
         });
+        const counterEl = document.getElementById("exhWheelCounter");
+        if (counterEl) {
+          counterEl.textContent = `${String(activeIdx + 1).padStart(2, "0")} / ${String(count).padStart(2, "0")}`;
+        }
       }
     }
 
@@ -713,6 +805,11 @@
         return;
       }
       const card = e.currentTarget;
+      const exhId = card.dataset.exhId;
+      if (exhId) {
+        openExhibitionModal(exhId);
+        return;
+      }
       const route = card.dataset.route;
       if (route) {
         window.location.hash = `#/${route}`;
@@ -722,6 +819,11 @@
     function onCardKeyDown(e) {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
+        const exhId = e.currentTarget.dataset.exhId;
+        if (exhId) {
+          openExhibitionModal(exhId);
+          return;
+        }
         const route = e.currentTarget.dataset.route;
         if (route) window.location.hash = `#/${route}`;
       }
@@ -1072,16 +1174,96 @@
     const cats =
       Array.isArray(DATA.exhibitions.categories) && DATA.exhibitions.categories.length > 0
         ? DATA.exhibitions.categories
-        : ["全部", "课程", "工作坊", "影视/互动影游", "数字展览"];
+        : ["全部", "学生课程作品", "影视/互动影游", "文创IP", "数字展览"];
     const items =
       state.exhibitionCat === "全部"
         ? DATA.exhibitions.items
         : DATA.exhibitions.items.filter((i) => i.category === state.exhibitionCat);
 
+    if (state.exhibitionView === "wheel") {
+      return `
+        <section class="home-portal exh-wheel-portal" id="homePortal">
+          <aside class="portal-rail exh-wheel-rail" aria-label="沉浸展览分类">
+            <div class="exh-wheel-head">
+              <div class="exh-wheel-eyebrow">IMMERSIVE EXHIBITIONS</div>
+              <h1 class="exh-wheel-title">沉浸展览</h1>
+              <div class="exh-wheel-counter" id="exhWheelCounter">01 / ${String(Math.max(items.length, 1)).padStart(2, "0")}</div>
+            </div>
+
+            <div class="exh-wheel-cats" role="tablist" aria-label="展览分栏">
+              ${cats
+                .map((c) => {
+                  const count =
+                    c === "全部"
+                      ? DATA.exhibitions.items.length
+                      : DATA.exhibitions.items.filter((i) => i.category === c).length;
+                  return `
+                <button class="cleo-pill ${state.exhibitionCat === c ? "is-active" : ""}" data-exh-cat="${esc(c)}" type="button">
+                  <span>${esc(c)}</span>
+                  <span class="cleo-pill-count">${count}</span>
+                </button>
+              `;
+                })
+                .join("")}
+            </div>
+
+            <div class="exh-wheel-mode-switch">
+              <button class="cleo-glass-cta" type="button" data-exh-view="grid">切换网格浏览</button>
+            </div>
+          </aside>
+
+          <div class="portal-stage exh-wheel-stage" id="portalStage" aria-label="沉浸展览3D作品轮">
+            <div class="portal-wheel" id="portalWheel">
+              ${items
+                .map((item, idx) => {
+                  const hasVideo = Boolean(item.videoUrl && /\.(mp4|webm|mov)(\?|$)/i.test(item.videoUrl));
+                  const mediaInner = item.cover
+                    ? `<img class="wheel-media" src="${esc(item.cover)}" alt="${esc(item.title)}" draggable="false" />`
+                    : `<div class="exh-wheel-typo-cover">
+                         <span class="exh-wheel-typo-cat">${esc(item.workType || item.category)}</span>
+                         <span class="exh-wheel-typo-sub">${esc(item.location || item.date)}</span>
+                       </div>`;
+                  return `
+                    <article
+                      class="wheel-card exh-wheel-card"
+                      data-wheel-card="${idx}"
+                      data-exh-id="${esc(item.id)}"
+                      tabindex="0"
+                      role="button"
+                      aria-label="查看作品：${esc(item.title)}"
+                    >
+                      <div class="wheel-card-meta">${String(idx + 1).padStart(2, "0")} · ${esc(item.category)}${hasVideo ? " · ▶ 先导片" : ""}</div>
+                      <div class="wheel-card-frame exh-wheel-frame">
+                        ${mediaInner}
+                        <div class="cleo-card-scrim" aria-hidden="true"></div>
+                        <span class="cleo-card-tag">${esc(item.category)}${hasVideo ? " · ▶" : ""}</span>
+                        <div class="cleo-card-overlay">
+                          <div class="cleo-card-text">
+                            <h2 class="cleo-card-title">${esc(item.title)}</h2>
+                            <p class="cleo-card-sub">${esc(item.workType || item.experienceStatus || item.date)}</p>
+                          </div>
+                          <span class="cleo-card-arrow" aria-hidden="true">${ledArrowSvg("right")}</span>
+                        </div>
+                      </div>
+                    </article>
+                  `;
+                })
+                .join("")}
+            </div>
+          </div>
+
+          <div class="portal-hint" aria-hidden="true">滚轮或拖拽旋转 · 方向键切换 · 点击作品卡片查看详情与播放视频</div>
+        </section>
+      `;
+    }
+
     return `
       ${renderPageHeader("Immersive Exhibitions", "沉浸展览", DATA.exhibitions.intro, `${DATA.exhibitions.items.length} 项作品与展陈`)}
 
       <div class="container">
+        <div class="cleo-inline-toolbar">
+          <button class="cleo-glass-cta" type="button" data-exh-view="wheel">返回 3D 展轮视图</button>
+        </div>
         <div class="aui-split-layout">
           <aside class="aui-rail" role="tablist" aria-label="沉浸展览分类">
             <div class="aui-rail-label">展览分栏</div>
@@ -2009,8 +2191,10 @@
     if (cleanupPlatformDeck) cleanupPlatformDeck();
 
     const route = getCurrentRoute();
-    const isHome = route === "home";
-    document.body.classList.toggle("is-home-portal", isHome);
+    const isWheelPage = route === "exhibitions" && state.exhibitionView === "wheel";
+    document.body.classList.remove("is-home-portal");
+    document.body.classList.toggle("is-exhibitions-wheel", isWheelPage);
+    document.body.classList.remove("nav-hidden");
 
     appRoot.innerHTML = ROUTES[route]();
 
@@ -2022,7 +2206,7 @@
     // 关闭移动端菜单
     siteNav.classList.remove("open");
 
-    if (isHome) {
+    if (isWheelPage) {
       initHomeWheel();
     } else {
       if (route === "platforms") {
@@ -2036,6 +2220,34 @@
 
   // 全局事件委托
   appRoot.addEventListener("click", (e) => {
+    const homeTabBtn = e.target.closest("[data-home-tab]");
+    if (homeTabBtn) {
+      state.homeTab = homeTabBtn.dataset.homeTab;
+      renderCurrentPage(false);
+      return;
+    }
+
+    const homeFilterBtn = e.target.closest("[data-home-filter]");
+    if (homeFilterBtn) {
+      const next = homeFilterBtn.dataset.homeFilter;
+      state.homeFilter = state.homeFilter === next ? "全部" : next;
+      renderCurrentPage(false);
+      return;
+    }
+
+    const goRouteEl = e.target.closest("[data-go-route]");
+    if (goRouteEl) {
+      window.location.hash = `#/${goRouteEl.dataset.goRoute}`;
+      return;
+    }
+
+    const exhViewBtn = e.target.closest("[data-exh-view]");
+    if (exhViewBtn) {
+      state.exhibitionView = exhViewBtn.dataset.exhView;
+      renderCurrentPage(true);
+      return;
+    }
+
     const teamBtn = e.target.closest("[data-team-tab]");
     if (teamBtn) {
       state.teamTab = teamBtn.dataset.teamTab;
@@ -2210,13 +2422,33 @@
     });
   }
 
-  const headerWechatBtn = document.getElementById("headerWechatBtn");
-  if (headerWechatBtn) {
-    headerWechatBtn.addEventListener("click", openWechatModal);
+  const headerQrBtn = document.getElementById("headerQrBtn");
+  if (headerQrBtn) {
+    headerQrBtn.addEventListener("click", openWechatModal);
   }
 
+  // MeetCleo 风格滚动联动顶栏：下滑收起中间胶囊导航，上滑流畅显现
+  let lastScrollY = window.scrollY || 0;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (document.body.classList.contains("is-exhibitions-wheel")) return;
+      const y = window.scrollY || 0;
+      if (y > 96 && y > lastScrollY + 4) {
+        document.body.classList.add("nav-hidden");
+      } else if (y < lastScrollY - 4 || y <= 48) {
+        document.body.classList.remove("nav-hidden");
+      }
+      lastScrollY = y;
+    },
+    { passive: true }
+  );
+
   function resetRouteState(route) {
-    if (route === "team") {
+    if (route === "home") {
+      state.homeTab = "overview";
+      state.homeFilter = "全部";
+    } else if (route === "team") {
       state.teamTab = "research";
     } else if (route === "platforms") {
       state.platformDetailId = null;
@@ -2224,6 +2456,7 @@
       state.platformDetailSlideIndex = 0;
     } else if (route === "exhibitions") {
       state.exhibitionCat = "全部";
+      state.exhibitionView = "wheel";
     } else if (route === "training") {
       state.trainingCat = "全部";
     } else if (route === "research") {
