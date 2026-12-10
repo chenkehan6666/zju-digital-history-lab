@@ -107,13 +107,13 @@
       float dhdx = (hX - hC) / eps;
       float dhdy = (hY - hC) / eps;
 
-      // 像素折射/布面起伏位移
-      vec2 offset = vec2(dhdx, dhdy) * 0.0024 * strength;
+      // 像素折射/布面起伏位移（增强真实丝绸流动感）
+      vec2 offset = vec2(dhdx, dhdy) * 0.0036 * strength;
       vec2 sampleUV = clamp(coverUV(v_uv + offset), 0.001, 0.999);
       vec4 col = texture2D(u_tex, sampleUV);
 
       // 由褶皱梯度构建丝绸表面法线，计算柔和明暗与缎面高光
-      vec3 N = normalize(vec3(-dhdx * 0.085 * strength, -dhdy * 0.085 * strength, 1.0));
+      vec3 N = normalize(vec3(-dhdx * 0.105 * strength, -dhdy * 0.105 * strength, 1.0));
       vec3 L = normalize(vec3(-0.35, -0.52, 0.78));
       vec3 V = vec3(0.0, 0.0, 1.0);
       vec3 H = normalize(L + V);
@@ -192,8 +192,13 @@
     }
   }
 
-  function attach(frame, img) {
+  function attach(frame, img, options) {
     if (!frame || !img) return { destroy() {} };
+    const opts = options || {};
+    const isContinuous = Boolean(opts.continuous);
+    const baseIntensity = typeof opts.baseIntensity === "number" ? opts.baseIntensity : (isContinuous ? 0.65 : 0.0);
+    const hoverIntensity = typeof opts.hoverIntensity === "number" ? opts.hoverIntensity : (isContinuous ? 1.35 : 1.0);
+    const listenEl = opts.listenEl || frame;
 
     const canvas = document.createElement("canvas");
     canvas.className = "wheel-silk-canvas";
@@ -270,7 +275,7 @@
         inst.imgW = img.naturalWidth;
         inst.imgH = img.naturalHeight;
         inst.ready = true;
-        if (inst.hover) wake();
+        if (inst.hover || isContinuous) wake();
       } catch (e) {
         // file:// 下无权读取本地像素，静默降级为静态图片
         cleanupGL();
@@ -320,8 +325,10 @@
         return;
       }
 
-      const target = inst.hover ? (reducedMotion ? 0.35 : 1.0) : 0.0;
-      const rate = inst.hover ? 2.4 : 1.6;
+      const target = inst.hover
+        ? (reducedMotion ? Math.min(0.45, hoverIntensity) : hoverIntensity)
+        : (reducedMotion ? Math.min(0.25, baseIntensity) : baseIntensity);
+      const rate = inst.hover ? 2.8 : 1.4;
       inst.intensity += (target - inst.intensity) * Math.min(1, dt * rate);
 
       const prevMx = inst.mx;
@@ -342,7 +349,7 @@
 
       draw();
 
-      if (!inst.hover && inst.intensity < 0.004) {
+      if (!isContinuous && !inst.hover && inst.intensity < 0.004) {
         inst.intensity = 0;
         canvas.classList.remove("is-active");
         activeInstances.delete(inst);
@@ -386,9 +393,9 @@
     function cleanupGL() {
       inst.destroyed = true;
       activeInstances.delete(inst);
-      frame.removeEventListener("pointerenter", onEnter);
-      frame.removeEventListener("pointermove", onMove);
-      frame.removeEventListener("pointerleave", onLeave);
+      listenEl.removeEventListener("pointerenter", onEnter);
+      listenEl.removeEventListener("pointermove", onMove);
+      listenEl.removeEventListener("pointerleave", onLeave);
       img.removeEventListener("load", uploadTexture);
       try {
         gl.deleteTexture(tex);
@@ -398,9 +405,9 @@
       canvas.remove();
     }
 
-    frame.addEventListener("pointerenter", onEnter);
-    frame.addEventListener("pointermove", onMove);
-    frame.addEventListener("pointerleave", onLeave);
+    listenEl.addEventListener("pointerenter", onEnter);
+    listenEl.addEventListener("pointermove", onMove);
+    listenEl.addEventListener("pointerleave", onLeave);
 
     if (img.complete && img.naturalWidth > 0) {
       uploadTexture();

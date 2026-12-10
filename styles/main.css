@@ -4299,73 +4299,82 @@ body.is-home-page .page-view {
 
 
 /* ==========================================================================
-   强化液态毛玻璃光学系统（图 3 / 图 4 高透磨砂折射 + 虹彩高光玻璃边缘）
+   纯净无色高透建筑磨砂玻璃系统（无彩色、无虹光，强光学玻璃边缘与折射厚度）
    ========================================================================== */
 body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view {
   background:
-    radial-gradient(640px 520px at 12% 14%, rgba(255, 168, 208, 0.44), transparent 68%),
-    radial-gradient(720px 560px at 88% 18%, rgba(140, 214, 255, 0.44), transparent 68%),
-    radial-gradient(680px 540px at 54% 52%, rgba(206, 184, 255, 0.36), transparent 70%),
-    radial-gradient(620px 480px at 22% 84%, rgba(164, 232, 224, 0.36), transparent 68%),
-    radial-gradient(560px 460px at 84% 82%, rgba(255, 212, 184, 0.36), transparent 68%),
+    radial-gradient(620px 480px at 14% 16%, rgba(15, 18, 24, 0.065), transparent 68%),
+    radial-gradient(680px 520px at 86% 22%, rgba(15, 18, 24, 0.055), transparent 68%),
+    radial-gradient(600px 480px at 50% 62%, rgba(15, 18, 24, 0.045), transparent 70%),
+    radial-gradient(540px 440px at 20% 86%, rgba(15, 18, 24, 0.055), transparent 68%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(15, 18, 24, 0.018) 0px,
+      rgba(15, 18, 24, 0.018) 1px,
+      transparent 1px,
+      transparent 96px
+    ),
     #ffffff;
   background-attachment: fixed;
 }
 
-/* 顶部悬浮导航胶囊 & 吸顶分类胶囊：强液态玻璃高光折射 */
+/* 顶部悬浮导航胶囊 & 吸顶分类胶囊：无色厚水晶玻璃质感 */
 .cleo-glass-capsule,
 .cleo-glass-cta:not(.hero-cta-primary),
 .cleo-tabs-capsule,
 body:not(.is-exhibitions-wheel) .aui-rail {
   background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.62) 0%,
-    rgba(255, 255, 255, 0.32) 55%,
-    rgba(245, 250, 255, 0.44) 100%
+    155deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(232, 235, 240, 0.36) 48%,
+    rgba(255, 255, 255, 0.68) 100%
   );
-  backdrop-filter: blur(30px) saturate(2.1) brightness(1.04);
-  -webkit-backdrop-filter: blur(30px) saturate(2.1) brightness(1.04);
-  border: 1.2px solid rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(36px) saturate(1.05) contrast(1.04);
+  -webkit-backdrop-filter: blur(36px) saturate(1.05) contrast(1.04);
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
   box-shadow:
-    0 12px 32px rgba(30, 40, 76, 0.1),
-    0 2px 8px rgba(30, 40, 76, 0.05),
-    inset 0 2px 1.5px rgba(255, 255, 255, 0.96),
-    inset 1.5px 0 1px rgba(255, 255, 255, 0.72),
-    inset 0 -2px 6px rgba(168, 198, 255, 0.34),
-    inset -1.5px 0 5px rgba(255, 186, 218, 0.28);
+    0 14px 34px rgba(15, 18, 24, 0.11),
+    0 2px 8px rgba(15, 18, 24, 0.06),
+    0 0 0 1px rgba(15, 18, 24, 0.09),
+    inset 0 2px 1px rgba(255, 255, 255, 1),
+    inset 1.5px 0 1px rgba(255, 255, 255, 0.85),
+    inset 0 -3px 7px rgba(15, 18, 24, 0.09),
+    inset -1.5px 0 4px rgba(15, 18, 24, 0.05);
 }
 
-/* 内页居中大容器：高透磨砂玻璃整板 */
+/* 内页居中大容器：无色高透磨砂玻璃整板 */
 body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view > .page-header,
 body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view > .container {
   background: linear-gradient(
-    150deg,
-    rgba(255, 255, 255, 0.52) 0%,
-    rgba(255, 255, 255, 0.28) 55%,
-    rgba(250, 252, 255, 0.42) 100%
+    158deg,
+    rgba(255, 255, 255, 0.66) 0%,
+    rgba(236, 239, 243, 0.32) 52%,
+    rgba(255, 255, 255, 0.58) 100%
   );
-  backdrop-filter: blur(34px) saturate(2.05) brightness(1.03);
-  -webkit-backdrop-filter: blur(34px) saturate(2.05) brightness(1.03);
-  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(38px) saturate(1.05) contrast(1.03);
+  -webkit-backdrop-filter: blur(38px) saturate(1.05) contrast(1.03);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
   box-shadow:
-    0 20px 56px rgba(30, 40, 76, 0.09),
-    inset 0 2px 2px rgba(255, 255, 255, 0.96),
-    inset 0 -2px 8px rgba(168, 198, 255, 0.26);
+    0 22px 54px rgba(15, 18, 24, 0.09),
+    0 0 0 1px rgba(15, 18, 24, 0.08),
+    inset 0 2px 1.5px rgba(255, 255, 255, 1),
+    inset 0 -3px 9px rgba(15, 18, 24, 0.07);
 }
 
 body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view > .page-header {
   border-bottom: none;
   box-shadow:
-    inset 0 2px 2px rgba(255, 255, 255, 0.96),
-    inset 1.5px 0 1px rgba(255, 255, 255, 0.7),
-    inset -1.5px 0 1px rgba(255, 255, 255, 0.7);
+    0 -1px 0 rgba(15, 18, 24, 0.08),
+    1px 0 0 rgba(15, 18, 24, 0.08),
+    -1px 0 0 rgba(15, 18, 24, 0.08),
+    inset 0 2px 1.5px rgba(255, 255, 255, 1);
 }
 
 body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view > .container {
   border-top: none;
 }
 
-/* 内页每一张卡片：强烈液态毛玻璃立体折射 + 顶部镜面光泽 + 悬浮虹彩描边 */
+/* 内页卡片：厚重纯净无色磨砂玻璃（斜向镜面高光 + 清晰玻璃边缘倒角 + 立体悬浮投影） */
 body:not(.is-exhibitions-wheel) .card,
 body:not(.is-exhibitions-wheel) .member-card,
 body:not(.is-exhibitions-wheel) .partner-card,
@@ -4376,22 +4385,25 @@ body:not(.is-exhibitions-wheel) .aui-group-box,
 body:not(.is-exhibitions-wheel) .guide-card,
 body:not(.is-exhibitions-wheel) .funding-card {
   position: relative;
-  background: linear-gradient(
-    140deg,
-    rgba(255, 255, 255, 0.68) 0%,
-    rgba(255, 255, 255, 0.36) 52%,
-    rgba(246, 250, 255, 0.5) 100%
-  );
-  backdrop-filter: blur(28px) saturate(2.1) brightness(1.04);
-  -webkit-backdrop-filter: blur(28px) saturate(2.1) brightness(1.04);
-  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  background:
+    linear-gradient(
+      125deg,
+      rgba(255, 255, 255, 0.84) 0%,
+      rgba(255, 255, 255, 0.28) 38%,
+      rgba(226, 230, 236, 0.24) 64%,
+      rgba(255, 255, 255, 0.68) 100%
+    );
+  backdrop-filter: blur(34px) saturate(1.05) contrast(1.04);
+  -webkit-backdrop-filter: blur(34px) saturate(1.05) contrast(1.04);
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
   box-shadow:
-    0 12px 34px rgba(32, 42, 82, 0.09),
-    0 2px 8px rgba(32, 42, 82, 0.04),
-    inset 0 2px 1.5px rgba(255, 255, 255, 0.98),
-    inset 1.5px 0 1px rgba(255, 255, 255, 0.78),
-    inset 0 -2.5px 7px rgba(164, 196, 255, 0.36),
-    inset -2px 0 6px rgba(255, 184, 218, 0.3);
+    0 16px 38px rgba(15, 18, 24, 0.1),
+    0 3px 10px rgba(15, 18, 24, 0.05),
+    0 0 0 1px rgba(15, 18, 24, 0.09),
+    inset 0 2.5px 1.5px rgba(255, 255, 255, 1),
+    inset 2px 0 1.5px rgba(255, 255, 255, 0.88),
+    inset 0 -3px 8px rgba(15, 18, 24, 0.09),
+    inset -2px 0 5px rgba(15, 18, 24, 0.05);
 }
 
 body:not(.is-exhibitions-wheel) .card:hover,
@@ -4400,25 +4412,30 @@ body:not(.is-exhibitions-wheel) .partner-card:hover,
 body:not(.is-exhibitions-wheel) .platform-showcase-item:hover,
 body:not(.is-exhibitions-wheel) .funding-card:hover {
   transform: translateY(-4px);
-  background: linear-gradient(
-    140deg,
-    rgba(255, 255, 255, 0.78) 0%,
-    rgba(255, 255, 255, 0.46) 52%,
-    rgba(248, 252, 255, 0.6) 100%
-  );
+  background:
+    linear-gradient(
+      125deg,
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(255, 255, 255, 0.36) 38%,
+      rgba(232, 235, 240, 0.3) 64%,
+      rgba(255, 255, 255, 0.78) 100%
+    );
   border-color: rgba(255, 255, 255, 1);
   box-shadow:
-    0 20px 44px rgba(32, 46, 94, 0.13),
-    0 0 0 1.5px rgba(255, 190, 224, 0.55),
-    inset 0 2.5px 2px rgba(255, 255, 255, 1),
-    inset 0 -3px 10px rgba(154, 206, 255, 0.45);
+    0 24px 48px rgba(15, 18, 24, 0.14),
+    0 4px 12px rgba(15, 18, 24, 0.07),
+    0 0 0 1px rgba(15, 18, 24, 0.14),
+    inset 0 3px 2px rgba(255, 255, 255, 1),
+    inset 0 -3px 10px rgba(15, 18, 24, 0.11);
 }
 
-/* 卡片内部研究方向条 / 标签同步液态玻璃化 */
+/* 卡片内部研究方向条 / 标签同步纯净玻璃化 */
 body:not(.is-exhibitions-wheel) .member-focus,
 body:not(.is-exhibitions-wheel) .partner-coop,
 body:not(.is-exhibitions-wheel) .tag {
-  background: rgba(255, 255, 255, 0.52);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 0 0 1px rgba(15, 18, 24, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
 }
