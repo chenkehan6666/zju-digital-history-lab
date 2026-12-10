@@ -316,26 +316,6 @@ window.SITE_CONTENT = {
         "email": "",
         "link": "",
         "image": "assets/images/team/chen-kehan.jpg"
-      },
-      {
-        "name": "王侃良",
-        "role": "副研究员",
-        "affiliation": "浙江工商大学东西文明互鉴研究院",
-        "focus": "东亚知识社会史、数字人文研究",
-        "bio": "复旦大学硕士，日本名古屋大学文学博士，现任浙江工商大学东西文明互鉴研究院副研究员，院长助理，数字人文实验室执行主任。研究领域为东亚知识社会史与数字人文研究。在《日本学研究》《浙江工商大学学报》《语言战略研究》《域外汉籍研究集刊》《日语学习与研究》等海内外重要期刊发表多篇学术论文，译有《日本人的姓与名》。",
-        "email": "",
-        "link": "",
-        "image": ""
-      },
-      {
-        "name": "张夏菁",
-        "role": "副教授、硕导",
-        "affiliation": "浙江理工大学",
-        "focus": "清代满汉文档案研究",
-        "bio": "浙江理工大学副教授、硕导，浙江省高层次人才支持计划青年拔尖层次人才。主要从事清代满汉文档案研究，主持国家社科基金项目、浙江省社科项目、故宫博物馆开放课题等十余项，一作发表SSCI、A&HCI、CSSCI等论文二十余篇。",
-        "email": "",
-        "link": "",
-        "image": "assets/images/team/zhang-xiajing.jpg"
       }
     ],
     "partners": [
@@ -362,6 +342,14 @@ window.SITE_CONTENT = {
         "description": "Delta Space 迭代空间与实验室联合举办多期“金榜 Hack-House”AI科举IP设计工作坊，支持跨学科创意共创与线下展演交流。",
         "website": "",
         "logo": "assets/images/partners/delta-space-logo.svg"
+      },
+      {
+        "name": "杭州佳川宇慧科技有限公司",
+        "category": "AIGC 影视与文创 IP 孵化",
+        "cooperation": "AI 影视工业化生产、历史文创 IP 孵化与数智叙事共创",
+        "description": "聚焦 AI 视频与 AI 影视内容生产的创新科技公司，以 AI 剧本智能体、AI 分镜智能体、视觉生成与影视级制作能力为核心，面向文旅机构、高校科研与品牌客户，提供从创意策划、剧本分镜、AI 动画与短片生成到历史文创 IP 孵化的一体化内容解决方案。",
+        "website": "",
+        "logo": "assets/images/partners/jiachuan-yuhui-logo.svg"
       }
     ],
     "studentsIntro": "本科生、硕士生和博士生围绕史料校核、数据标注、工具开发和数字叙事开展项目实践。学生从一个可核验的历史问题入手，最终交付带有出处说明的数据、研究报告或可演示的原型。",
@@ -386,7 +374,7 @@ window.SITE_CONTENT = {
         "summary": "以清代科举制度为观察对象的分支叙事互动游戏。玩家扮演康熙二十六年抵达江宁府的法国耶稣会传教士陆若汉，以西方观察者视角探访私塾、书肆与江南贡院。",
         "details": "《西儒观科》是一款以清代科举制度为观察对象的分支叙事互动游戏。玩家扮演康熙二十六年（1687年）抵达江宁府的法国耶稣会传教士陆若汉，肩负“明为传教、暗为考察科举”的双重使命。借一双西方观察者的眼睛，玩家穿行于私塾、书肆、江南贡院之间，以随身素描册记录所见，并结识屡试不第的寒门秀才沈敬之。随着调查深入，八股取士的僵化与科场背后的不公逐一显形：号舍逼仄如笼、入场搜检有辱斯文、富家子弟贿买号军，“师门裙带”“贿赂房官”之弊侵蚀取士之公。游戏由两条隐性数值驱动结局走向——素描收集的完整度（观察是否深入）与沈敬之好感度（信义是否笃厚）。玩家每一次抉择都在“如实记录”与“介入干预”、“独自送出真相”与“托付本土之人”之间权衡，最终导向三类结局：真结局·东方警示、传承结局·薪火不灭，以及数种因言获罪的被驱逐结局。作品借一段跨文化相遇，抛出一个超越东西方的追问：任何制度若失去自我更新之力，终将成为禁锢智慧的牢笼。",
         "mediaType": "image",
-        "cover": "",
+        "cover": "assets/images/exhibitions/cover-xiruguanke.jpg",
         "videoUrl": "",
         "externalLink": ""
       },
@@ -405,7 +393,7 @@ window.SITE_CONTENT = {
         "summary": "魁星点中的几位士子意外落榜，玩家化身魁星座下“小神”下凡探查，以单元剧形式结合文人笔记与志怪小说，展现清代市井风俗与神鬼世界。",
         "details": "魁星点中的几个士子居然没有考中科举，作为魁星手下的“小神”，主控前往凡间探查原因，由此开启神话志怪冒险探索之旅……作品以类似单元剧游戏的形式，结合文人笔记、志怪小说等，展现清代市井生活百态、民间风俗和瑰丽的神鬼世界。",
         "mediaType": "image",
-        "cover": "",
+        "cover": "assets/images/exhibitions/cover-shiyilu.jpg",
         "videoUrl": "",
         "externalLink": ""
       },
@@ -424,7 +412,7 @@ window.SITE_CONTENT = {
         "summary": "清代某年乙未科会试，玩家可化身入京赶考的举人或评阅考卷的房考官，直面权臣门生把持考场的荒唐闹剧，在“坚守道义”与“同流合污”间抉择。",
         "details": "清朝某年乙未科会试，你（玩家）或化身一名举人入京赶考，或成为房考官评阅考卷。然而，这场考试被自称受权臣所托的李某以及自恃权臣门生的徐某、储某等人把持，他们操控考官，卖官鬻爵，考场沦为权钱交易场。你将目睹或卷入这场荒唐闹剧，在“坚守道义”与“同流合污”间抉择。",
         "mediaType": "image",
-        "cover": "",
+        "cover": "assets/images/exhibitions/cover-jiwei.jpg",
         "videoUrl": "",
         "externalLink": ""
       },
@@ -443,8 +431,59 @@ window.SITE_CONTENT = {
         "summary": "廪生沈墨清追查科举舞弊惨遭毒杀，弟弟沈砚知白日顶替亡兄周旋于凶徒试探之间，入夜借魂灵羁绊潜入暗处搜集证据，誓揭秋闱背后的窃命阴谋。",
         "details": "廪生沈墨清因追查科举舞弊惨遭毒杀，弟弟沈砚知毅然抹去自身身份，顶替亡兄苟活于世。白日，他模仿兄长的言行神态，直面凶徒的重重试探，竭力掩盖身份破绽；入夜，凭借兄长尚未散尽的魂灵羁绊，意识离体潜入隐秘之地，偷听罪案密谋，搜集舞弊证据。随着调查深入，行贿考官、暗通考试关节的黑幕逐渐浮出，投毒凶手赵德海及其团伙的接头踪迹也被他掌握。秋闱将近，步步杀机如影随形，沈砚知以身涉险，誓要揭开这场藏在科举光鲜外壳下的窃命阴谋。",
         "mediaType": "image",
-        "cover": "",
+        "cover": "assets/images/exhibitions/cover-tihun.jpg",
         "videoUrl": "",
+        "externalLink": ""
+      },
+      {
+        "id": "exh-film-leifengta",
+        "category": "影视/互动影游",
+        "title": "《雷峰塔》历史动画短片",
+        "date": "2026年",
+        "location": "杭州西湖 · 历史动画短片",
+        "workType": "AIGC 历史动画（8分钟）",
+        "featured": true,
+        "experienceStatus": "8分钟完整正片可播",
+        "tags": ["雷峰塔", "西湖文脉", "AIGC动画", "历史叙事"],
+        "summary": "“一座塔，为什么会有这么多名字？”以杭州西湖雷峰塔千年建置沿革与民间记忆为线索，用东方绘卷美学打造的八分钟 AIGC 历史动画短片。",
+        "details": "《雷峰塔》八分钟历史动画短片立足吴越国建塔史料与历代西湖文献，以人物对话与绘卷式视觉语言娓娓道来雷峰塔的名称流变、历史兴废与文化象征，呈现数智史学与东方动画美学的深度结合。",
+        "mediaType": "video",
+        "cover": "assets/images/exhibitions/leifengta.jpg",
+        "videoUrl": "assets/videos/exhibitions/leifengta.mp4",
+        "externalLink": ""
+      },
+      {
+        "id": "exh-film-yulunpao",
+        "category": "影视/互动影游",
+        "title": "《郁轮袍》",
+        "date": "2026年",
+        "location": "浙江大学历史学院数智史学交叉实验室",
+        "workType": "AIGC 叙事短片",
+        "featured": true,
+        "experienceStatus": "完整短片可播",
+        "tags": ["郁轮袍", "AIGC影视", "叙事短片"],
+        "summary": "围绕《郁轮袍》母题与成长记忆展开的 AIGC 影像叙事短片，探索人工智能影视工作流在人物情感刻画与节奏叙事中的表达可能。",
+        "details": "《郁轮袍》为实验室与合作伙伴共创的 AIGC 叙事短片作品，结合剧本策划、角色一致性控制与电影级光影调度，完整呈现三分钟余的影像故事。",
+        "mediaType": "video",
+        "cover": "assets/images/exhibitions/film-4224.jpg",
+        "videoUrl": "assets/videos/exhibitions/film-4224.mp4",
+        "externalLink": ""
+      },
+      {
+        "id": "exh-film-future-ark",
+        "category": "影视/互动影游",
+        "title": "《未来方舟 · 人文影像实验短片》",
+        "date": "2026年",
+        "location": "浙江大学历史学院数智史学交叉实验室",
+        "workType": "AIGC 电影级实验短片",
+        "featured": true,
+        "experienceStatus": "7分钟完整正片可播",
+        "tags": ["AIGC电影", "科幻人文", "跨媒介叙事"],
+        "summary": "以未来城市景观、人类记忆与自然生灵共处为主题的 AIGC 电影级实验短片，探索人工智能在长篇视听叙事与宏大世界观构建中的边界。",
+        "details": "本片采用全流程 AIGC 影视工业化工作流创作，融合跨文化视觉语汇与电影级配乐编曲，完整呈现近七分钟的未来人文影像诗篇。",
+        "mediaType": "video",
+        "cover": "assets/images/exhibitions/film-0a8a.jpg",
+        "videoUrl": "assets/videos/exhibitions/film-0a8a.mp4",
         "externalLink": ""
       },
       {
@@ -594,7 +633,7 @@ window.SITE_CONTENT = {
         "summary": "真钵载禅音，智声伴心流。融合实体青铜颂钵、智能伴奏模块与APP控制端，拾音识别钵声并实时生成协同声振，打造可数据化的东方沉浸声疗体验。",
         "details": "《心流环·智颂》是一套融合实体颂钵与数字智能的东方声疗系统。系统以真实青铜颂钵承载传统器物的仪式感与实物泛音温度，搭配智能伴奏模块与APP控制端，通过拾音识别钵声、实时生成协同声振，兼顾传统声景疗愈质感与数字方案的标准化、可数据化，为康养、禅修与心理疗愈空间提供可规模化落地的沉浸式声疗体验。",
         "mediaType": "image",
-        "cover": "",
+        "cover": "assets/images/exhibitions/cover-xinliuhuan.jpg",
         "videoUrl": "",
         "externalLink": ""
       },
@@ -609,7 +648,7 @@ window.SITE_CONTENT = {
         "summary": "从一份金榜和一位考生的经历出发，通过文书、人物档案及互动场景，理解童试、乡试、会试与殿试。",
         "details": "本项目目前处于展陈策划与交互原型阶段，旨在结合数智科举平台的历史文献与人物数据，探索科举制度的沉浸式数字展陈表达。具体线下展期与参观安排以正式公告为准。",
         "mediaType": "image",
-        "cover": "",
+        "cover": "assets/images/exhibitions/cover-jinbang.jpg",
         "videoUrl": "",
         "externalLink": ""
       }
@@ -746,7 +785,7 @@ window.SITE_CONTENT = {
         "category": "史料数字化与研究写作工作台",
         "status": "已正式发布",
         "version": "v2.0.0",
-        "cover": "",
+        "cover": "assets/images/platforms/cover-historia.jpg",
         "slides": [],
         "tags": ["本地史料库", "专题研究", "引注写作"],
         "summary": "Historia 史迹是一款面向文史哲研究者的桌面工具，支持 Windows x64 与 Apple 芯片 Mac。它将 PDF 阅读、史料识别、全文检索、专题整理和写作放在同一个工作台里，资料默认保存在本地电脑，离线亦可阅读、检索与整理。",
@@ -767,7 +806,7 @@ window.SITE_CONTENT = {
         "category": "史料整合与人物传记生成研究工具",
         "status": "公开研究代码",
         "version": "",
-        "cover": "",
+        "cover": "assets/images/platforms/cover-aistorian.jpg",
         "slides": [],
         "tags": ["历史小传", "知识图谱", "多智能体"],
         "summary": "面向分散史料中的人物信息整合，探索生成有依据的历史小传，并以清代进士材料检验方法。",
@@ -788,7 +827,7 @@ window.SITE_CONTENT = {
         "category": "引文与参考文献辅助工具",
         "status": "内测中",
         "version": "",
-        "cover": "",
+        "cover": "assets/images/platforms/cover-citeasy.jpg",
         "slides": [],
         "tags": ["学术引注", "参考文献"],
         "summary": "面向学术写作中的引注与参考文献整理，帮助研究者减少反复调整引用格式的工作。",
@@ -806,7 +845,7 @@ window.SITE_CONTENT = {
         "category": "AIGC 影视创作工作台",
         "status": "内测中",
         "version": "",
-        "cover": "",
+        "cover": "assets/images/platforms/cover-oin.jpg",
         "slides": [],
         "tags": ["AI 无限画布", "导演分镜", "3D 预演", "多轨剪辑"],
         "summary": "面向历史影像与数字叙事创作的多模型 AI 工作台：在无限画布上完成导演分镜、3D 白模预演与多轨非线性剪辑，支持从策划到成片的一体化流程。",
@@ -929,6 +968,18 @@ window.SITE_CONTENT = {
         "category": "学术合作机构",
         "lead": "战蓓蓓老师",
         "description": "围绕中国古代书院史、科举文献与数智史学交叉研究开展校际学术交流与联合合作。"
+      },
+      {
+        "name": "浙江工商大学东西文明互鉴研究院 · 数字人文实验室",
+        "category": "学术合作机构",
+        "lead": "王侃良（副研究员、院长助理、数字人文实验室执行主任）",
+        "description": "复旦大学硕士，日本名古屋大学文学博士，研究领域为东亚知识社会史与数字人文研究。在《日本学研究》《浙江工商大学学报》《语言战略研究》《域外汉籍研究集刊》《日语学习与研究》等海内外重要期刊发表多篇学术论文，译有《日本人的姓与名》。"
+      },
+      {
+        "name": "浙江理工大学",
+        "category": "学术合作机构",
+        "lead": "张夏菁（副教授、硕导）",
+        "description": "浙江省高层次人才支持计划青年拔尖层次人才。主要从事清代满汉文档案研究，主持国家社科基金项目、浙江省社科项目、故宫博物馆开放课题等十余项，一作发表 SSCI、A&HCI、CSSCI 等论文二十余篇。"
       }
     ],
     "projects": [
