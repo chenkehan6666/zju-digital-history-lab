@@ -668,6 +668,19 @@ window.SITE_CONTENT = {
     "intro": "实验室通过学术工作坊、讲座和学术会议，开展数智史学理论探讨、数字工具使用经验分享等。活动时间、参与方式与材料开放范围以正式通知为准。",
     "items": [
       {
+        "category": "课程",
+        "status": "待上线",
+        "date": "智慧课程 · 中国大学 MOOC / 智慧树",
+        "title": "数字人文与历史研究",
+        "speakerOrHost": "主讲：张燕飞（浙江大学）",
+        "location": "中国大学 MOOC 与智慧树平台慕课",
+        "summary": "本课程面向历史学及相关专业学生，介绍数字人文的基本理念、常用方法及其在历史研究中的应用。课程以历史问题和史料为基础，带领学生了解文本、图像与空间数据的数字化处理，并初步接触文本分析、地理信息系统、关系网络分析等方法。课程强调从研究问题出发选择工具，在实际操作中理解数字方法的适用范围与局限，帮助学生建立数字化史料处理和历史研究的基本思路。",
+        "poster": "assets/images/training/course-dh-history.jpg",
+        "video": "assets/videos/training/course-dh-history.mp4",
+        "link": "",
+        "linkLabel": "课程即将上线"
+      },
+      {
         "category": "讲座",
         "status": "已结束",
         "date": "2026.11.29 10:00–12:00",

@@ -56,7 +56,7 @@
   // 状态徽章样式
   function badgeClass(status) {
     if (status === "已上线" || String(status).startsWith("已正式发布") || status === "报名中" || status === "在研") return "badge-live";
-    if (status === "内测中" || status === "筹备中" || status === "原型阶段") return "badge-beta";
+    if (status === "内测中" || status === "待上线" || status === "筹备中" || status === "原型阶段") return "badge-beta";
     if (status === "开源工具" || status === "公开研究代码") return "badge-open";
     return "badge-ended";
   }
@@ -1258,7 +1258,7 @@
   // 页面 4：培训 (Training) —— AffectUI 分组极细线日程容器 + 行内提示条
   // --------------------------------------------------------------------------
   function renderTraining() {
-    const cats = ["全部", "会议", "讲座", "学术工作坊"];
+    const cats = ["全部", ...new Set(DATA.training.items.map((i) => i.category).filter(Boolean))];
     const items =
       state.trainingCat === "全部"
         ? DATA.training.items
@@ -1317,6 +1317,11 @@
                 ${
                   ev.poster
                     ? `<button class="btn btn-outline btn-sm" type="button" data-open-poster="${esc(ev.poster)}" data-poster-title="${esc(ev.title)}">查看海报</button>`
+                    : ""
+                }
+                ${
+                  ev.video
+                    ? `<a class="btn btn-outline btn-sm" href="${esc(ev.video)}" target="_blank" rel="noopener">观看课程视频 ▶</a>`
                     : ""
                 }
                 ${
