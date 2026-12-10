@@ -3813,7 +3813,7 @@ body:not(.is-exhibitions-wheel) .page-view {
   inset: 0;
   z-index: 1;
   perspective: 1200px;
-  animation: heroRibbonFloat 7.5s ease-in-out infinite;
+  transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   will-change: transform;
 }
 
@@ -4299,82 +4299,84 @@ body.is-home-page .page-view {
 
 
 /* ==========================================================================
-   纯净无色高透建筑磨砂玻璃系统（无彩色、无虹光，强光学玻璃边缘与折射厚度）
+   真透明无色磨砂玻璃系统（固定黑白古籍丝绸底纹透过高透毛玻璃折射，零彩色零虹光）
    ========================================================================== */
 body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view {
-  background:
-    radial-gradient(620px 480px at 14% 16%, rgba(15, 18, 24, 0.065), transparent 68%),
-    radial-gradient(680px 520px at 86% 22%, rgba(15, 18, 24, 0.055), transparent 68%),
-    radial-gradient(600px 480px at 50% 62%, rgba(15, 18, 24, 0.045), transparent 70%),
-    radial-gradient(540px 440px at 20% 86%, rgba(15, 18, 24, 0.055), transparent 68%),
-    repeating-linear-gradient(
-      90deg,
-      rgba(15, 18, 24, 0.018) 0px,
-      rgba(15, 18, 24, 0.018) 1px,
-      transparent 1px,
-      transparent 96px
-    ),
-    #ffffff;
-  background-attachment: fixed;
+  position: relative;
+  background: #ffffff;
 }
 
-/* 顶部悬浮导航胶囊 & 吸顶分类胶囊：无色厚水晶玻璃质感 */
+/* 固定在纯白画布底层的黑白丝绸碑拓景深层，滚屏时透过透明毛玻璃清晰可见柔和折射 */
+body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    url("../assets/images/hero-ribbon-clean.png?v=20261210-liquid") right center / cover no-repeat;
+  filter: grayscale(100%) contrast(1.12);
+  opacity: 0.42;
+}
+
+body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 顶部悬浮导航胶囊 & 吸顶分类胶囊：高透无色磨砂玻璃 */
 .cleo-glass-capsule,
 .cleo-glass-cta:not(.hero-cta-primary),
 .cleo-tabs-capsule,
 body:not(.is-exhibitions-wheel) .aui-rail {
   background: linear-gradient(
     155deg,
-    rgba(255, 255, 255, 0.78) 0%,
-    rgba(232, 235, 240, 0.36) 48%,
-    rgba(255, 255, 255, 0.68) 100%
+    rgba(255, 255, 255, 0.46) 0%,
+    rgba(255, 255, 255, 0.22) 52%,
+    rgba(255, 255, 255, 0.38) 100%
   );
-  backdrop-filter: blur(36px) saturate(1.05) contrast(1.04);
-  -webkit-backdrop-filter: blur(36px) saturate(1.05) contrast(1.04);
-  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(20px) saturate(1.05);
+  -webkit-backdrop-filter: blur(20px) saturate(1.05);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
   box-shadow:
-    0 14px 34px rgba(15, 18, 24, 0.11),
-    0 2px 8px rgba(15, 18, 24, 0.06),
-    0 0 0 1px rgba(15, 18, 24, 0.09),
-    inset 0 2px 1px rgba(255, 255, 255, 1),
-    inset 1.5px 0 1px rgba(255, 255, 255, 0.85),
-    inset 0 -3px 7px rgba(15, 18, 24, 0.09),
-    inset -1.5px 0 4px rgba(15, 18, 24, 0.05);
+    0 12px 32px rgba(15, 18, 24, 0.1),
+    0 0 0 1px rgba(15, 18, 24, 0.1),
+    inset 0 2px 1px rgba(255, 255, 255, 0.96),
+    inset 0 -2px 6px rgba(15, 18, 24, 0.08);
 }
 
-/* 内页居中大容器：无色高透磨砂玻璃整板 */
+/* 内页居中大容器：极透玻璃底板，让底层黑白丝绸与地图线条穿过玻璃透出 */
 body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view > .page-header,
 body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view > .container {
   background: linear-gradient(
     158deg,
-    rgba(255, 255, 255, 0.66) 0%,
-    rgba(236, 239, 243, 0.32) 52%,
-    rgba(255, 255, 255, 0.58) 100%
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.16) 55%,
+    rgba(255, 255, 255, 0.26) 100%
   );
-  backdrop-filter: blur(38px) saturate(1.05) contrast(1.03);
-  -webkit-backdrop-filter: blur(38px) saturate(1.05) contrast(1.03);
-  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(18px) saturate(1.02);
+  -webkit-backdrop-filter: blur(18px) saturate(1.02);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
   box-shadow:
-    0 22px 54px rgba(15, 18, 24, 0.09),
-    0 0 0 1px rgba(15, 18, 24, 0.08),
-    inset 0 2px 1.5px rgba(255, 255, 255, 1),
-    inset 0 -3px 9px rgba(15, 18, 24, 0.07);
+    0 20px 52px rgba(15, 18, 24, 0.09),
+    0 0 0 1px rgba(15, 18, 24, 0.09),
+    inset 0 2px 1.5px rgba(255, 255, 255, 0.95);
 }
 
 body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view > .page-header {
   border-bottom: none;
   box-shadow:
-    0 -1px 0 rgba(15, 18, 24, 0.08),
-    1px 0 0 rgba(15, 18, 24, 0.08),
-    -1px 0 0 rgba(15, 18, 24, 0.08),
-    inset 0 2px 1.5px rgba(255, 255, 255, 1);
+    0 -1px 0 rgba(15, 18, 24, 0.09),
+    1px 0 0 rgba(15, 18, 24, 0.09),
+    -1px 0 0 rgba(15, 18, 24, 0.09),
+    inset 0 2px 1.5px rgba(255, 255, 255, 0.96);
 }
 
 body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view > .container {
   border-top: none;
 }
 
-/* 内页卡片：厚重纯净无色磨砂玻璃（斜向镜面高光 + 清晰玻璃边缘倒角 + 立体悬浮投影） */
+/* 内页卡片：真透明磨砂玻璃卡片（可清晰透出底层模糊线条 + 镜面玻璃边框） */
 body:not(.is-exhibitions-wheel) .card,
 body:not(.is-exhibitions-wheel) .member-card,
 body:not(.is-exhibitions-wheel) .partner-card,
@@ -4385,25 +4387,22 @@ body:not(.is-exhibitions-wheel) .aui-group-box,
 body:not(.is-exhibitions-wheel) .guide-card,
 body:not(.is-exhibitions-wheel) .funding-card {
   position: relative;
-  background:
-    linear-gradient(
-      125deg,
-      rgba(255, 255, 255, 0.84) 0%,
-      rgba(255, 255, 255, 0.28) 38%,
-      rgba(226, 230, 236, 0.24) 64%,
-      rgba(255, 255, 255, 0.68) 100%
-    );
-  backdrop-filter: blur(34px) saturate(1.05) contrast(1.04);
-  -webkit-backdrop-filter: blur(34px) saturate(1.05) contrast(1.04);
-  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 255, 255, 0.24) 48%,
+    rgba(255, 255, 255, 0.42) 100%
+  );
+  backdrop-filter: blur(22px) saturate(1.05);
+  -webkit-backdrop-filter: blur(22px) saturate(1.05);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
   box-shadow:
-    0 16px 38px rgba(15, 18, 24, 0.1),
-    0 3px 10px rgba(15, 18, 24, 0.05),
-    0 0 0 1px rgba(15, 18, 24, 0.09),
-    inset 0 2.5px 1.5px rgba(255, 255, 255, 1),
-    inset 2px 0 1.5px rgba(255, 255, 255, 0.88),
-    inset 0 -3px 8px rgba(15, 18, 24, 0.09),
-    inset -2px 0 5px rgba(15, 18, 24, 0.05);
+    0 14px 36px rgba(15, 18, 24, 0.1),
+    0 2px 8px rgba(15, 18, 24, 0.05),
+    0 0 0 1px rgba(15, 18, 24, 0.1),
+    inset 0 2px 1px rgba(255, 255, 255, 1),
+    inset 1.5px 0 1px rgba(255, 255, 255, 0.85),
+    inset 0 -2.5px 7px rgba(15, 18, 24, 0.09);
 }
 
 body:not(.is-exhibitions-wheel) .card:hover,
@@ -4412,32 +4411,31 @@ body:not(.is-exhibitions-wheel) .partner-card:hover,
 body:not(.is-exhibitions-wheel) .platform-showcase-item:hover,
 body:not(.is-exhibitions-wheel) .funding-card:hover {
   transform: translateY(-4px);
-  background:
-    linear-gradient(
-      125deg,
-      rgba(255, 255, 255, 0.92) 0%,
-      rgba(255, 255, 255, 0.36) 38%,
-      rgba(232, 235, 240, 0.3) 64%,
-      rgba(255, 255, 255, 0.78) 100%
-    );
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(255, 255, 255, 0.34) 48%,
+    rgba(255, 255, 255, 0.52) 100%
+  );
   border-color: rgba(255, 255, 255, 1);
   box-shadow:
-    0 24px 48px rgba(15, 18, 24, 0.14),
-    0 4px 12px rgba(15, 18, 24, 0.07),
-    0 0 0 1px rgba(15, 18, 24, 0.14),
-    inset 0 3px 2px rgba(255, 255, 255, 1),
-    inset 0 -3px 10px rgba(15, 18, 24, 0.11);
+    0 22px 46px rgba(15, 18, 24, 0.14),
+    0 0 0 1px rgba(15, 18, 24, 0.15),
+    inset 0 2.5px 1.5px rgba(255, 255, 255, 1),
+    inset 0 -3px 9px rgba(15, 18, 24, 0.11);
 }
 
-/* 卡片内部研究方向条 / 标签同步纯净玻璃化 */
+/* 卡片内部研究方向条 / 标签同步透明磨砂玻璃化 */
 body:not(.is-exhibitions-wheel) .member-focus,
 body:not(.is-exhibitions-wheel) .partner-coop,
 body:not(.is-exhibitions-wheel) .tag {
-  background: rgba(255, 255, 255, 0.56);
-  border: 1px solid rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.38);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow:
-    0 0 0 1px rgba(15, 18, 24, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    0 0 0 1px rgba(15, 18, 24, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 

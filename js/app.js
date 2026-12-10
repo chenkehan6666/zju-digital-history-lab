@@ -232,10 +232,9 @@
 
     if (ribbonStage && ribbonImg && window.SilkRipple) {
       const silkHandle = window.SilkRipple.attach(ribbonStage, ribbonImg, {
-        continuous: true,
-        baseIntensity: 0.72,
-        hoverIntensity: 1.45,
-        listenEl: hero
+        continuous: false,
+        hoverIntensity: 1.25,
+        listenEl: ribbonStage
       });
       cleanups.push(() => silkHandle && silkHandle.destroy());
     }

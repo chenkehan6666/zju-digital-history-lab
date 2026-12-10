@@ -40,40 +40,40 @@
 
     varying vec2 v_uv;
 
-    // 丝绸高度场：多层斜向柔性褶皱 + 跟随指针的局部丝绸涟漪
+    // 真实布料物理褶皱高度场：静止平整，指针触碰与拂动处产生真实挤压凹陷、放射状细褶与拖拽拉扯褶皱
     float silkHeight(vec2 uv) {
-      float t = u_time;
       vec2 aspect = vec2(u_res.x / max(1.0, u_res.y), 1.0);
       vec2 p = uv * aspect;
       vec2 m = u_mouse * aspect;
-
-      // 1) 大幅自然垂坠斜向褶皱（缓慢流动）
-      float diag1 = p.x * 3.8 + p.y * 2.6;
-      float diag2 = p.x * 2.2 - p.y * 4.1;
-      float fold1 = sin(diag1 - t * 1.15 + u_seed + sin(p.y * 2.4 + t * 0.55) * 0.65);
-      float fold2 = sin(diag2 + t * 0.85 - u_seed * 0.7 + cos(p.x * 2.7 - t * 0.45) * 0.55) * 0.52;
-
-      // 2) 细腻次级丝纹褶皱
-      float fine = sin((p.x * 6.5 + p.y * 4.8) - t * 1.65 + fold1 * 0.9) * 0.22;
-
-      // 3) 鼠标局部触碰与拂动形成的丝绸聚拢波纹
       vec2 diff = p - m;
       float dist = length(diff);
-      float falloff = exp(-dist * dist * 4.2);
-      float wake = sin(dist * 14.0 - t * 3.4) * falloff * 0.72;
+      float angle = atan(diff.y, diff.x);
 
-      // 沿鼠标滑动方向的拖拽褶皱
+      // 1) 触点处柔和按压凹陷 + 围绕指尖自然聚拢的放射状布料褶皱
+      float pinchEnv = exp(-dist * dist * 16.0);
+      float dimple = -pinchEnv * 0.55;
+      float radialEnv = exp(-dist * dist * 6.5) * smoothstep(0.015, 0.14, dist);
+      float radialFolds = (
+        sin(angle * 5.0 + dist * 9.0 + u_seed) * 0.55 +
+        sin(angle * 8.0 - dist * 13.0 - u_seed * 0.6) * 0.32
+      ) * radialEnv * 0.62;
+
+      // 2) 随鼠标移动方向拉扯出的真实垂坠折痕（类似手指轻推真丝布面）
       float vLen = length(u_vel);
-      float dragWave = 0.0;
-      if (vLen > 0.0005) {
+      float pullCrease = 0.0;
+      if (vLen > 0.0004) {
         vec2 vDir = u_vel / vLen;
-        float proj = dot(diff, vDir);
-        dragWave = sin(proj * 16.0 - t * 4.2) * exp(-dist * dist * 3.2) * min(vLen * 22.0, 1.0) * 0.65;
+        vec2 vPerp = vec2(-vDir.y, vDir.x);
+        float along = dot(diff, vDir);
+        float across = dot(diff, vPerp);
+        float wakeEnv = exp(-(along * along * 7.5 + across * across * 12.0));
+        // 垂直于推拉方向的挤压布褶 + 顺着推拉方向的张力折线
+        float compressFold = sin(along * 26.0 - min(vLen * 12.0, 2.5)) * wakeEnv;
+        float tensionFold = cos(across * 20.0) * exp(-dist * dist * 5.5) * 0.45;
+        pullCrease = (compressFold * 0.85 + tensionFold) * min(vLen * 28.0, 1.35);
       }
 
-      // 靠近指针处褶皱更立体，边缘自然柔和过渡
-      float localBoost = 0.58 + 0.55 * exp(-dist * dist * 1.8);
-      return (fold1 * 0.62 + fold2 * 0.48 + fine) * localBoost + wake + dragWave;
+      return dimple + radialFolds + pullCrease;
     }
 
     // 保持 object-fit: cover 映射，防止任意尺寸图片变形
