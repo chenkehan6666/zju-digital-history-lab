@@ -825,18 +825,8 @@
       });
     }
 
-    // 图片卡片 → 悬停丝绸褶皱动效
+    // 沉浸展览作品卡片保持清晰原图，不叠加扭曲水波
     const silkHandles = [];
-    if (window.SilkRipple) {
-      cards.forEach((card) => {
-        if (card.dataset.inkSrc) return;
-        const frame = card.querySelector(".wheel-card-frame");
-        const img = frame ? frame.querySelector("img.wheel-media") : null;
-        if (frame && img) {
-          silkHandles.push(window.SilkRipple.attach(frame, img));
-        }
-      });
-    }
     rafId = window.requestAnimationFrame(tick);
 
     cleanupHomeWheel = () => {
