@@ -4829,3 +4829,90 @@ body:not(.is-exhibitions-wheel) .aui-rail {
 .site-footer {
   background: #f5f5f7;
 }
+
+
+/* ==========================================================================
+   最终融合：纯白画布 + 底层古籍丝绸背景 + 每页一块通透大毛玻璃整板 + 内部 Apple 无框卡片
+   ========================================================================== */
+body:not(.is-home-page) {
+  background-color: #ffffff;
+}
+
+body:not(.is-home-page) .page-view,
+body.is-exhibitions-wheel .page-view {
+  background: #ffffff !important;
+}
+
+/* 除主页外，所有页面底层都保留古籍碑拓/古城地图丝绸背景 */
+body:not(.is-home-page) .page-view::before,
+body.is-exhibitions-wheel .page-view::before {
+  content: "" !important;
+  display: block !important;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url("../assets/images/hero-ribbon-clean.png?v=20261210-liquid") right center / cover no-repeat;
+  opacity: 0.52;
+}
+
+/* 保留每页唯一一块“最大的高透无色毛玻璃整板”，透过它柔和折射底层丝绸与古城线条 */
+body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view > .page-header,
+body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view > .container {
+  max-width: min(1380px, 92vw);
+  padding-left: 36px;
+  padding-right: 36px;
+  background: linear-gradient(
+    158deg,
+    rgba(255, 255, 255, 0.46) 0%,
+    rgba(255, 255, 255, 0.24) 55%,
+    rgba(255, 255, 255, 0.38) 100%
+  ) !important;
+  backdrop-filter: blur(24px) saturate(1.08) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  box-shadow:
+    0 20px 54px rgba(15, 18, 24, 0.08),
+    0 0 0 1px rgba(15, 18, 24, 0.06),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96) !important;
+}
+
+body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view > .page-header {
+  padding-top: 32px;
+  padding-bottom: 18px;
+  border-radius: 36px 36px 0 0 !important;
+  border-bottom: none !important;
+  box-shadow:
+    0 -1px 0 rgba(15, 18, 24, 0.06),
+    1px 0 0 rgba(15, 18, 24, 0.06),
+    -1px 0 0 rgba(15, 18, 24, 0.06),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96) !important;
+}
+
+body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view > .container {
+  padding-top: 14px;
+  padding-bottom: 40px;
+  border-radius: 0 0 36px 36px !important;
+  border-top: none !important;
+}
+
+.site-footer {
+  background: transparent;
+}
+
+@media (max-width: 768px) {
+  body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view > .page-header,
+  body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view > .container {
+    max-width: 100%;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view > .page-header {
+    border-radius: 26px 26px 0 0 !important;
+  }
+
+  body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view > .container {
+    border-radius: 0 0 26px 26px !important;
+  }
+}
