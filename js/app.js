@@ -55,7 +55,7 @@
 
   // 状态徽章样式
   function badgeClass(status) {
-    if (status === "已上线" || status === "已正式发布" || status === "报名中" || status === "在研") return "badge-live";
+    if (status === "已上线" || String(status).startsWith("已正式发布") || status === "报名中" || status === "在研") return "badge-live";
     if (status === "内测中" || status === "筹备中" || status === "原型阶段") return "badge-beta";
     if (status === "开源工具" || status === "公开研究代码") return "badge-open";
     return "badge-ended";

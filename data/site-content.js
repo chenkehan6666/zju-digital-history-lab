@@ -308,9 +308,9 @@ window.SITE_CONTENT = {
       },
       {
         "name": "郭翔",
-        "role": "副教授",
-        "affiliation": "杭州电子科技大学计算机系",
-        "focus": "",
+        "role": "讲师",
+        "affiliation": "浙江科技大学计算机学院",
+        "focus": "多模态感知、类脑计算、垂直领域应用开发",
         "bio": "",
         "email": "",
         "link": "",
@@ -383,9 +383,9 @@ window.SITE_CONTENT = {
         "tags": ["可视化叙事", "科举制度", "耶稣会传教士", "中西文化交流"],
         "summary": "以清代科举制度为观察对象的分支叙事互动游戏。玩家扮演康熙二十六年抵达江宁府的法国耶稣会传教士陆若汉，以西方观察者视角探访私塾、书肆与江南贡院。",
         "details": "《西儒观科》是一款以清代科举制度为观察对象的分支叙事互动游戏。玩家扮演康熙二十六年（1687年）抵达江宁府的法国耶稣会传教士陆若汉，肩负“明为传教、暗为考察科举”的双重使命。借一双西方观察者的眼睛，玩家穿行于私塾、书肆、江南贡院之间，以随身素描册记录所见，并结识屡试不第的寒门秀才沈敬之。随着调查深入，八股取士的僵化与科场背后的不公逐一显形：号舍逼仄如笼、入场搜检有辱斯文、富家子弟贿买号军，“师门裙带”“贿赂房官”之弊侵蚀取士之公。游戏由两条隐性数值驱动结局走向——素描收集的完整度（观察是否深入）与沈敬之好感度（信义是否笃厚）。玩家每一次抉择都在“如实记录”与“介入干预”、“独自送出真相”与“托付本土之人”之间权衡，最终导向三类结局：真结局·东方警示、传承结局·薪火不灭，以及数种因言获罪的被驱逐结局。作品借一段跨文化相遇，抛出一个超越东西方的追问：任何制度若失去自我更新之力，终将成为禁锢智慧的牢笼。",
-        "mediaType": "image",
+        "mediaType": "video",
         "cover": "assets/images/exhibitions/cover-xiruguanke.jpg",
-        "videoUrl": "assets/videos/exhibitions/西儒科观.mp4",
+        "videoUrl": "assets/videos/exhibitions/course-xiruguanke.mp4",
         "externalLink": ""
       },
       {
@@ -402,9 +402,9 @@ window.SITE_CONTENT = {
         "tags": ["可视化叙事", "科举制度", "民俗", "志怪"],
         "summary": "魁星点中的几位士子意外落榜，玩家化身魁星座下“小神”下凡探查，以单元剧形式结合文人笔记与志怪小说，展现清代市井风俗与神鬼世界。",
         "details": "魁星点中的几个士子居然没有考中科举，作为魁星手下的“小神”，主控前往凡间探查原因，由此开启神话志怪冒险探索之旅……作品以类似单元剧游戏的形式，结合文人笔记、志怪小说等，展现清代市井生活百态、民间风俗和瑰丽的神鬼世界。",
-        "mediaType": "image",
+        "mediaType": "video",
         "cover": "assets/images/exhibitions/cover-shiyilu.jpg",
-        "videoUrl": "assets/videos/exhibitions/拾遗录.mp4",
+        "videoUrl": "assets/videos/exhibitions/course-shiyilu.mp4",
         "externalLink": ""
       },
       {
@@ -421,9 +421,9 @@ window.SITE_CONTENT = {
         "tags": ["可视化叙事", "科举舞弊", "官场博弈", "人性抉择"],
         "summary": "清代某年乙未科会试，玩家可化身入京赶考的举人或评阅考卷的房考官，直面权臣门生把持考场的荒唐闹剧，在“坚守道义”与“同流合污”间抉择。",
         "details": "清朝某年乙未科会试，你（玩家）或化身一名举人入京赶考，或成为房考官评阅考卷。然而，这场考试被自称受权臣所托的李某以及自恃权臣门生的徐某、储某等人把持，他们操控考官，卖官鬻爵，考场沦为权钱交易场。你将目睹或卷入这场荒唐闹剧，在“坚守道义”与“同流合污”间抉择。",
-        "mediaType": "image",
+        "mediaType": "video",
         "cover": "assets/images/exhibitions/cover-jiwei.jpg",
-        "videoUrl": "assets/videos/exhibitions/棘闱.mp4",
+        "videoUrl": "assets/videos/exhibitions/course-jiwei.mp4",
         "externalLink": ""
       },
       {
@@ -440,9 +440,9 @@ window.SITE_CONTENT = {
         "tags": ["可视化叙事", "明代历史", "网页开发"],
         "summary": "廪生沈墨清追查科举舞弊惨遭毒杀，弟弟沈砚知白日顶替亡兄周旋于凶徒试探之间，入夜借魂灵羁绊潜入暗处搜集证据，誓揭秋闱背后的窃命阴谋。",
         "details": "廪生沈墨清因追查科举舞弊惨遭毒杀，弟弟沈砚知毅然抹去自身身份，顶替亡兄苟活于世。白日，他模仿兄长的言行神态，直面凶徒的重重试探，竭力掩盖身份破绽；入夜，凭借兄长尚未散尽的魂灵羁绊，意识离体潜入隐秘之地，偷听罪案密谋，搜集舞弊证据。随着调查深入，行贿考官、暗通考试关节的黑幕逐渐浮出，投毒凶手赵德海及其团伙的接头踪迹也被他掌握。秋闱将近，步步杀机如影随形，沈砚知以身涉险，誓要揭开这场藏在科举光鲜外壳下的窃命阴谋。",
-        "mediaType": "image",
+        "mediaType": "video",
         "cover": "assets/images/exhibitions/cover-tihun.jpg",
-        "videoUrl": "assets/videos/exhibitions/替魂.mp4",
+        "videoUrl": "assets/videos/exhibitions/course-tihun.mp4",
         "externalLink": ""
       },
       {
@@ -805,16 +805,28 @@ window.SITE_CONTENT = {
         "name": "史迹（Historia）",
         "enName": "Historia",
         "category": "史料数字化与研究写作工作台",
-        "status": "已正式发布",
-        "version": "v2.0.0",
+        "status": "已正式发布 · 可下载桌面版",
+        "version": "v2.0.2",
         "cover": "assets/images/platforms/cover-historia.jpg",
-        "slides": [],
-        "tags": ["本地史料库", "专题研究", "引注写作"],
-        "summary": "Historia 史迹是一款面向文史哲研究者的桌面工具，支持 Windows x64 与 Apple 芯片 Mac。它将 PDF 阅读、史料识别、全文检索、专题整理和写作放在同一个工作台里，资料默认保存在本地电脑，离线亦可阅读、检索与整理。",
+        "slides": [
+          { "title": "沉浸校读", "image": "assets/images/platforms/historia-slides/1.jpg" },
+          { "title": "藏书阅读", "image": "assets/images/platforms/historia-slides/2.jpg" },
+          { "title": "写作台", "image": "assets/images/platforms/historia-slides/3.jpg" },
+          { "title": "全文检索", "image": "assets/images/platforms/historia-slides/4.jpg" },
+          { "title": "疑难辨字", "image": "assets/images/platforms/historia-slides/5.jpg" },
+          { "title": "OCR 识别", "image": "assets/images/platforms/historia-slides/6.jpg" },
+          { "title": "关系画布", "image": "assets/images/platforms/historia-slides/7.jpg" },
+          { "title": "文史工具箱", "image": "assets/images/platforms/historia-slides/8.jpg" },
+          { "title": "史料整理", "image": "assets/images/platforms/historia-slides/9.jpg" }
+        ],
+        "tags": ["本地史料库", "古籍 OCR 校读", "专题研究", "文史工具箱", "引注写作"],
+        "summary": "Historia 史迹是一款面向文史哲研究者、古籍与档案整理者的本地优先桌面工作台。软件围绕“让史料留下路径”的设计理念，将 PDF 文献阅读、本地古籍库、多版式 OCR 识别与图文校读、全文检索、论据与专题整理、关系画布、时间线、资料编纂及引注写作整合在同一工作环境中，并内置离线文史考据工具箱与受控 AI 助手。所有资料默认保存在用户本机，离线即可完成绝大部分阅读、检索、校对与考据工作。桌面版支持 Windows x64 和搭载 Apple 芯片的 Mac。",
         "features": [
-          "史料识别与校读：用本地 OCR 将扫描件转成可检索文本，对照原页校读；检索覆盖正文、批注与笔记，可按时段、标签或专题筛选。",
-          "专题与论据整理：围绕研究问题归集史料和论据，用关系画布梳理线索，用时间线核对事件先后。",
-          "带出处的写作：在独立写作台中利用已整理的史料和论据，插入脚注并标注出处。"
+          "藏书阅读与本地古籍库：内置 PDF 原件阅读器，支持平面精读标注与沉浸 3D 双页翻阅，划词可直接收为史料、论据、收入专题或引至写作台；支持加载本地离线古籍资源包，断网环境下亦可检索、浏览与摘录。",
+          "本地 OCR 与沉浸校读：内置本地 OCR 引擎，支持竖排古籍、多语种文献与多栏报刊识别；提供左文右图「沉浸校读」、逐页校对进度管理、原图局部框选重识别与疑难辨字辅助，确保录文与原页始终可追溯核验。",
+          "全文检索与外部书目线索：本地全文检索覆盖史料原文、笔记、批注与论据，支持结果内二次检索与页内上下文定位；支持按需连接典津古籍，排查全球古籍书目、版本与馆藏线索。",
+          "专题整理与多维研究工具：明确区分一手史料与学者「论据集」并建立双向关联，按课题聚合至「研究专题」；提供「关系画布」梳理证据链条、「时间线」核对事件先后并保留同名年号候选、「编纂室」完成年谱与史料长编的分卷编次及编者按撰写。",
+          "引注写作、离线工具箱与小迹助手：在独立「写作台」中可直接调取资料库材料并一键插入脚注与出处；内置年号与历日、职官、避讳、音韵、本地历史地图集、简繁转换及史料翻译等案头工具箱；内置「小迹助手」，支持外接大模型，遵循本轮材料显式授权与核验提示，辅助开展阅读与研究梳理。"
         ],
         "demoUrl": "https://historia.articletool.top/",
         "demoLabel": "官网 / 下载",
@@ -991,8 +1003,12 @@ window.SITE_CONTENT = {
         "lead": "战蓓蓓老师",
         "description": "围绕中国古代书院史、科举文献与数智史学交叉研究开展校际学术交流与联合合作。"
       },
-      
-      
+      {
+        "name": "浙大城市学院历史文书保护与数智创新实验室",
+        "category": "学术合作机构",
+        "lead": "傅俊老师",
+        "description": "围绕方志、科举文书开展联合策展及数字人文课程共建。"
+      }
     ],
     "projects": [
       {
