@@ -293,189 +293,31 @@
   }
 
   function renderHome() {
-    const showcase = getHomeShowcaseItems();
-    const tab = state.homeTab || "overview";
-    const filter = state.homeFilter || "全部";
-
-    const groupMap = {
-      team: "研究与团队",
-      research: "研究与团队",
-      platforms: "平台与展览",
-      exhibitions: "平台与展览",
-      training: "活动与合作",
-      funding: "活动与合作",
-      guide: "活动与合作"
-    };
-    const overviewFilters = ["研究与团队", "平台与展览", "活动与合作"];
-
-    let bodyHtml = "";
-    if (tab === "overview") {
-      const filteredShowcase =
-        filter === "全部"
-          ? showcase
-          : showcase.filter((item) => groupMap[item.route] === filter);
-
-      bodyHtml = `
-        <div class="cleo-pill-bar" role="group" aria-label="板块筛选">
-          ${overviewFilters
-            .map(
-              (f) => `
-            <button
-              class="cleo-pill ${filter === f ? "is-active" : ""}"
-              type="button"
-              data-home-filter="${esc(f)}"
-              aria-pressed="${filter === f ? "true" : "false"}"
-            >${esc(f)}</button>
-          `
-            )
-            .join("")}
-        </div>
-        <div class="cleo-card-grid">
-          ${filteredShowcase
-            .map(
-              (item) => `
-            <a class="cleo-card" href="#/${esc(item.route)}" data-route="${esc(item.route)}">
-              <div class="cleo-card-media">
-                ${
-                  item.image
-                    ? `<img src="${esc(item.image)}" alt="${esc(item.title)}" loading="lazy" />`
-                    : `<div class="cleo-card-fallback"></div>`
-                }
-                <div class="cleo-card-scrim" aria-hidden="true"></div>
-                <span class="cleo-card-tag">${esc(item.en || item.meta || item.title)}</span>
-                <div class="cleo-card-overlay">
-                  <div class="cleo-card-text">
-                    <h2 class="cleo-card-title">${esc(item.title)}</h2>
-                    <p class="cleo-card-sub">${esc(item.subtitle)}</p>
-                  </div>
-                  <span class="cleo-card-arrow" aria-hidden="true">${ledArrowSvg("right")}</span>
-                </div>
-              </div>
-            </a>
-          `
-            )
-            .join("")}
-        </div>
-      `;
-    } else if (tab === "news") {
-      const events = (DATA.training && DATA.training.items) || [];
-      bodyHtml = `
-        <div class="cleo-card-grid">
-          ${events
-            .map(
-              (ev) => `
-            <article class="cleo-card cleo-card-clickable" ${ev.poster ? `data-open-poster="${esc(ev.poster)}" data-poster-title="${esc(ev.title)}"` : `data-go-route="training"`} role="button" tabindex="0">
-              <div class="cleo-card-media">
-                ${
-                  ev.poster
-                    ? `<img src="${esc(ev.poster)}" alt="${esc(ev.title)}" loading="lazy" />`
-                    : `<div class="cleo-card-fallback"></div>`
-                }
-                <div class="cleo-card-scrim" aria-hidden="true"></div>
-                <span class="cleo-card-tag">${esc(ev.category)} · ${esc(ev.date.split(" ")[0])}</span>
-                <div class="cleo-card-overlay">
-                  <div class="cleo-card-text">
-                    <h2 class="cleo-card-title">${esc(ev.title)}</h2>
-                    <p class="cleo-card-sub">${esc(ev.location)}</p>
-                  </div>
-                  <span class="cleo-card-arrow" aria-hidden="true">${ledArrowSvg("right")}</span>
-                </div>
-              </div>
-            </article>
-          `
-            )
-            .join("")}
-        </div>
-      `;
-    } else {
-      const works = ((DATA.exhibitions && DATA.exhibitions.items) || []).filter((w) => w.featured || w.cover);
-      bodyHtml = `
-        <div class="cleo-card-grid">
-          ${works
-            .map(
-              (w) => `
-            <article class="cleo-card cleo-card-clickable" data-open-exhibition="${esc(w.id)}" role="button" tabindex="0">
-              <div class="cleo-card-media">
-                ${
-                  w.cover
-                    ? `<img src="${esc(w.cover)}" alt="${esc(w.title)}" loading="lazy" />`
-                    : `<div class="cleo-card-fallback cleo-card-fallback-typo"><span>${esc(w.workType || w.category)}</span></div>`
-                }
-                <div class="cleo-card-scrim" aria-hidden="true"></div>
-                <span class="cleo-card-tag">${esc(w.category)}</span>
-                <div class="cleo-card-overlay">
-                  <div class="cleo-card-text">
-                    <h2 class="cleo-card-title">${esc(w.title)}</h2>
-                    <p class="cleo-card-sub">${esc(w.workType || w.experienceStatus || w.date)}</p>
-                  </div>
-                  <span class="cleo-card-arrow" aria-hidden="true">${ledArrowSvg("right")}</span>
-                </div>
-              </div>
-            </article>
-          `
-            )
-            .join("")}
-        </div>
-        <div class="cleo-sheet-foot-cta">
-          <a class="cleo-glass-cta" href="#/exhibitions">进入 3D 沉浸展览 ↗</a>
-        </div>
-      `;
-    }
-
     return `
-      <div class="cleo-page-stage cleo-home-stage">
-        <section class="hero-stage" id="homeHeroStage" aria-label="实验室主视觉">
-          <div class="hero-ambient-orbs" aria-hidden="true">
-            <span class="hero-orb hero-orb-1"></span>
-            <span class="hero-orb hero-orb-2"></span>
+      <section class="hero-stage hero-stage-full" id="homeHeroStage" aria-label="实验室主视觉">
+        <div class="hero-ribbon-float" id="heroRibbonFloat">
+          <div class="hero-ribbon-stage" id="heroRibbonStage">
+            <img
+              id="heroRibbonImg"
+              class="hero-ribbon-img"
+              src="assets/images/hero-ribbon-clean.png?v=20261210-liquid"
+              alt="液态丝绸与古籍碑拓地图织带"
+              draggable="false"
+            />
           </div>
+        </div>
 
-          <div class="hero-ribbon-float" id="heroRibbonFloat">
-            <div class="hero-ribbon-stage" id="heroRibbonStage">
-              <img
-                id="heroRibbonImg"
-                class="hero-ribbon-img"
-                src="assets/images/hero-ribbon-clean.png?v=20261210-liquid"
-                alt="液态丝绸与古籍碑拓地图织带"
-                draggable="false"
-              />
-            </div>
+        <div class="hero-typo">
+          <div class="hero-word-line hero-word-top" aria-label="ZJU">
+            ${renderInteractiveLetters("ZJU")}
           </div>
-
-          <div class="hero-typo">
-            <div class="hero-word-line hero-word-top" aria-label="ZJU">
-              ${renderInteractiveLetters("ZJU")}
-            </div>
-            <div class="hero-word-line hero-word-bottom" aria-label="HistDI Lab">
-              ${renderInteractiveLetters("HistDI Lab")}
-            </div>
-            <p class="hero-cn-title">${esc(DATA.lab.name)}</p>
-            <p class="hero-en-sub">${esc(DATA.lab.englishName)}</p>
-            <div class="hero-actions">
-              <button class="cleo-glass-cta hero-cta-primary" type="button" data-scroll-to="homeExploreSheet">
-                <span>浏览实验室板块</span>
-                <span aria-hidden="true">↓</span>
-              </button>
-              <a class="cleo-glass-cta" href="#/exhibitions">
-                <span>进入 3D 沉浸展览</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
+          <div class="hero-word-line hero-word-bottom" aria-label="HistDI Lab">
+            ${renderInteractiveLetters("HistDI Lab")}
           </div>
-        </section>
-
-        <section class="cleo-sheet cleo-home-sheet liquid-glass-sheet" id="homeExploreSheet">
-          <div class="cleo-tabs-sticky">
-            <div class="cleo-tabs-capsule" role="tablist" aria-label="首页视图切换">
-              <button class="cleo-tab-btn ${tab === "overview" ? "is-active" : ""}" type="button" data-home-tab="overview">板块总览</button>
-              <button class="cleo-tab-btn ${tab === "news" ? "is-active" : ""}" type="button" data-home-tab="news">最新动态</button>
-              <button class="cleo-tab-btn ${tab === "works" ? "is-active" : ""}" type="button" data-home-tab="works">精选作品</button>
-            </div>
-          </div>
-
-          ${bodyHtml}
-        </section>
-      </div>
+          <p class="hero-cn-title">${esc(DATA.lab.name)}</p>
+          <p class="hero-en-sub">${esc(DATA.lab.englishName)}</p>
+        </div>
+      </section>
     `;
   }
 
