@@ -227,6 +227,16 @@ window.SITE_CONTENT = {
         "image": "assets/images/team/sun-yinggang.png"
       },
       {
+        "name": "刘寅",
+        "role": "教授",
+        "affiliation": "浙江大学历史学院",
+        "focus": "欧洲中世纪史",
+        "bio": "2005—2012年就读北大历史学系。2019年获美国圣母大学历史学系博士学位，关注公元5—10世纪的政治史、教会史与知识史，包括但不限于政治制度与政治文化、政教关系、史书编纂、圣经注疏、教会礼仪与社会教化、抄本流传与知识传播，以及西方中世纪史研究的学术史源流。",
+        "email": "yliuhistory@163.com",
+        "link": "https://person.zju.edu.cn/mediumaevum",
+        "image": "assets/images/team/liu-yin.png"
+      },
+{
         "name": "杜正贞",
         "role": "教授",
         "affiliation": "浙江大学历史学院",
@@ -375,7 +385,7 @@ window.SITE_CONTENT = {
         "details": "《西儒观科》是一款以清代科举制度为观察对象的分支叙事互动游戏。玩家扮演康熙二十六年（1687年）抵达江宁府的法国耶稣会传教士陆若汉，肩负“明为传教、暗为考察科举”的双重使命。借一双西方观察者的眼睛，玩家穿行于私塾、书肆、江南贡院之间，以随身素描册记录所见，并结识屡试不第的寒门秀才沈敬之。随着调查深入，八股取士的僵化与科场背后的不公逐一显形：号舍逼仄如笼、入场搜检有辱斯文、富家子弟贿买号军，“师门裙带”“贿赂房官”之弊侵蚀取士之公。游戏由两条隐性数值驱动结局走向——素描收集的完整度（观察是否深入）与沈敬之好感度（信义是否笃厚）。玩家每一次抉择都在“如实记录”与“介入干预”、“独自送出真相”与“托付本土之人”之间权衡，最终导向三类结局：真结局·东方警示、传承结局·薪火不灭，以及数种因言获罪的被驱逐结局。作品借一段跨文化相遇，抛出一个超越东西方的追问：任何制度若失去自我更新之力，终将成为禁锢智慧的牢笼。",
         "mediaType": "image",
         "cover": "assets/images/exhibitions/cover-xiruguanke.jpg",
-        "videoUrl": "",
+        "videoUrl": "assets/videos/exhibitions/西儒科观.mp4",
         "externalLink": ""
       },
       {
@@ -394,7 +404,7 @@ window.SITE_CONTENT = {
         "details": "魁星点中的几个士子居然没有考中科举，作为魁星手下的“小神”，主控前往凡间探查原因，由此开启神话志怪冒险探索之旅……作品以类似单元剧游戏的形式，结合文人笔记、志怪小说等，展现清代市井生活百态、民间风俗和瑰丽的神鬼世界。",
         "mediaType": "image",
         "cover": "assets/images/exhibitions/cover-shiyilu.jpg",
-        "videoUrl": "",
+        "videoUrl": "assets/videos/exhibitions/拾遗录.mp4",
         "externalLink": ""
       },
       {
@@ -413,7 +423,7 @@ window.SITE_CONTENT = {
         "details": "清朝某年乙未科会试，你（玩家）或化身一名举人入京赶考，或成为房考官评阅考卷。然而，这场考试被自称受权臣所托的李某以及自恃权臣门生的徐某、储某等人把持，他们操控考官，卖官鬻爵，考场沦为权钱交易场。你将目睹或卷入这场荒唐闹剧，在“坚守道义”与“同流合污”间抉择。",
         "mediaType": "image",
         "cover": "assets/images/exhibitions/cover-jiwei.jpg",
-        "videoUrl": "",
+        "videoUrl": "assets/videos/exhibitions/棘闱.mp4",
         "externalLink": ""
       },
       {
@@ -432,7 +442,7 @@ window.SITE_CONTENT = {
         "details": "廪生沈墨清因追查科举舞弊惨遭毒杀，弟弟沈砚知毅然抹去自身身份，顶替亡兄苟活于世。白日，他模仿兄长的言行神态，直面凶徒的重重试探，竭力掩盖身份破绽；入夜，凭借兄长尚未散尽的魂灵羁绊，意识离体潜入隐秘之地，偷听罪案密谋，搜集舞弊证据。随着调查深入，行贿考官、暗通考试关节的黑幕逐渐浮出，投毒凶手赵德海及其团伙的接头踪迹也被他掌握。秋闱将近，步步杀机如影随形，沈砚知以身涉险，誓要揭开这场藏在科举光鲜外壳下的窃命阴谋。",
         "mediaType": "image",
         "cover": "assets/images/exhibitions/cover-tihun.jpg",
-        "videoUrl": "",
+        "videoUrl": "assets/videos/exhibitions/替魂.mp4",
         "externalLink": ""
       },
       {
@@ -969,18 +979,8 @@ window.SITE_CONTENT = {
         "lead": "战蓓蓓老师",
         "description": "围绕中国古代书院史、科举文献与数智史学交叉研究开展校际学术交流与联合合作。"
       },
-      {
-        "name": "浙江工商大学东西文明互鉴研究院 · 数字人文实验室",
-        "category": "学术合作机构",
-        "lead": "王侃良（副研究员、院长助理、数字人文实验室执行主任）",
-        "description": "复旦大学硕士，日本名古屋大学文学博士，研究领域为东亚知识社会史与数字人文研究。在《日本学研究》《浙江工商大学学报》《语言战略研究》《域外汉籍研究集刊》《日语学习与研究》等海内外重要期刊发表多篇学术论文，译有《日本人的姓与名》。"
-      },
-      {
-        "name": "浙江理工大学",
-        "category": "学术合作机构",
-        "lead": "张夏菁（副教授、硕导）",
-        "description": "浙江省高层次人才支持计划青年拔尖层次人才。主要从事清代满汉文档案研究，主持国家社科基金项目、浙江省社科项目、故宫博物馆开放课题等十余项，一作发表 SSCI、A&HCI、CSSCI 等论文二十余篇。"
-      }
+      
+      
     ],
     "projects": [
       {
