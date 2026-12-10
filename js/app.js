@@ -225,11 +225,12 @@
       cleanups.push(() => line.removeEventListener("mouseleave", clearStates));
     });
 
-    // 2. 窗帘薄纱纯慢速持续飘动（无鼠标/点击 Q 弹抖动）
+    // 2. 窗帘薄纱纯慢速持续飘动（PC 端 WebGL 拖拽变形；手机端轻量 CSS 飘动确保秒开）
     const ribbonStage = document.getElementById("heroRibbonStage");
     const ribbonImg = document.getElementById("heroRibbonImg");
+    const isMobile = (window.innerWidth || 1280) <= 768;
 
-    if (ribbonStage && ribbonImg && window.HeroCloth3D) {
+    if (!isMobile && ribbonStage && ribbonImg && window.HeroCloth3D) {
       const clothHandle = window.HeroCloth3D.attach(ribbonStage, ribbonImg);
       cleanups.push(() => clothHandle && clothHandle.destroy());
     }
@@ -262,7 +263,7 @@
             <img
               id="heroRibbonImg"
               class="hero-ribbon-img"
-              src="assets/images/hero-ribbon-clean.png?v=20261210-liquid"
+              src="assets/images/hero-ribbon-clean.jpg?v=20261210-fast"
               alt="液态丝绸与古籍碑拓地图织带"
               draggable="false"
             />
@@ -1061,9 +1062,19 @@
     const isVideo = item.mediaType === "video" || hasPlayableVideo;
     let coverHtml = "";
     if (hasPlayableVideo) {
-      coverHtml = `<video class="media-video" controls playsinline preload="metadata"${item.cover ? ` poster="${esc(item.cover)}"` : ""} src="${esc(item.videoUrl)}"></video>`;
+      // 列表页仅渲染轻量封面图 + 播放按钮，点击后在弹窗中按需加载单个视频，彻底解决手机端多视频并发卡死
+      coverHtml = `
+        <button class="media-video-poster-btn" type="button" data-open-exhibition="${esc(item.id)}" aria-label="播放 ${esc(item.title)}">
+          ${
+            item.cover
+              ? `<img src="${esc(item.cover)}" alt="${esc(item.title)}" loading="lazy" decoding="async" />`
+              : `<div class="media-placeholder"><div class="media-placeholder-type">VIDEO PREVIEW</div><div class="media-placeholder-hint">${esc(item.title)}</div></div>`
+          }
+          <span class="media-play-badge" aria-hidden="true">▶</span>
+        </button>
+      `;
     } else if (item.cover) {
-      coverHtml = `<img src="${esc(item.cover)}" alt="${esc(item.title)}" />`;
+      coverHtml = `<img src="${esc(item.cover)}" alt="${esc(item.title)}" loading="lazy" decoding="async" />`;
     } else {
       coverHtml = `
         <div class="media-placeholder">
@@ -2079,12 +2090,23 @@
     const hasPlayableVideo = Boolean(item.videoUrl && /\.(mp4|webm|mov)(\?|$)/i.test(item.videoUrl));
     if (item.mediaType === "video" || hasPlayableVideo) {
       if (hasPlayableVideo) {
-        mediaBlock = `<video controls playsinline preload="metadata"${item.cover ? ` poster="${esc(item.cover)}"` : ""} style="width:100%;max-height:56vh;background:#000;border-radius:8px;margin-bottom:16px;display:block;" src="${esc(item.videoUrl)}"></video>`;
+        mediaBlock = `
+          <div style="margin-bottom:16px;">
+            <video controls playsinline webkit-playsinline x5-playsinline preload="auto"${item.cover ? ` poster="${esc(item.cover)}"` : ""} style="width:100%;max-height:56vh;background:#000;border-radius:10px;display:block;">
+              <source src="${esc(item.videoUrl)}" type="video/mp4" />
+            </video>
+            <div style="display:flex;justify-content:flex-end;margin-top:6px;">
+              <a href="${esc(item.videoUrl)}" target="_blank" rel="noopener" style="font-size:0.78rem;color:#6e6e73;">手机端如加载较慢，点此直链全屏播放 ↗</a>
+            </div>
+          </div>
+        `;
         if (item.secondaryVideoUrl) {
           mediaBlock += `
             <div style="margin-bottom:16px;">
               <div style="font-size:0.82rem;font-weight:600;color:var(--ink-secondary);margin-bottom:6px;">${esc(item.secondaryVideoLabel || "更多版本视频")}</div>
-              <video controls playsinline preload="metadata" style="width:100%;max-height:56vh;background:#000;border-radius:8px;display:block;" src="${esc(item.secondaryVideoUrl)}"></video>
+              <video controls playsinline webkit-playsinline x5-playsinline preload="none" style="width:100%;max-height:56vh;background:#000;border-radius:10px;display:block;">
+                <source src="${esc(item.secondaryVideoUrl)}" type="video/mp4" />
+              </video>
             </div>
           `;
         }
@@ -2142,6 +2164,14 @@
   }
 
   function closeModal() {
+    modalBody.querySelectorAll("video").forEach((v) => {
+      try {
+        v.pause();
+        v.removeAttribute("src");
+        v.querySelectorAll("source").forEach((s) => s.remove());
+        v.load();
+      } catch (_) {}
+    });
     detailModal.classList.remove("open");
     detailModal.setAttribute("aria-hidden", "true");
     modalBody.innerHTML = "";

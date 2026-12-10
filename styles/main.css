@@ -4478,7 +4478,7 @@ body.is-exhibitions-wheel .page-view::before {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: url("../assets/images/hero-ribbon-clean.png?v=20261210-liquid") right center / cover no-repeat;
+  background: url("../assets/images/hero-ribbon-clean.jpg?v=20261210-fast") right center / cover no-repeat;
   filter: grayscale(100%) contrast(1.12);
   opacity: 0.42;
 }
@@ -4852,7 +4852,7 @@ body.is-exhibitions-wheel .page-view::before {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: url("../assets/images/hero-ribbon-clean.png?v=20261210-liquid") right center / cover no-repeat;
+  background: url("../assets/images/hero-ribbon-clean.jpg?v=20261210-fast") right center / cover no-repeat;
   opacity: 0.52;
 }
 
@@ -4982,5 +4982,70 @@ body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view > .container {
     max-width: 100%;
     padding: 20px 16px 28px;
     border-radius: 26px;
+  }
+}
+
+
+/* 展览列表视频按需播放封面按钮（零并发视频解码阻塞） */
+.media-video-poster-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: #141414;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.media-video-poster-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.media-video-poster-btn:hover img {
+  transform: scale(1.03);
+}
+
+.media-play-badge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 4px;
+  font-size: 1.15rem;
+  color: #ffffff;
+  background: rgba(20, 20, 20, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transition: transform 0.22s ease, background 0.22s ease;
+}
+
+.media-video-poster-btn:hover .media-play-badge {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: rgba(0, 0, 0, 0.82);
+}
+
+/* 手机端性能优化：轻量半透渲染 + 轻柔纯 CSS 薄纱漂浮，60fps 零卡顿 */
+@media (max-width: 768px) {
+  .page-glass-sheet {
+    background: rgba(255, 255, 255, 0.84) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+  }
+
+  .hero-ribbon-float {
+    animation: heroRibbonFloat 8s ease-in-out infinite;
   }
 }
