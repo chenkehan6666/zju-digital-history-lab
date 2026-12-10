@@ -3910,13 +3910,14 @@ body:not(.is-exhibitions-wheel) .page-view {
   pointer-events: auto;
 }
 
-.hero-cta-primary {
-  background: rgba(20, 20, 20, 0.88);
+.cleo-glass-cta.hero-cta-primary {
+  background: #141414;
   color: #ffffff;
-  border-color: rgba(20, 20, 20, 0.88);
+  border-color: #141414;
+  box-shadow: 0 8px 22px rgba(20, 20, 20, 0.18);
 }
 
-.hero-cta-primary:hover {
+.cleo-glass-cta.hero-cta-primary:hover {
   background: #000000;
   color: #ffffff;
   border-color: #000000;
@@ -3989,7 +3990,7 @@ body:not(.is-exhibitions-wheel) .funding-card:hover {
 
 /* 顶部玻璃胶囊与吸顶切换栏同步升级为高透虹彩液态玻璃 */
 .cleo-glass-capsule,
-.cleo-glass-cta,
+.cleo-glass-cta:not(.hero-cta-primary),
 .cleo-tabs-capsule,
 body:not(.is-exhibitions-wheel) .aui-rail {
   background: linear-gradient(
@@ -4027,15 +4028,22 @@ body:not(.is-exhibitions-wheel) .aui-rail {
     padding: 10px 12px;
   }
 
+  .site-header .header-inner {
+    gap: 8px;
+  }
+
   .site-header .brand.cleo-glass-capsule {
-    height: 44px;
-    padding: 0 12px 0 10px;
-    max-width: calc(100vw - 140px);
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: none;
+    height: 42px;
+    padding: 0 10px;
     overflow: hidden;
   }
 
   .site-header .school-logo-img {
-    height: 20px;
+    height: 18px;
+    flex-shrink: 0;
   }
 
   .site-header .brand-divider,
@@ -4044,20 +4052,25 @@ body:not(.is-exhibitions-wheel) .aui-rail {
   }
 
   .site-header .brand-name {
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  .cleo-glass-cta {
-    height: 40px;
-    padding: 0 12px;
-    font-size: 0.78rem;
+  .site-header .header-actions {
+    flex-shrink: 0;
+    gap: 6px;
   }
 
-  #headerQrBtn span {
-    display: inline;
+  .cleo-glass-cta {
+    height: 38px;
+    padding: 0 10px;
+    font-size: 0.75rem;
+  }
+
+  #headerQrBtn {
+    padding: 0 10px;
   }
 
   .page-view {
