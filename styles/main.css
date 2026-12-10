@@ -2350,14 +2350,12 @@ button {
 body.is-home-portal {
   height: 100vh;
   overflow: hidden;
-  background-color: #f5f0e4;
+  background-color: #f7f4ec;
   background-image: none;
 }
 
 body.is-home-portal::before {
-  display: block;
-  opacity: 0.28;
-  filter: sepia(10%) brightness(1.04) contrast(1.02);
+  display: none;
 }
 
 body.is-home-portal .template-notice,
@@ -2376,22 +2374,11 @@ body.is-home-portal .page-view {
   width: 100%;
   height: 100vh;
   overflow: hidden;
-  background-color: transparent;
+  background-color: #f7f4ec;
 }
 
 .home-portal::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("../assets/images/home-bg.jpg?v=20261208-gongbi");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  mix-blend-mode: multiply;
-  filter: brightness(1.03) saturate(0.96);
-  opacity: 0.88;
-  pointer-events: none;
-  z-index: 0;
+  display: none;
 }
 
 /* 空白区点击蝴蝶飞舞画布 */
