@@ -71,17 +71,17 @@
         discard;
       }
 
-      // 轻盈薄纱透光感：极柔和漫反射 + 薄纱边缘微透光（Subsurface / Sheer Edge Glow）
+      // 窗帘薄纱背光透亮感：顶部垂挂，鼓起的纱面与折痕边缘透出柔白微光
       vec3 N = normalize(v_normal);
       vec3 L = normalize(u_lightDir);
       vec3 V = vec3(0.0, 0.0, 1.0);
 
       float ndl = dot(N, L);
-      float wrapDiff = clamp((ndl + 0.55) / 1.55, 0.0, 1.0);
-      float shade = 0.85 + 0.17 * wrapDiff + v_z * 0.22;
+      float wrapDiff = clamp((ndl + 0.52) / 1.52, 0.0, 1.0);
+      float shade = 0.84 + 0.18 * wrapDiff + v_z * 0.28;
 
-      // 薄纱迎光边缘的轻盈透光感
-      float sheerRim = pow(1.0 - max(dot(N, V), 0.0), 2.6) * 0.14;
+      // 薄纱迎风鼓起处的背光边缘微亮（类似窗前薄纱透光感）
+      float sheerRim = pow(1.0 - max(dot(N, V), 0.0), 2.2) * 0.24;
 
       vec3 lit = texCol.rgb * shade + vec3(sheerRim);
       gl_FragColor = vec4(clamp(lit, 0.0, 1.0), alpha);
@@ -338,12 +338,11 @@
 
     function stepCloth(dt) {
       elapsed += dt;
-      // 薄纱特有参数：高惯性低阻尼（轻盈飘逸）+ 柔和回弹（近乎无重量）
-      const damping = 0.958;
-      const homePull = 0.024;
+      // 窗帘薄纱物理：顶部轻挂、下摆自由悬垂，低阻尼慢速大幅 S 形轻盈鼓风飘动
+      const damping = 0.964;
 
-      lightX += (targetLightX - lightX) * Math.min(1, dt * 1.8);
-      lightY += (targetLightY - lightY) * Math.min(1, dt * 1.8);
+      lightX += (targetLightX - lightX) * Math.min(1, dt * 1.6);
+      lightY += (targetLightY - lightY) * Math.min(1, dt * 1.6);
 
       for (let i = 0; i < numVerts; i++) {
         const i3 = i * 3;
@@ -361,36 +360,43 @@
 
         const hx = homeX[i];
         const hy = homeY[i];
-        const veilWeight = hx > -0.25 ? Math.min(1, (hx + 0.25) / 0.85) : 0.08;
+        // 顶部 (hy ≈ 1) 像窗帘杆一样温柔固定，越往下摆 (hy → -1) 越自由飘逸
+        const hangFactor = Math.pow(Math.max(0, (1.0 - hy) * 0.5), 0.85);
+        const homePull = 0.016 + (1.0 - hangFactor) * 0.095;
+        const veilWeight = (hx > -0.25 ? Math.min(1, (hx + 0.25) / 0.8) : 0.1) * (0.2 + 0.8 * hangFactor);
 
-        // 极轻柔的空气漂浮感（慢节奏、无重量飘动）
-        const driftZ =
-          (Math.sin(hx * 1.5 + hy * 0.8 - elapsed * 0.55) * 0.0009 +
-            Math.cos(hx * 0.9 - hy * 1.3 + elapsed * 0.38) * 0.0006) *
-          veilWeight;
-        const driftY = Math.sin(hx * 1.1 + elapsed * 0.45) * 0.00035 * veilWeight;
+        // 缓慢大幅的窗帘穿堂风：S 形鼓起与轻柔左右摆动（明显可见的窗帘飘逸感）
+        const breezePhase = elapsed * 0.68;
+        const gust = 0.65 + 0.35 * Math.sin(elapsed * 0.27);
+        const curtainSwayX = Math.sin(hy * 1.8 - breezePhase) * 0.0024 * veilWeight * gust;
+        const curtainBillowZ =
+          (Math.sin(hx * 1.9 + hy * 1.4 - breezePhase * 1.05) * 0.0046 +
+            Math.cos(hx * 1.1 - hy * 2.1 + breezePhase * 0.62) * 0.0026) *
+          veilWeight *
+          gust;
+        const curtainLiftY = Math.sin(hx * 1.5 - breezePhase * 0.8) * 0.0014 * veilWeight * gust;
 
-        let nx = x + vx + (hx - x) * homePull;
-        let ny = y + vy + (hy - y) * homePull + driftY;
-        let nz = z + vz + (0 - z) * (homePull * 1.05) + driftZ;
+        let nx = x + vx + (hx - x) * homePull + curtainSwayX;
+        let ny = y + vy + (hy - y) * homePull + curtainLiftY;
+        let nz = z + vz + (0 - z) * (homePull * 0.9) + curtainBillowZ;
 
-        // 鼠标轻拂薄纱：如微风擦过，柔和带动周围薄纱飘起
+        // 鼠标像推开窗帘一样拂过薄纱，下摆顺势轻盈扬起
         if (pointerInside) {
           const dx = x - pxNdc;
           const dy = y - pyNdc;
           const d2 = dx * dx + dy * dy;
-          if (d2 < 0.3) {
-            const influence = Math.exp(-d2 * 10.0);
+          if (d2 < 0.38) {
+            const influence = Math.exp(-d2 * 7.5) * (0.35 + 0.65 * hangFactor);
             const speed = Math.hypot(pvx, pvy);
-            nx += pvx * influence * 0.28;
-            ny += pvy * influence * 0.28;
-            nz += (-0.012 * influence + speed * 0.16 * influence);
+            nx += pvx * influence * 0.45;
+            ny += pvy * influence * 0.35;
+            nz += (-0.014 * influence + speed * 0.22 * influence);
           }
         }
 
         pos[i3] = nx;
         pos[i3 + 1] = ny;
-        pos[i3 + 2] = Math.max(-0.28, Math.min(0.28, nz));
+        pos[i3 + 2] = Math.max(-0.36, Math.min(0.36, nz));
       }
 
       // 柔和的薄纱张力约束（3 次松弛，比厚棉布更轻盈柔软）
