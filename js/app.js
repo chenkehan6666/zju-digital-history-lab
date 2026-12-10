@@ -225,51 +225,13 @@
       cleanups.push(() => line.removeEventListener("mouseleave", clearStates));
     });
 
-    // 2. 丝绸布料 WebGL 实时波纹 + 跟随鼠标柔和漂浮视差
+    // 2. 窗帘薄纱纯慢速持续飘动（无鼠标/点击 Q 弹抖动）
     const ribbonStage = document.getElementById("heroRibbonStage");
     const ribbonImg = document.getElementById("heroRibbonImg");
-    const ribbonFloat = document.getElementById("heroRibbonFloat");
 
     if (ribbonStage && ribbonImg && window.HeroCloth3D) {
-      const clothHandle = window.HeroCloth3D.attach(ribbonStage, ribbonImg, hero);
+      const clothHandle = window.HeroCloth3D.attach(ribbonStage, ribbonImg);
       cleanups.push(() => clothHandle && clothHandle.destroy());
-    }
-
-    if (ribbonFloat) {
-      let targetX = 0;
-      let targetY = 0;
-      let curX = 0;
-      let curY = 0;
-      let rafId = null;
-
-      const onMove = (e) => {
-        const rect = hero.getBoundingClientRect();
-        const nx = ((e.clientX - rect.left) / Math.max(rect.width, 1) - 0.5) * 2;
-        const ny = ((e.clientY - rect.top) / Math.max(rect.height, 1) - 0.5) * 2;
-        targetX = nx * 16;
-        targetY = ny * 12;
-      };
-      const onLeave = () => {
-        targetX = 0;
-        targetY = 0;
-      };
-      const loop = () => {
-        curX += (targetX - curX) * 0.08;
-        curY += (targetY - curY) * 0.08;
-        ribbonFloat.style.setProperty("--rx", `${(-curY * 0.32).toFixed(2)}deg`);
-        ribbonFloat.style.setProperty("--ry", `${(curX * 0.32).toFixed(2)}deg`);
-        ribbonFloat.style.setProperty("--tx", `${curX.toFixed(2)}px`);
-        ribbonFloat.style.setProperty("--ty", `${curY.toFixed(2)}px`);
-        rafId = window.requestAnimationFrame(loop);
-      };
-      hero.addEventListener("pointermove", onMove);
-      hero.addEventListener("pointerleave", onLeave);
-      rafId = window.requestAnimationFrame(loop);
-      cleanups.push(() => {
-        if (rafId !== null) window.cancelAnimationFrame(rafId);
-        hero.removeEventListener("pointermove", onMove);
-        hero.removeEventListener("pointerleave", onLeave);
-      });
     }
 
     cleanupHomeHero = () => {
