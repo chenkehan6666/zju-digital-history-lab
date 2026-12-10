@@ -1,11 +1,10 @@
 /**
  * ============================================================================
- * 真实布料 Verlet 质点-弹簧物理模拟 (HeroCloth3D)
+ * 轻盈薄纱物理模拟 (HeroCloth3D · Weightless Gossamer Veil)
  * ----------------------------------------------------------------------------
- * - 拒绝水波纹与塑料高光，采用真正的 32×20 质点-弹簧布料网格（Verlet 积分 + 弹簧约束）
- * - 鼠标拂过或拖拽布面时，真实推动并拉扯相邻布料质点，形成有张力、有惯性的物理布褶，
- *   松开后自然回弹舒展
- * - 哑光织物柔和光照（根据真实变形网格实时计算法线），并剔除纯白背景绝无灰斑
+ * - 低阻尼、近乎无重量的薄纱 Verlet 物理网格：轻柔飘逸、缓慢悬停舒展
+ * - 鼠标轻拂产生微妙的空气扰动；每一次点击随机触发不同形态的轻盈飘动
+ *   （斜风轻扬 / 帘角微卷 / 轻羽扩散 / 柔旋微拂 / 整幅轻浮）与随机光影角度
  * ============================================================================
  */
 (function () {
@@ -25,7 +24,7 @@
       v_normal = a_normal;
       v_z = a_pos.z;
 
-      float persp = 1.0 / (1.0 - a_pos.z * 0.45);
+      float persp = 1.0 / (1.0 - a_pos.z * 0.42);
       gl_Position = vec4(a_pos.xy * persp, -a_pos.z * 0.2, 1.0);
     }
   `;
@@ -36,6 +35,7 @@
     uniform sampler2D u_tex;
     uniform vec2 u_res;
     uniform vec2 u_imgRes;
+    uniform vec3 u_lightDir;
 
     varying vec2 v_uv;
     varying vec3 v_normal;
@@ -61,30 +61,29 @@
 
       vec4 texCol = texture2D(u_tex, suv);
 
-      // 精准剔除纯白底色，仅保留真实布料织带
+      // 剔除纯白底色，仅保留薄纱本体
       float minCh = min(texCol.r, min(texCol.g, texCol.b));
       float maxCh = max(texCol.r, max(texCol.g, texCol.b));
       float chroma = maxCh - minCh;
       float bgMask = smoothstep(0.955, 0.992, minCh) * (1.0 - smoothstep(0.01, 0.04, chroma));
-      float alpha = 1.0 - bgMask;
+      float alpha = (1.0 - bgMask) * 0.92;
       if (alpha < 0.01) {
         discard;
       }
 
-      // 哑光真实布料光照（柔和漫反射褶皱明暗 + 极轻微织物纤维漫散射，无湿亮水波高光）
+      // 轻盈薄纱透光感：极柔和漫反射 + 薄纱边缘微透光（Subsurface / Sheer Edge Glow）
       vec3 N = normalize(v_normal);
-      vec3 L = normalize(vec3(-0.36, 0.48, 0.80));
+      vec3 L = normalize(u_lightDir);
       vec3 V = vec3(0.0, 0.0, 1.0);
 
-      // Wrap diffuse 模拟织物纤维对光线的柔和散射，褶皱谷底自然变暗、褶皱脊部柔和提亮
       float ndl = dot(N, L);
-      float wrapDiff = clamp((ndl + 0.45) / 1.45, 0.0, 1.0);
-      float shade = 0.78 + 0.25 * wrapDiff + v_z * 0.32;
+      float wrapDiff = clamp((ndl + 0.55) / 1.55, 0.0, 1.0);
+      float shade = 0.85 + 0.17 * wrapDiff + v_z * 0.22;
 
-      // 极柔和的哑光布料边缘绒感（Oren-Nayar / 织物边缘提亮感，非塑料高光）
-      float clothVelvet = pow(1.0 - max(dot(N, V), 0.0), 3.0) * 0.09;
+      // 薄纱迎光边缘的轻盈透光感
+      float sheerRim = pow(1.0 - max(dot(N, V), 0.0), 2.6) * 0.14;
 
-      vec3 lit = texCol.rgb * shade + vec3(clothVelvet);
+      vec3 lit = texCol.rgb * shade + vec3(sheerRim);
       gl_FragColor = vec4(clamp(lit, 0.0, 1.0), alpha);
     }
   `;
@@ -142,7 +141,6 @@
       return { destroy() {} };
     }
 
-    // 32 × 20 物理布料质点网格
     const COLS = 32;
     const ROWS = 20;
     const stride = COLS + 1;
@@ -178,7 +176,6 @@
       }
     }
 
-    // 弹簧结构约束（水平 + 垂直 + 剪切）
     const restX = 2.0 / COLS;
     const restY = 2.0 / ROWS;
     const restDiag = Math.hypot(restX, restY);
@@ -222,6 +219,7 @@
     const uTex = gl.getUniformLocation(prog, "u_tex");
     const uRes = gl.getUniformLocation(prog, "u_res");
     const uImgRes = gl.getUniformLocation(prog, "u_imgRes");
+    const uLightDir = gl.getUniformLocation(prog, "u_lightDir");
 
     const tex = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -249,6 +247,13 @@
     let pvx = 0;
     let pvy = 0;
 
+    // 光照方向平滑插值（每次点击随机微调光影角度，让薄纱呈现不同透光层次）
+    let lightX = -0.35;
+    let lightY = 0.48;
+    let targetLightX = -0.35;
+    let targetLightY = 0.48;
+    let lastMode = -1;
+
     function resize() {
       const cw = stage.clientWidth;
       const ch = stage.clientHeight;
@@ -261,12 +266,85 @@
       canvas.height = Math.max(1, Math.round(h * dpr));
     }
 
+    // 每一次点击触发随机的轻盈薄纱飘动（5 种无重量微风姿态随机切换 + 随机方向/力度）
+    function triggerRandomGossamerGust(cx, cy) {
+      let mode = Math.floor(Math.random() * 5);
+      if (mode === lastMode) mode = (mode + 1 + Math.floor(Math.random() * 3)) % 5;
+      lastMode = mode;
+
+      const sign = Math.random() > 0.5 ? 1 : -1;
+      const strength = 0.85 + Math.random() * 0.5;
+      const angle = Math.random() * Math.PI * 2;
+      const dirX = Math.cos(angle);
+      const dirY = Math.sin(angle);
+
+      // 随机微调薄纱透光角度
+      targetLightX = -0.55 + Math.random() * 1.1;
+      targetLightY = 0.15 + Math.random() * 0.65;
+
+      for (let i = 0; i < numVerts; i++) {
+        const i3 = i * 3;
+        const x = pos[i3];
+        const y = pos[i3 + 1];
+        const dx = x - cx;
+        const dy = y - cy;
+        const dist = Math.hypot(dx, dy);
+        const veilMask = x > -0.3 ? Math.min(1, (x + 0.3) / 0.8) : 0.15;
+
+        let ix = 0;
+        let iy = 0;
+        let iz = 0;
+
+        if (mode === 0) {
+          // 1. 轻风斜扬：斜向轻盈托起大片薄纱
+          const band = Math.exp(-Math.pow((dx * dirX + dy * dirY) * 1.6, 2));
+          ix = dirX * 0.012 * band * strength;
+          iy = (0.014 + dirY * 0.008) * band * strength;
+          iz = 0.032 * band * sign * strength;
+        } else if (mode === 1) {
+          // 2. 帘角微卷：从随机一侧卷起轻柔纱浪
+          const side = sign > 0 ? Math.max(0, x + 0.1) : Math.max(0, 0.8 - Math.abs(y));
+          ix = -sign * 0.014 * side * strength;
+          iy = 0.01 * Math.sin(x * 2.5 + angle) * side * strength;
+          iz = 0.036 * side * Math.cos(y * 2.0 + angle) * strength;
+        } else if (mode === 2) {
+          // 3. 轻羽扩散：以点击点为中心向四周无重量浮散
+          const env = Math.exp(-dist * dist * 4.5);
+          const nx = dist > 0.001 ? dx / dist : dirX;
+          const ny = dist > 0.001 ? dy / dist : dirY;
+          ix = nx * 0.016 * env * strength;
+          iy = ny * 0.016 * env * strength;
+          iz = 0.038 * env * sign * strength;
+        } else if (mode === 3) {
+          // 4. 柔旋微拂：柔和旋转气流拂过薄纱
+          const env = Math.exp(-dist * dist * 3.2);
+          ix = -dy * 0.022 * sign * env * strength;
+          iy = dx * 0.022 * sign * env * strength;
+          iz = 0.028 * env * strength;
+        } else {
+          // 5. 云端浮落：整幅薄纱轻盈前浮再缓缓飘落
+          const wave = Math.sin(x * 2.1 + y * 1.4 + angle);
+          ix = dirX * 0.008 * strength;
+          iy = 0.012 * strength;
+          iz = (0.024 + 0.018 * wave) * strength;
+        }
+
+        // 通过修改 prev 实现柔和的初速度（Verlet 冲量）
+        prev[i3] -= ix * veilMask;
+        prev[i3 + 1] -= iy * veilMask;
+        prev[i3 + 2] -= iz * veilMask;
+      }
+    }
+
     function stepCloth(dt) {
       elapsed += dt;
-      const damping = 0.91;
-      const homePull = 0.065;
+      // 薄纱特有参数：高惯性低阻尼（轻盈飘逸）+ 柔和回弹（近乎无重量）
+      const damping = 0.958;
+      const homePull = 0.024;
 
-      // 1. Verlet 质点更新（极缓慢自然的微风轻拂 + 鼠标物理推拉布面）
+      lightX += (targetLightX - lightX) * Math.min(1, dt * 1.8);
+      lightY += (targetLightY - lightY) * Math.min(1, dt * 1.8);
+
       for (let i = 0; i < numVerts; i++) {
         const i3 = i * 3;
         const x = pos[i3];
@@ -281,39 +359,42 @@
         prev[i3 + 1] = y;
         prev[i3 + 2] = z;
 
-        // 缓慢大尺度布料空气轻拂（非水波，仅轻微整体呼吸起伏）
         const hx = homeX[i];
         const hy = homeY[i];
-        const clothWeight = hx > -0.25 ? Math.min(1, (hx + 0.25) / 0.85) : 0.08;
-        const breezeZ =
-          Math.sin(hx * 1.6 + hy * 0.9 - elapsed * 0.72) * 0.0014 * clothWeight;
+        const veilWeight = hx > -0.25 ? Math.min(1, (hx + 0.25) / 0.85) : 0.08;
+
+        // 极轻柔的空气漂浮感（慢节奏、无重量飘动）
+        const driftZ =
+          (Math.sin(hx * 1.5 + hy * 0.8 - elapsed * 0.55) * 0.0009 +
+            Math.cos(hx * 0.9 - hy * 1.3 + elapsed * 0.38) * 0.0006) *
+          veilWeight;
+        const driftY = Math.sin(hx * 1.1 + elapsed * 0.45) * 0.00035 * veilWeight;
 
         let nx = x + vx + (hx - x) * homePull;
-        let ny = y + vy + (hy - y) * homePull;
-        let nz = z + vz + (0 - z) * (homePull * 1.15) + breezeZ;
+        let ny = y + vy + (hy - y) * homePull + driftY;
+        let nz = z + vz + (0 - z) * (homePull * 1.05) + driftZ;
 
-        // 鼠标物理触碰与拉扯布面：在触点附近真实推压并拖拽布料产生褶皱
+        // 鼠标轻拂薄纱：如微风擦过，柔和带动周围薄纱飘起
         if (pointerInside) {
           const dx = x - pxNdc;
           const dy = y - pyNdc;
           const d2 = dx * dx + dy * dy;
-          if (d2 < 0.24) {
-            const influence = Math.exp(-d2 * 14.0);
-            // 顺着鼠标移动方向拉扯布料，形成真实布面聚拢与折痕
-            nx += pvx * influence * 0.42;
-            ny += pvy * influence * 0.42;
-            // 按压凹陷 + 边缘微拱起
-            nz += (-0.026 * influence + Math.hypot(pvx, pvy) * 0.14 * influence);
+          if (d2 < 0.3) {
+            const influence = Math.exp(-d2 * 10.0);
+            const speed = Math.hypot(pvx, pvy);
+            nx += pvx * influence * 0.28;
+            ny += pvy * influence * 0.28;
+            nz += (-0.012 * influence + speed * 0.16 * influence);
           }
         }
 
         pos[i3] = nx;
         pos[i3 + 1] = ny;
-        pos[i3 + 2] = Math.max(-0.26, Math.min(0.26, nz));
+        pos[i3 + 2] = Math.max(-0.28, Math.min(0.28, nz));
       }
 
-      // 2. 弹簧张力松弛（4 次迭代，使相邻布料产生真实的物理拉扯与折叠感）
-      for (let iter = 0; iter < 4; iter++) {
+      // 柔和的薄纱张力约束（3 次松弛，比厚棉布更轻盈柔软）
+      for (let iter = 0; iter < 3; iter++) {
         for (let c = 0; c < constraints.length; c++) {
           const [a, b, rest] = constraints[c];
           const a3 = a * 3;
@@ -322,7 +403,7 @@
           const dy = pos[b3 + 1] - pos[a3 + 1];
           const dz = pos[b3 + 2] - pos[a3 + 2];
           const dist = Math.sqrt(dx * dx + dy * dy + dz * dz) || 0.0001;
-          const diff = ((dist - rest) / dist) * 0.36;
+          const diff = ((dist - rest) / dist) * 0.26;
           const ox = dx * diff;
           const oy = dy * diff;
           const oz = dz * diff;
@@ -335,7 +416,6 @@
         }
       }
 
-      // 3. 根据变形后的真实 3D 网格计算每个顶点的布料法线
       for (let y = 0; y <= ROWS; y++) {
         const ym = Math.max(0, y - 1);
         const yp = Math.min(ROWS, y + 1);
@@ -350,13 +430,12 @@
 
           const tx = pos[r3] - pos[l3];
           const ty = pos[r3 + 1] - pos[l3 + 1];
-          const tz = (pos[r3 + 2] - pos[l3 + 2]) * 2.2;
+          const tz = (pos[r3 + 2] - pos[l3 + 2]) * 1.9;
 
           const bx = pos[d3] - pos[u3];
           const by = pos[d3 + 1] - pos[u3 + 1];
-          const bz = (pos[d3 + 2] - pos[u3 + 2]) * 2.2;
+          const bz = (pos[d3 + 2] - pos[u3 + 2]) * 1.9;
 
-          // 叉乘得到真实布面法线
           let nx = ty * bz - tz * by;
           let ny = tz * bx - tx * bz;
           let nz = tx * by - ty * bx;
@@ -372,9 +451,8 @@
         }
       }
 
-      // 指针速度自然衰减
-      pvx *= 0.72;
-      pvy *= 0.72;
+      pvx *= 0.78;
+      pvy *= 0.78;
     }
 
     function draw() {
@@ -410,6 +488,7 @@
       gl.uniform1i(uTex, 0);
       gl.uniform2f(uRes, w, h);
       gl.uniform2f(uImgRes, imgW, imgH);
+      gl.uniform3f(uLightDir, lightX, lightY, 0.8);
 
       gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
     }
@@ -451,8 +530,8 @@
       if (rect.width < 2 || rect.height < 2) return;
       const nx = ((e.clientX - rect.left) / rect.width) * 2.0 - 1.0;
       const ny = 1.0 - ((e.clientY - rect.top) / rect.height) * 2.0;
-      pvx = Math.max(-0.18, Math.min(0.18, nx - prevPxNdc));
-      pvy = Math.max(-0.18, Math.min(0.18, ny - prevPyNdc));
+      pvx = Math.max(-0.14, Math.min(0.14, nx - prevPxNdc));
+      pvy = Math.max(-0.14, Math.min(0.14, ny - prevPyNdc));
       prevPxNdc = nx;
       prevPyNdc = ny;
       pxNdc = nx;
@@ -479,6 +558,14 @@
       pointerInside = false;
     }
 
+    function onClick(e) {
+      const rect = stage.getBoundingClientRect();
+      if (rect.width < 2 || rect.height < 2) return;
+      const nx = ((e.clientX - rect.left) / rect.width) * 2.0 - 1.0;
+      const ny = 1.0 - ((e.clientY - rect.top) / rect.height) * 2.0;
+      triggerRandomGossamerGust(nx, ny);
+    }
+
     function destroy() {
       destroyed = true;
       if (rafId !== null) window.cancelAnimationFrame(rafId);
@@ -486,6 +573,7 @@
       targetEl.removeEventListener("pointerenter", onEnter);
       targetEl.removeEventListener("pointermove", onMove);
       targetEl.removeEventListener("pointerleave", onLeave);
+      targetEl.removeEventListener("click", onClick);
       img.removeEventListener("load", uploadTexture);
       try {
         gl.deleteTexture(tex);
@@ -501,6 +589,7 @@
     targetEl.addEventListener("pointerenter", onEnter);
     targetEl.addEventListener("pointermove", onMove);
     targetEl.addEventListener("pointerleave", onLeave);
+    targetEl.addEventListener("click", onClick);
 
     if (img.complete && img.naturalWidth > 0) {
       uploadTexture();

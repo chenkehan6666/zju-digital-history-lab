@@ -4676,3 +4676,156 @@ body.is-exhibitions-wheel .page-view::before {
     height: 22px;
   }
 }
+
+
+/* ==========================================================================
+   Apple Store 极简无框设计系统（去掉所有“框套框”冗余边框，纯白悬浮卡片 + #f5f5f7 留白画布）
+   ========================================================================== */
+body:not(.is-home-page) {
+  background-color: #f5f5f7;
+  color: #1d1d1f;
+}
+
+body:not(.is-home-page) .page-view,
+body.is-exhibitions-wheel .page-view {
+  background: #f5f5f7 !important;
+}
+
+body:not(.is-home-page) .page-view::before,
+body.is-exhibitions-wheel .page-view::before {
+  display: none !important;
+}
+
+/* 彻底移除外层大容器的玻璃框和阴影，内容直接呼吸在 #f5f5f7 画布上 */
+body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view > .page-header,
+body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view > .container {
+  max-width: min(1380px, 92vw);
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view > .page-header {
+  padding-top: 24px;
+  padding-bottom: 12px;
+}
+
+body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view > .page-header .container {
+  border-bottom: none;
+  padding-bottom: 8px;
+}
+
+body:not(.is-home-page):not(.is-exhibitions-wheel) .page-view > .container {
+  padding-top: 8px;
+  padding-bottom: 48px;
+}
+
+/* Apple Store 标志性纯白无框悬浮卡片（border: none + 18px 圆角 + 柔和阴影 + 1.015x 悬停微放大） */
+body:not(.is-exhibitions-wheel) .card,
+body:not(.is-exhibitions-wheel) .member-card,
+body:not(.is-exhibitions-wheel) .partner-card,
+body:not(.is-exhibitions-wheel) .platform-showcase-item,
+body:not(.is-exhibitions-wheel) .platform-explain-panel,
+body:not(.is-exhibitions-wheel) .platform-detail-card,
+body:not(.is-exhibitions-wheel) .platform-embed-section,
+body:not(.is-exhibitions-wheel) .aui-group-box,
+body:not(.is-exhibitions-wheel) .guide-card,
+body:not(.is-exhibitions-wheel) .funding-card {
+  background: #ffffff !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  border-radius: 18px !important;
+  box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.08) !important;
+  transition: transform 0.3s cubic-bezier(0, 0, 0.5, 1), box-shadow 0.3s ease !important;
+}
+
+body:not(.is-exhibitions-wheel) .card:hover,
+body:not(.is-exhibitions-wheel) .member-card:hover,
+body:not(.is-exhibitions-wheel) .partner-card:hover,
+body:not(.is-exhibitions-wheel) .funding-card:hover {
+  transform: scale(1.014) !important;
+  box-shadow: 2px 4px 18px rgba(0, 0, 0, 0.14) !important;
+}
+
+.platform-interactive-layout .platform-showcase-item:hover,
+.platform-interactive-layout .platform-showcase-item.is-hovered-card {
+  transform: scale(1.028) !important;
+  box-shadow: 2px 6px 22px rgba(0, 0, 0, 0.14) !important;
+}
+
+/* 清理卡片内部多余的“框套框”：研究方向、图标底框、头像描边、标签全部轻量化 */
+body:not(.is-exhibitions-wheel) .member-focus,
+body:not(.is-exhibitions-wheel) .partner-coop {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 2px 0 6px !important;
+  color: #6e6e73;
+  font-size: 0.86rem;
+}
+
+body:not(.is-exhibitions-wheel) .member-focus strong,
+body:not(.is-exhibitions-wheel) .partner-coop strong {
+  color: #1d1d1f;
+}
+
+body:not(.is-exhibitions-wheel) .member-avatar {
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 12px !important;
+}
+
+body:not(.is-exhibitions-wheel) .member-footer {
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+body:not(.is-exhibitions-wheel) .platform-showcase-icon {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+body:not(.is-exhibitions-wheel) .platform-poster-mark {
+  background: #f5f5f7 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+body:not(.is-exhibitions-wheel) .tag {
+  background: #f5f5f7 !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #424245;
+}
+
+body:not(.is-exhibitions-wheel) .btn-outline {
+  background: #f5f5f7;
+  border: none;
+  color: #1d1d1f;
+}
+
+body:not(.is-exhibitions-wheel) .btn-outline:hover {
+  background: #e8e8ed;
+}
+
+/* 顶栏与吸顶切换栏同步 Apple 极简轻柔质感（去掉重玻璃倒角边） */
+.cleo-glass-capsule,
+.cleo-glass-cta:not(.hero-cta-primary),
+.cleo-tabs-capsule,
+body:not(.is-exhibitions-wheel) .aui-rail {
+  background: rgba(255, 255, 255, 0.86) !important;
+  backdrop-filter: blur(20px) saturate(1.8) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.8) !important;
+  border: none !important;
+  box-shadow: 2px 4px 14px rgba(0, 0, 0, 0.07) !important;
+}
+
+.site-footer {
+  background: #f5f5f7;
+}

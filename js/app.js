@@ -651,13 +651,13 @@
       const vw = window.innerWidth || 1200;
       const isCompact = vw <= 860;
       const radius = isCompact
-        ? Math.min(Math.max(vh * 0.28, 195), 245)
-        : Math.min(Math.max(vh * 0.42, 300), 390);
+        ? Math.min(Math.max(vh * 0.34, 230), 290)
+        : Math.min(Math.max(vh * 0.54, 380), 470);
       const effectiveSlots = Math.min(Math.max(count, 5), 7);
       const chord = 2 * radius * Math.sin(Math.PI / effectiveSlots);
-      const rawH = Math.round(chord * 0.72);
-      const maxCardW = isCompact ? Math.round(vw * 0.82) : Math.round(vw * 0.42);
-      const cardW = Math.max(Math.min(Math.round(rawH * (16 / 9)), maxCardW), isCompact ? 280 : 420);
+      const rawH = Math.round(chord * 0.52);
+      const maxCardW = isCompact ? Math.round(vw * 0.82) : Math.round(vw * 0.4);
+      const cardW = Math.max(Math.min(Math.round(rawH * (16 / 9)), maxCardW), isCompact ? 280 : 410);
       const frameH = Math.round(cardW * (9 / 16));
 
       let nearestIdx = 0;
@@ -671,13 +671,13 @@
           nearestIdx = i;
         }
 
-        // 按固定角度步进排布 3D 纵向卡片柱（仅展示前后可见弧段，避免多卡片背面穿插重叠）
-        const stepDeg = count <= 7 ? 360 / Math.max(count, 4) : 34;
+        // 拉大 3D 纵向卡片之间的角度步进（46°），让相邻作品之间拥有舒展宽裕的留白间距
+        const stepDeg = count <= 5 ? 360 / Math.max(count, 4) : 46;
         const deg = -(d * stepDeg);
         const theta = (d * stepDeg * Math.PI) / 180;
         const depth = Math.cos(theta);
-        const isVisibleArc = absD <= 2.75 && depth > -0.15;
-        const isFront = depth >= 0.25 && absD <= 2.2;
+        const isVisibleArc = absD <= 2.15 && depth > -0.1;
+        const isFront = depth >= 0.25 && absD <= 1.85;
 
         const card = cards[i];
         const frame = card.querySelector(".wheel-card-frame");
