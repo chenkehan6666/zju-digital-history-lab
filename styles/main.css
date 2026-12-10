@@ -4439,3 +4439,18 @@ body:not(.is-exhibitions-wheel) .tag {
     0 0 0 1px rgba(15, 18, 24, 0.06),
     inset 0 1px 0 rgba(255, 255, 255, 0.96);
 }
+
+
+/* WebGL 丝绸画布激活后隐藏底层静态图，确保只显示纯粹流动的丝绸布料 */
+.hero-ribbon-stage:has(.wheel-silk-canvas.is-active) .hero-ribbon-img {
+  opacity: 0;
+}
+
+.hero-ribbon-stage .wheel-silk-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 2;
+}
