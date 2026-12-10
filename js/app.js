@@ -230,13 +230,9 @@
     const ribbonImg = document.getElementById("heroRibbonImg");
     const ribbonFloat = document.getElementById("heroRibbonFloat");
 
-    if (ribbonStage && ribbonImg && window.SilkRipple) {
-      const silkHandle = window.SilkRipple.attach(ribbonStage, ribbonImg, {
-        continuous: false,
-        hoverIntensity: 1.25,
-        listenEl: ribbonStage
-      });
-      cleanups.push(() => silkHandle && silkHandle.destroy());
+    if (ribbonStage && ribbonImg && window.HeroCloth3D) {
+      const clothHandle = window.HeroCloth3D.attach(ribbonStage, ribbonImg, hero);
+      cleanups.push(() => clothHandle && clothHandle.destroy());
     }
 
     if (ribbonFloat) {
@@ -1585,6 +1581,31 @@
     }
 
     const items = DATA.platforms.items || [];
+    const activeTool = items[0] || null;
+
+    function renderPlatformExplainInner(t) {
+      if (!t) return "";
+      return `
+        <div class="platform-explain-eyebrow">${esc(t.enName || t.category)}</div>
+        <div class="platform-explain-head">
+          <h3 class="platform-explain-title">${esc(t.name)}</h3>
+          <span class="badge ${badgeClass(t.status)}">${esc(t.status)}</span>
+        </div>
+        <div class="platform-explain-cat">${esc(t.category)}${t.version ? ` · ${esc(t.version)}` : ""}</div>
+        <p class="platform-explain-summary">${esc(t.summary)}</p>
+        ${
+          Array.isArray(t.features) && t.features.length > 0
+            ? `<ul class="platform-explain-list">${t.features.slice(0, 3).map((f) => `<li>${esc(f)}</li>`).join("")}</ul>`
+            : ""
+        }
+        <div class="card-tags" style="margin-top:14px;">
+          ${(t.tags || []).map((tag) => `<span class="tag">${esc(tag)}</span>`).join("")}
+        </div>
+        <div class="platform-explain-foot">
+          <button class="btn btn-primary btn-sm" type="button" data-open-platform="${esc(t.id)}">查看详情与体验 ↗</button>
+        </div>
+      `;
+    }
 
     return `
       <div class="page-header page-header-minimal">
@@ -1594,29 +1615,36 @@
       </div>
 
       <div class="container">
-        <div class="platform-showcase-list">
-          ${items
-            .map(
-              (tool) => `
-            <article
-              class="platform-showcase-item"
-              data-open-platform="${esc(tool.id)}"
-              role="button"
-              tabindex="0"
-              aria-label="查看${esc(tool.name)}详细信息"
-            >
-              <div class="platform-showcase-icon">
-                ${
-                  tool.cover
-                    ? `<img src="${esc(tool.cover)}" alt="${esc(tool.name)}" draggable="false" />`
-                    : renderPlatformPoster(tool)
-                }
-              </div>
-              <h2 class="platform-showcase-name">${esc(tool.name)}</h2>
-            </article>
-          `
-            )
-            .join("")}
+        <div class="platform-interactive-layout">
+          <div class="platform-showcase-list" id="platformShowcaseList">
+            ${items
+              .map(
+                (tool, idx) => `
+              <article
+                class="platform-showcase-item ${idx === 0 ? "is-hovered-card" : ""}"
+                data-open-platform="${esc(tool.id)}"
+                data-hover-platform="${esc(tool.id)}"
+                role="button"
+                tabindex="0"
+                aria-label="查看${esc(tool.name)}详细信息"
+              >
+                <div class="platform-showcase-icon">
+                  ${
+                    tool.cover
+                      ? `<img src="${esc(tool.cover)}" alt="${esc(tool.name)}" draggable="false" />`
+                      : renderPlatformPoster(tool)
+                  }
+                </div>
+                <h2 class="platform-showcase-name">${esc(tool.name)}</h2>
+              </article>
+            `
+              )
+              .join("")}
+          </div>
+
+          <aside class="platform-explain-panel" id="platformExplainPanel" aria-live="polite">
+            ${renderPlatformExplainInner(activeTool)}
+          </aside>
         </div>
       </div>
     `;
@@ -2378,6 +2406,42 @@
         targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
+  });
+
+  // 数字平台卡片悬停联动右侧讲解面板
+  appRoot.addEventListener("pointerover", (e) => {
+    const card = e.target.closest("[data-hover-platform]");
+    if (!card) return;
+    const panel = document.getElementById("platformExplainPanel");
+    if (!panel) return;
+    const id = card.dataset.hoverPlatform;
+    if (panel.dataset.activeId === id) return;
+    const tool = (DATA.platforms.items || []).find((t) => t.id === id);
+    if (!tool) return;
+    panel.dataset.activeId = id;
+    appRoot.querySelectorAll("[data-hover-platform]").forEach((el) => {
+      el.classList.toggle("is-hovered-card", el === card);
+    });
+    panel.innerHTML = `
+      <div class="platform-explain-eyebrow">${esc(tool.enName || tool.category)}</div>
+      <div class="platform-explain-head">
+        <h3 class="platform-explain-title">${esc(tool.name)}</h3>
+        <span class="badge ${badgeClass(tool.status)}">${esc(tool.status)}</span>
+      </div>
+      <div class="platform-explain-cat">${esc(tool.category)}${tool.version ? ` · ${esc(tool.version)}` : ""}</div>
+      <p class="platform-explain-summary">${esc(tool.summary)}</p>
+      ${
+        Array.isArray(tool.features) && tool.features.length > 0
+          ? `<ul class="platform-explain-list">${tool.features.slice(0, 3).map((f) => `<li>${esc(f)}</li>`).join("")}</ul>`
+          : ""
+      }
+      <div class="card-tags" style="margin-top:14px;">
+        ${(tool.tags || []).map((tag) => `<span class="tag">${esc(tag)}</span>`).join("")}
+      </div>
+      <div class="platform-explain-foot">
+        <button class="btn btn-primary btn-sm" type="button" data-open-platform="${esc(tool.id)}">查看详情与体验 ↗</button>
+      </div>
+    `;
   });
 
   // 研究成果搜索框监听
