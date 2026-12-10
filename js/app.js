@@ -2174,7 +2174,12 @@
       state.exhibitionView = "grid";
     }
 
-    appRoot.innerHTML = ROUTES[route]();
+    const rawHtml = ROUTES[route]();
+    if (route !== "home" && !isWheelPage) {
+      appRoot.innerHTML = `<div class="page-glass-sheet">${rawHtml}</div>`;
+    } else {
+      appRoot.innerHTML = rawHtml;
+    }
 
     // 更新导航激活状态
     document.querySelectorAll(".nav-link").forEach((link) => {
