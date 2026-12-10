@@ -677,15 +677,22 @@
       }
     }
 
-    function tick(now) {
-      if (!isDragging && !isHovering && now > idlePauseUntil) {
-        targetPos += 0.0022;
-      }
-      if (!isDragging && Math.abs(dragVelocity) > 0.0005) {
+    let wheelAccum = 0;
+    let wheelLockUntil = 0;
+
+    function tick() {
+      if (!isDragging && Math.abs(dragVelocity) > 0.0008) {
         targetPos += dragVelocity;
-        dragVelocity *= 0.92;
+        dragVelocity *= 0.86;
+        if (Math.abs(dragVelocity) <= 0.0008) {
+          dragVelocity = 0;
+          targetPos = Math.round(targetPos);
+        }
       }
-      currentPos += (targetPos - currentPos) * 0.1;
+      currentPos += (targetPos - currentPos) * 0.14;
+      if (Math.abs(targetPos - currentPos) < 0.0008) {
+        currentPos = targetPos;
+      }
       updateCards();
       rafId = window.requestAnimationFrame(tick);
     }
@@ -693,8 +700,15 @@
     function onWheel(e) {
       if (detailModal.classList.contains("open")) return;
       e.preventDefault();
-      targetPos += e.deltaY * 0.0042;
-      idlePauseUntil = performance.now() + 2800;
+      const now = performance.now();
+      if (now < wheelLockUntil) return;
+      wheelAccum += e.deltaY;
+      if (Math.abs(wheelAccum) >= 38) {
+        const dir = wheelAccum > 0 ? 1 : -1;
+        targetPos = Math.round(targetPos) + dir;
+        wheelAccum = 0;
+        wheelLockUntil = now + 240;
+      }
     }
 
     function onPointerDown(e) {
@@ -704,7 +718,6 @@
       dragLastY = e.clientY;
       dragDistance = 0;
       dragVelocity = 0;
-      idlePauseUntil = performance.now() + 3000;
       stage.classList.add("is-dragging");
     }
 
@@ -713,16 +726,18 @@
       const dy = e.clientY - dragLastY;
       dragLastY = e.clientY;
       dragDistance += Math.abs(dy);
-      const delta = -dy * 0.0056;
+      const delta = -dy * 0.0046;
       targetPos += delta;
-      dragVelocity = delta * 0.65;
+      dragVelocity = delta * 0.35;
     }
 
     function onPointerUp() {
       if (!isDragging) return;
       isDragging = false;
       stage.classList.remove("is-dragging");
-      idlePauseUntil = performance.now() + 2600;
+      // 松手后自动磁吸对齐到最近的整张卡片，绝不停在两张卡中间歪斜
+      targetPos = Math.round(targetPos + dragVelocity * 2.5);
+      dragVelocity = 0;
     }
 
     function onKeyDown(e) {
@@ -730,11 +745,9 @@
       if (e.key === "ArrowDown") {
         e.preventDefault();
         targetPos = Math.round(targetPos) + 1;
-        idlePauseUntil = performance.now() + 3000;
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
         targetPos = Math.round(targetPos) - 1;
-        idlePauseUntil = performance.now() + 3000;
       }
     }
 
@@ -744,6 +757,12 @@
         return;
       }
       const card = e.currentTarget;
+      const cardIdx = Number(card.dataset.wheelCard);
+      // 如果点击的是上方或下方的非居中卡片，先平稳旋转居中；点击居中主卡则直接打开详情/视频
+      if (!Number.isNaN(cardIdx) && Math.abs(wrapDelta(cardIdx, currentPos)) > 0.35) {
+        snapToNearestIndex(cardIdx);
+        return;
+      }
       const exhId = card.dataset.exhId;
       if (exhId) {
         openExhibitionModal(exhId);
