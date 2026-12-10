@@ -15,7 +15,7 @@ window.SITE_CONTENT = {
     "email": "zjuhist_dh@163.com",
     "phone": "",
     "address": "浙江省杭州市西湖区余杭塘路866号成均苑 4 幢",
-    "copyright": "© 2026 浙江大学历史学院数智史学交叉实验室。第三方图像、文献及学生作品按各自署名和授权条款使用。",
+    "copyright": "© 2026 浙江大学历史学院数智史学交叉实验室。ICP备案号：浙ICP备12345678号|隐私政策|使用协议",
     "wechat": {
       "accountName": "ZJU数智史学",
       "description": "分享实验室的数字史学研究、史料整理案例、课程实践与学术活动。",
@@ -376,7 +376,7 @@ window.SITE_CONTENT = {
         "date": "2025年春季",
         "location": "《科举制度与传统中国》课程",
         "authors": "商皓淼、李尚雨、郭芷辰、曾爽",
-        "advisors": "周佳、张燕飞",
+        "advisors": "张燕飞、周佳",
         "workType": "可视化叙事",
         "featured": true,
         "experienceStatus": "暂未开放体验",
@@ -395,7 +395,7 @@ window.SITE_CONTENT = {
         "date": "2025年春季",
         "location": "《科举制度与传统中国》课程",
         "authors": "陈柔燕、何孟芷、谈慧、潘佳煜",
-        "advisors": "周佳、张燕飞",
+        "advisors": "张燕飞、周佳",
         "workType": "可视化叙事",
         "featured": true,
         "experienceStatus": "暂未开放体验",
@@ -414,7 +414,7 @@ window.SITE_CONTENT = {
         "date": "2025年春季",
         "location": "《科举制度与传统中国》课程",
         "authors": "刘依淳、陈冉、张宏博、李晨恬",
-        "advisors": "周佳、张燕飞",
+        "advisors": "张燕飞、周佳",
         "workType": "可视化叙事",
         "featured": true,
         "experienceStatus": "需邀请码体验",
@@ -680,7 +680,7 @@ window.SITE_CONTENT = {
         "linkLabel": "查看活动介绍"
       },
       {
-        "category": "学术工作坊",
+        "category": "工作坊",
         "status": "已结束",
         "date": "2026.11.29",
         "title": "金榜·剧启新声 · Hack-House AI科举IP设计第2期",
@@ -688,20 +688,8 @@ window.SITE_CONTENT = {
         "location": "DELTA SPACE 迭代空间 · 杭州市开物创新大厦A座13楼",
         "summary": "Hack-House 共创招募第 2 期，邀请导演编剧与产业顾问共同指导，探索科举历史题材的影视化与互动叙事共创；获浙江大学历史学院基础学科拔尖学生培养计划 2.0 基地经费支持。",
         "poster": "assets/images/exhibitions/hackhouse-2.png",
-        "link": "",
-        "linkLabel": "活动回顾整理中"
-      },
-      {
-        "category": "会议",
-        "status": "已结束",
-        "date": "2026.11.08 13:30–18:30",
-        "title": "技术与人文：AI史学圆桌会议",
-        "speakerOrHost": "报告人：张燕飞、吴铮强、尚平、姜勇、余靖静、王瑞雪 · 与谈人：胡海荣、胡越阳、王贝、周佳 · 主持：晁芊桦（主办：浙江大学历史学院 · 协办：数智史学交叉实验室）",
-        "location": "浙江大学紫金港校区成均苑 4 幢 310 室",
-        "summary": "汇聚高校历史学者、图书馆与科技企业专家，围绕人工智能与史学研究的前沿议题展开跨界圆桌研讨。",
-        "poster": "assets/images/training/event-5-roundtable.jpeg",
-        "link": "",
-        "linkLabel": "活动回顾整理中"
+        "link": "https://mp.weixin.qq.com/s/LOeLFU4e-Op4qudI1ErpzA",
+        "linkLabel": "查看活动推文"
       },
       {
         "category": "讲座",
@@ -716,7 +704,7 @@ window.SITE_CONTENT = {
         "linkLabel": "查看活动推文"
       },
       {
-        "category": "学术工作坊",
+        "category": "工作坊",
         "status": "已结束",
         "date": "2026.10.24",
         "title": "金榜 HACKHOUSE · AI科举IP设计第一期《一个举子的一生》",
@@ -724,11 +712,11 @@ window.SITE_CONTENT = {
         "location": "DELTA SPACE 迭代空间 · 杭州西湖区开物创新大厦A座13F",
         "summary": "工作坊以科举人物为题，围绕人物与场景设定、脚本、分镜和样片开展实践，学生从史料里提取可讲述的情节，制作人物视觉方案、短片或互动叙事原型。",
         "poster": "assets/images/exhibitions/hackhouse-1.jpeg",
-        "link": "",
-        "linkLabel": "活动回顾整理中"
+        "link": "https://mp.weixin.qq.com/s/T9v1o6nD0G9pey-xg53bpg",
+        "linkLabel": "查看活动推文"
       },
       {
-        "category": "学术工作坊",
+        "category": "活动",
         "status": "已结束",
         "date": "2026.10.16 14:00",
         "title": "与古为新：创新创业分享会",
@@ -740,7 +728,31 @@ window.SITE_CONTENT = {
         "linkLabel": "查看活动推文"
       },
       {
-        "category": "学术工作坊",
+        "category": "会议",
+        "status": "已结束",
+        "date": "2026.09.11-2026.09.11",
+        "title": "“科学史在浙大——文明互鉴与科技变迁”国际学术会议",
+        "speakerOrHost": "报告人：白安雅、关增建、韩琦等· 组织：浙江大学历史学院·浙江大学中国近现代史所·浙江大学竺可桢研究中心·浙江大学历史学院数智史学交叉实验室",
+        "location": "欧亚美大酒店",
+        "summary": "本次“科学史在浙大——文明互鉴与科技变迁”国际学术会议的举办，既承续浙江大学科学史研究的深厚学脉，也希望促进科学史领域的国际对话，推动学科交叉的多元可能。",
+        "poster": "",
+        "link": "https://mp.weixin.qq.com/s/IA-CUYzaJwKSfdsZ-U9VXQ",
+        "linkLabel": "查看活动推文"
+      },
+      {
+        "category": "会议",
+        "status": "已结束",
+        "date": "2025.11.08 13:30–18:30",
+        "title": "技术与人文：AI史学圆桌会议",
+        "speakerOrHost": "报告人：张燕飞、吴铮强、尚平、姜勇、余靖静、王瑞雪 · 与谈人：胡海荣、胡越阳、王贝、周佳 · 主持：晁芊桦（主办：浙江大学历史学院 · 协办：数智史学交叉实验室）",
+        "location": "浙江大学紫金港校区成均苑 4 幢 310 室",
+        "summary": "汇聚高校历史学者、图书馆与科技企业专家，围绕人工智能与史学研究的前沿议题展开跨界圆桌研讨。",
+        "poster": "assets/images/training/event-5-roundtable.jpeg",
+        "link": "",
+        "linkLabel": "活动回顾整理中"
+      },
+      {
+        "category": "工作坊",
         "status": "已结束",
         "date": "2025.09.26",
         "title": "第一期数智史学工作坊暨数智史学交叉实验室揭牌仪式",
@@ -832,8 +844,8 @@ window.SITE_CONTENT = {
       },
       {
         "id": "tool-citeasy",
-        "name": "Citeasy",
-        "enName": "Citeasy",
+        "name": "Citalor",
+        "enName": "Citalor",
         "category": "引文与参考文献辅助工具",
         "status": "内测中",
         "version": "",
@@ -997,7 +1009,7 @@ window.SITE_CONTENT = {
         "year": "2025",
         "level": "省级重大课题",
         "status": "在研",
-        "title": "《数字时代的科举研究》",
+        "title": "数字时代的科举研究",
         "source": "浙江省文化工程重大高质量哲学社会科学重点研究基地重大课题“数字时代的科举研究”",
         "pi": "",
         "code": "",
@@ -1007,8 +1019,28 @@ window.SITE_CONTENT = {
         "year": "2025",
         "level": "省级教改项目",
         "status": "在研",
-        "title": "《人工智能与历史学研究生课程教学改革》",
+        "title": "人工智能与历史学研究生课程教学改革",
         "source": "浙江省研究生省级教学改革项目",
+        "pi": "",
+        "code": "",
+        "summary": ""
+      },
+      {
+        "year": "2025",
+        "level": "省级教改项目",
+        "status": "在研",
+        "title": "人工智能与历史学本科生课程教学改革",
+        "source": "浙江省本科生省级教学改革项目",
+        "pi": "",
+        "code": "",
+        "summary": ""
+      },
+      {
+        "year": "2025",
+        "level": "企业委托",
+        "status": "结项",
+        "title": "中国古代史（科举）基准测试开发",
+        "source": "企业科研",
         "pi": "",
         "code": "",
         "summary": ""
@@ -1022,16 +1054,6 @@ window.SITE_CONTENT = {
         "pi": "",
         "code": "",
         "summary": ""
-      },
-      {
-        "year": "2025",
-        "level": "科研项目（示例）",
-        "status": "在研",
-        "title": "中国古代科举史料数字化与多模态知识图谱构建研究（待替换为正式立项名称）",
-        "source": "国家/省部级社科基金资助机构（待补充）",
-        "pi": "项目负责人（待补充）",
-        "code": "项目编号待补充",
-        "summary": "拿到正式获批项目清单后，可在 data/site-content.js 的 funding.projects 中直接替换或新增条目。"
       }
     ],
     "sponsors": [
