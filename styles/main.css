@@ -3731,3 +3731,477 @@ body.is-exhibitions-wheel .page-view {
     flex-wrap: wrap;
   }
 }
+
+
+/* ==========================================================================
+   V2 升级：交互式 ZJU HistDI Lab 丝绸主视觉 + 横屏宽幅液态毛玻璃 + PC/手机双端适配
+   ========================================================================== */
+
+/* 1. 全站纯白画布 + 极淡弥散光晕（透过毛玻璃呈现图3/图4液态虹彩折射质感） */
+body:not(.is-exhibitions-wheel) .page-view {
+  position: relative;
+  overflow-x: clip;
+  background:
+    radial-gradient(620px 420px at 14% 16%, rgba(255, 206, 224, 0.24), transparent 72%),
+    radial-gradient(680px 460px at 86% 24%, rgba(186, 232, 255, 0.24), transparent 72%),
+    radial-gradient(640px 460px at 52% 76%, rgba(226, 214, 255, 0.2), transparent 74%),
+    #ffffff;
+}
+
+/* 2. 首页纯白横屏交互主视觉（左侧 ZJU / HistDI Lab 字母悬停放大 + 右侧丝绸漂浮波纹） */
+.cleo-home-stage {
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.hero-stage {
+  position: relative;
+  width: 100%;
+  max-width: min(1420px, 95vw);
+  min-height: min(78vh, 680px);
+  margin: 0 auto;
+  padding: 28px clamp(20px, 4vw, 56px) 36px;
+  display: flex;
+  align-items: center;
+  border-radius: 40px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.hero-ambient-orbs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.34;
+}
+
+.hero-orb-1 {
+  width: 340px;
+  height: 340px;
+  top: 6%;
+  right: 22%;
+  background: radial-gradient(circle, rgba(255, 198, 222, 0.72), transparent 70%);
+}
+
+.hero-orb-2 {
+  width: 380px;
+  height: 380px;
+  bottom: 4%;
+  right: 8%;
+  background: radial-gradient(circle, rgba(176, 226, 255, 0.68), transparent 70%);
+}
+
+@keyframes heroRibbonFloat {
+  0%, 100% {
+    transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-14px) rotate(0.9deg);
+  }
+}
+
+.hero-ribbon-float {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  perspective: 1200px;
+  animation: heroRibbonFloat 7.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-ribbon-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: multiply;
+  cursor: pointer;
+}
+
+.hero-ribbon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  display: block;
+  user-select: none;
+}
+
+.hero-typo {
+  position: relative;
+  z-index: 3;
+  max-width: 68%;
+  pointer-events: none;
+}
+
+.hero-word-line {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 800;
+  font-size: clamp(3.8rem, 8.2vw, 7.8rem);
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  color: #111111;
+  pointer-events: auto;
+  user-select: none;
+}
+
+.hero-word-bottom {
+  margin-top: 2px;
+}
+
+.hero-letter {
+  display: inline-block;
+  padding: 0 0.01em;
+  transform-origin: center bottom;
+  cursor: pointer;
+  will-change: transform;
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1.48, 0.36, 1),
+    color 0.2s ease,
+    text-shadow 0.25s ease;
+}
+
+.hero-letter.is-hovered {
+  transform: scale(1.26) translateY(-10px);
+  color: #000000;
+  text-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+  position: relative;
+  z-index: 4;
+}
+
+.hero-letter.is-neighbor {
+  transform: scale(1.1) translateY(-4px);
+}
+
+.hero-letter-space {
+  display: inline-block;
+  width: 0.26em;
+}
+
+.hero-cn-title {
+  margin: 22px 0 6px;
+  font-size: clamp(1.02rem, 1.55vw, 1.32rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #1a1a1a;
+}
+
+.hero-en-sub {
+  margin: 0 0 24px;
+  font-size: clamp(0.78rem, 1vw, 0.9rem);
+  color: #5a5a5a;
+  letter-spacing: 0.02em;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  pointer-events: auto;
+}
+
+.hero-cta-primary {
+  background: rgba(20, 20, 20, 0.88);
+  color: #ffffff;
+  border-color: rgba(20, 20, 20, 0.88);
+}
+
+.hero-cta-primary:hover {
+  background: #000000;
+  color: #ffffff;
+  border-color: #000000;
+}
+
+/* 3. 横屏宽幅液态毛玻璃内页系统（解决图5过窄 + 呈现图3/图4毛玻璃质感） */
+.cleo-sheet,
+body:not(.is-exhibitions-wheel) .page-view > .page-header,
+body:not(.is-exhibitions-wheel) .page-view > .container {
+  max-width: min(1380px, 92vw);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.54) 100%
+  );
+  backdrop-filter: blur(26px) saturate(1.7);
+  -webkit-backdrop-filter: blur(26px) saturate(1.7);
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 14px 44px rgba(24, 24, 48, 0.06),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 0 0 1px rgba(20, 20, 36, 0.05);
+}
+
+body:not(.is-exhibitions-wheel) .page-view > .page-header {
+  box-shadow:
+    0 -2px 24px rgba(24, 24, 48, 0.03),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 1px 0 0 rgba(20, 20, 36, 0.045),
+    inset -1px 0 0 rgba(20, 20, 36, 0.045);
+}
+
+/* 液态毛玻璃卡片（图3/图4虹彩光泽边缘 + 高透磨砂） */
+body:not(.is-exhibitions-wheel) .card,
+body:not(.is-exhibitions-wheel) .member-card,
+body:not(.is-exhibitions-wheel) .partner-card,
+body:not(.is-exhibitions-wheel) .platform-showcase-item,
+body:not(.is-exhibitions-wheel) .platform-detail-card,
+body:not(.is-exhibitions-wheel) .platform-embed-section,
+body:not(.is-exhibitions-wheel) .aui-group-box,
+body:not(.is-exhibitions-wheel) .guide-card,
+body:not(.is-exhibitions-wheel) .funding-card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(255, 255, 255, 0.58) 100%
+  );
+  backdrop-filter: blur(20px) saturate(1.65);
+  -webkit-backdrop-filter: blur(20px) saturate(1.65);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 8px 26px rgba(24, 24, 48, 0.055),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 0 0 1px rgba(20, 20, 36, 0.055);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+body:not(.is-exhibitions-wheel) .card:hover,
+body:not(.is-exhibitions-wheel) .member-card:hover,
+body:not(.is-exhibitions-wheel) .partner-card:hover,
+body:not(.is-exhibitions-wheel) .platform-showcase-item:hover,
+body:not(.is-exhibitions-wheel) .funding-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(210, 224, 255, 0.95);
+  box-shadow:
+    0 16px 36px rgba(28, 36, 68, 0.09),
+    0 0 0 1px rgba(255, 204, 228, 0.45),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+}
+
+/* 顶部玻璃胶囊与吸顶切换栏同步升级为高透虹彩液态玻璃 */
+.cleo-glass-capsule,
+.cleo-glass-cta,
+.cleo-tabs-capsule,
+body:not(.is-exhibitions-wheel) .aui-rail {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(255, 255, 255, 0.62) 100%
+  );
+  backdrop-filter: blur(24px) saturate(1.75);
+  -webkit-backdrop-filter: blur(24px) saturate(1.75);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 8px 26px rgba(20, 24, 48, 0.07),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    inset 0 0 0 1px rgba(20, 20, 36, 0.06);
+}
+
+/* PC 横屏宽幅 3 列网格，彻底告别窄栏 */
+@media (min-width: 1180px) {
+  .cleo-card-grid,
+  .card-grid-2,
+  .platform-showcase-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: none;
+    gap: 22px;
+  }
+
+  .footer-cleo-wrap {
+    max-width: min(1380px, 92vw);
+  }
+}
+
+/* 4. 手机端深度适配（<= 768px：独立流式排版、单手触控、无横向溢出） */
+@media (max-width: 768px) {
+  .site-header {
+    padding: 10px 12px;
+  }
+
+  .site-header .brand.cleo-glass-capsule {
+    height: 44px;
+    padding: 0 12px 0 10px;
+    max-width: calc(100vw - 140px);
+    overflow: hidden;
+  }
+
+  .site-header .school-logo-img {
+    height: 20px;
+  }
+
+  .site-header .brand-divider,
+  .site-header .brand-logo {
+    display: none;
+  }
+
+  .site-header .brand-name {
+    font-size: 0.78rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .cleo-glass-cta {
+    height: 40px;
+    padding: 0 12px;
+    font-size: 0.78rem;
+  }
+
+  #headerQrBtn span {
+    display: inline;
+  }
+
+  .page-view {
+    padding: 68px 12px 36px;
+  }
+
+  .hero-stage {
+    min-height: auto;
+    padding: 20px 16px 24px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    border-radius: 28px;
+  }
+
+  .hero-typo {
+    max-width: 100%;
+    order: 1;
+  }
+
+  .hero-word-line {
+    font-size: clamp(2.55rem, 12.2vw, 3.8rem);
+  }
+
+  .hero-cn-title {
+    margin-top: 14px;
+    font-size: 0.96rem;
+  }
+
+  .hero-en-sub {
+    font-size: 0.74rem;
+    margin-bottom: 16px;
+  }
+
+  .hero-actions {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .hero-actions .cleo-glass-cta {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  .hero-ribbon-float {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    order: 2;
+  }
+
+  .hero-ribbon-img {
+    object-position: right center;
+  }
+
+  .cleo-sheet,
+  body:not(.is-exhibitions-wheel) .page-view > .page-header,
+  body:not(.is-exhibitions-wheel) .page-view > .container {
+    max-width: 100%;
+    padding-left: 14px;
+    padding-right: 14px;
+    border-radius: 26px;
+  }
+
+  body:not(.is-exhibitions-wheel) .page-view > .page-header {
+    padding-top: 22px;
+    padding-bottom: 14px;
+    border-radius: 26px 26px 0 0;
+  }
+
+  body:not(.is-exhibitions-wheel) .page-view > .container {
+    padding-top: 14px;
+    padding-bottom: 28px;
+    border-radius: 0 0 26px 26px;
+  }
+
+  /* 手机端横向滚动吸顶胶囊栏，单行不折行 */
+  .cleo-tabs-sticky {
+    top: 62px;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+
+  .cleo-tabs-sticky::-webkit-scrollbar,
+  body:not(.is-exhibitions-wheel) .aui-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cleo-tabs-capsule {
+    margin: 0 auto;
+    flex-shrink: 0;
+  }
+
+  .cleo-tab-btn {
+    height: 36px;
+    padding: 0 14px;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  body:not(.is-exhibitions-wheel) .aui-rail {
+    top: 62px;
+    width: 100%;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  body:not(.is-exhibitions-wheel) .aui-rail-item {
+    flex-shrink: 0;
+    white-space: nowrap;
+    min-height: 38px;
+  }
+
+  .cleo-card-grid,
+  .card-grid-2,
+  .platform-showcase-list,
+  .platform-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .platform-embed-frame {
+    height: 64vh;
+    min-height: 400px;
+  }
+
+  .site-footer {
+    padding: 12px 12px 24px;
+  }
+
+  .footer-cleo-card {
+    padding: 28px 20px;
+    border-radius: 32px 32px 32px 0;
+  }
+
+  .footer-qr-pair {
+    grid-template-columns: 1fr;
+  }
+}

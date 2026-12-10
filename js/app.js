@@ -176,6 +176,107 @@
   // 页面 1：主页 (Home) —— 全屏极简门户 + 3D 纵向旋转卡片柱
   // --------------------------------------------------------------------------
   let cleanupHomeWheel = null;
+  let cleanupHomeHero = null;
+
+  function renderInteractiveLetters(text) {
+    return Array.from(text)
+      .map((ch) =>
+        ch === " "
+          ? `<span class="hero-letter-space" aria-hidden="true">&nbsp;</span>`
+          : `<span class="hero-letter" tabindex="0">${esc(ch)}</span>`
+      )
+      .join("");
+  }
+
+  function initHomeHero() {
+    const hero = document.getElementById("homeHeroStage");
+    if (!hero) return;
+
+    const cleanups = [];
+
+    // 1. 字母悬停放大 + 邻近字母弹性涟漪交互 (ZJU / HistDI Lab)
+    const lines = hero.querySelectorAll(".hero-word-line");
+    lines.forEach((line) => {
+      const letters = Array.from(line.querySelectorAll(".hero-letter"));
+      const clearStates = () => {
+        letters.forEach((el) => {
+          el.classList.remove("is-hovered", "is-neighbor");
+        });
+      };
+      const activateAt = (idx) => {
+        clearStates();
+        if (letters[idx]) letters[idx].classList.add("is-hovered");
+        if (letters[idx - 1]) letters[idx - 1].classList.add("is-neighbor");
+        if (letters[idx + 1]) letters[idx + 1].classList.add("is-neighbor");
+      };
+      letters.forEach((el, idx) => {
+        const onEnter = () => activateAt(idx);
+        const onTouch = () => activateAt(idx);
+        el.addEventListener("mouseenter", onEnter);
+        el.addEventListener("focus", onEnter);
+        el.addEventListener("touchstart", onTouch, { passive: true });
+        cleanups.push(() => {
+          el.removeEventListener("mouseenter", onEnter);
+          el.removeEventListener("focus", onEnter);
+          el.removeEventListener("touchstart", onTouch);
+        });
+      });
+      line.addEventListener("mouseleave", clearStates);
+      cleanups.push(() => line.removeEventListener("mouseleave", clearStates));
+    });
+
+    // 2. 丝绸布料 WebGL 实时波纹 + 跟随鼠标柔和漂浮视差
+    const ribbonStage = document.getElementById("heroRibbonStage");
+    const ribbonImg = document.getElementById("heroRibbonImg");
+    const ribbonFloat = document.getElementById("heroRibbonFloat");
+
+    if (ribbonStage && ribbonImg && window.SilkRipple) {
+      const silkHandle = window.SilkRipple.attach(ribbonStage, ribbonImg);
+      cleanups.push(() => silkHandle && silkHandle.destroy());
+    }
+
+    if (ribbonFloat) {
+      let targetX = 0;
+      let targetY = 0;
+      let curX = 0;
+      let curY = 0;
+      let rafId = null;
+
+      const onMove = (e) => {
+        const rect = hero.getBoundingClientRect();
+        const nx = ((e.clientX - rect.left) / Math.max(rect.width, 1) - 0.5) * 2;
+        const ny = ((e.clientY - rect.top) / Math.max(rect.height, 1) - 0.5) * 2;
+        targetX = nx * 16;
+        targetY = ny * 12;
+      };
+      const onLeave = () => {
+        targetX = 0;
+        targetY = 0;
+      };
+      const loop = () => {
+        curX += (targetX - curX) * 0.08;
+        curY += (targetY - curY) * 0.08;
+        ribbonFloat.style.setProperty("--rx", `${(-curY * 0.32).toFixed(2)}deg`);
+        ribbonFloat.style.setProperty("--ry", `${(curX * 0.32).toFixed(2)}deg`);
+        ribbonFloat.style.setProperty("--tx", `${curX.toFixed(2)}px`);
+        ribbonFloat.style.setProperty("--ty", `${curY.toFixed(2)}px`);
+        rafId = window.requestAnimationFrame(loop);
+      };
+      hero.addEventListener("pointermove", onMove);
+      hero.addEventListener("pointerleave", onLeave);
+      rafId = window.requestAnimationFrame(loop);
+      cleanups.push(() => {
+        if (rafId !== null) window.cancelAnimationFrame(rafId);
+        hero.removeEventListener("pointermove", onMove);
+        hero.removeEventListener("pointerleave", onLeave);
+      });
+    }
+
+    cleanupHomeHero = () => {
+      cleanups.forEach((fn) => fn());
+      cleanupHomeHero = null;
+    };
+  }
 
   function getHomeShowcaseItems() {
     if (DATA.home && Array.isArray(DATA.home.showcase) && DATA.home.showcase.length > 0) {
@@ -322,14 +423,48 @@
     }
 
     return `
-      <div class="cleo-page-stage">
-        <section class="cleo-sheet cleo-home-sheet">
-          <div class="cleo-home-masthead">
-            <img class="cleo-home-school" src="assets/images/logo-school-of-history.png" alt="浙江大学历史学院" />
-            <h1 class="cleo-home-title">${esc(DATA.lab.name)}</h1>
-            <p class="cleo-home-en">${esc(DATA.lab.englishName)}</p>
+      <div class="cleo-page-stage cleo-home-stage">
+        <section class="hero-stage" id="homeHeroStage" aria-label="实验室主视觉">
+          <div class="hero-ambient-orbs" aria-hidden="true">
+            <span class="hero-orb hero-orb-1"></span>
+            <span class="hero-orb hero-orb-2"></span>
           </div>
 
+          <div class="hero-ribbon-float" id="heroRibbonFloat">
+            <div class="hero-ribbon-stage" id="heroRibbonStage">
+              <img
+                id="heroRibbonImg"
+                class="hero-ribbon-img"
+                src="assets/images/hero-ribbon-clean.png?v=20261210-liquid"
+                alt="液态丝绸与古籍碑拓地图织带"
+                draggable="false"
+              />
+            </div>
+          </div>
+
+          <div class="hero-typo">
+            <div class="hero-word-line hero-word-top" aria-label="ZJU">
+              ${renderInteractiveLetters("ZJU")}
+            </div>
+            <div class="hero-word-line hero-word-bottom" aria-label="HistDI Lab">
+              ${renderInteractiveLetters("HistDI Lab")}
+            </div>
+            <p class="hero-cn-title">${esc(DATA.lab.name)}</p>
+            <p class="hero-en-sub">${esc(DATA.lab.englishName)}</p>
+            <div class="hero-actions">
+              <button class="cleo-glass-cta hero-cta-primary" type="button" data-scroll-to="homeExploreSheet">
+                <span>浏览实验室板块</span>
+                <span aria-hidden="true">↓</span>
+              </button>
+              <a class="cleo-glass-cta" href="#/exhibitions">
+                <span>进入 3D 沉浸展览</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="cleo-sheet cleo-home-sheet liquid-glass-sheet" id="homeExploreSheet">
           <div class="cleo-tabs-sticky">
             <div class="cleo-tabs-capsule" role="tablist" aria-label="首页视图切换">
               <button class="cleo-tab-btn ${tab === "overview" ? "is-active" : ""}" type="button" data-home-tab="overview">板块总览</button>
@@ -2188,13 +2323,20 @@
 
   function renderCurrentPage(shouldScrollTop = true) {
     if (cleanupHomeWheel) cleanupHomeWheel();
+    if (cleanupHomeHero) cleanupHomeHero();
     if (cleanupPlatformDeck) cleanupPlatformDeck();
 
     const route = getCurrentRoute();
-    const isWheelPage = route === "exhibitions" && state.exhibitionView === "wheel";
+    const isMobile = (window.innerWidth || 1280) <= 768;
+    const isWheelPage = route === "exhibitions" && state.exhibitionView === "wheel" && !isMobile;
     document.body.classList.remove("is-home-portal");
     document.body.classList.toggle("is-exhibitions-wheel", isWheelPage);
+    document.body.classList.toggle("is-home-page", route === "home");
     document.body.classList.remove("nav-hidden");
+
+    if (route === "exhibitions" && isMobile && state.exhibitionView === "wheel") {
+      state.exhibitionView = "grid";
+    }
 
     appRoot.innerHTML = ROUTES[route]();
 
@@ -2205,6 +2347,10 @@
 
     // 关闭移动端菜单
     siteNav.classList.remove("open");
+
+    if (route === "home") {
+      initHomeHero();
+    }
 
     if (isWheelPage) {
       initHomeWheel();
